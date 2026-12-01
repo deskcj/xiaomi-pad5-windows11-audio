@@ -11,7 +11,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 - ✅ Signed driver **.32** installed on four CS35L41 amplifiers. A native Automatic service selects each speaker's factory channel from the actual orientation sensor, including upside-down positions.
 - ✅ The user provisionally confirmed correct L/R in normal and inverted positions using the channel-test website and music.
 - ✅ Factory calibration, gain and protection retained; active calibration checked after playback, six invalid requests rejected, and digital Normal/RAW passed.
-- ⏳ The user currently hears no crackle on the tested material. Long measurements and maximum-volume protection remain unqualified.
+- ⏳ The user reports recurring crackle during prolonged playback and loud vocal transitions. Dolby gaps and fallback transitions are under investigation; a crackle fix is unconfirmed.
 
 [Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7318571860)
 
@@ -47,7 +47,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Factory sound level | ✅ Quiet acoustic comparison passed for .30. ⏳ Wider qualification. |
 | Dolby stereo | ✅ Shared MFX, two Media streams and ON/OFF verified. ⏳ 128 ms latency, recovery and Windows effect controls. |
 | Stereo L/R | ✅ Digital checks and user listening checks of four speakers with rotation. |
-| Crackle and distortion | ⏳ No crackle reported on the user's current music; long measurements and loud-level qualification remain. |
+| Crackle and distortion | ⏳ Recurs during loud transitions; investigating Dolby gaps and fallback. |
 | MiSound through Qualcomm DSP | ❌ Live processing unfinished. |
 | Atmos objects | ❌ Not implemented. |
 | Hardware PCM24 | ❌ Current hardware path remains 16-bit. |
