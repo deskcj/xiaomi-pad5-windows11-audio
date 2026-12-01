@@ -6,16 +6,24 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — APO .26 / lab35: pauses and format transitions
+### 2026-12-02 — APO .27 / lab37: Dolby recovery in an open stream
+
+- ✅ Signed **APO .27 / lab37** installed. Dolby recovered after **two service restarts in the same application and audio stream** during 120 s of complex quiet playback; no new failure fallback after recovery.
+- ⏳ Cold restart still caused **2.50 / 2.33 s of fallback**. The 96 ms buffer, factory gain, calibration and protection are retained. Crackle elimination remains unconfirmed.
+- ✅ ON/OFF/ON, **8 Normal/RAW L/R checks** and **5 pause/Reset/client-format checks** passed. Original digital output remains bit exact. Active-thread High QoS and idle policy restoration were verified; a speed improvement was not demonstrated.
+
+[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
+<details>
+<summary>Previous verified progress</summary>
+
+#### 2026-12-02 — APO .26 / lab35: pauses and format transitions
 
 - ✅ Signed **APO .26 / lab35** installed. Failure totals survive Reset and stream close; original digital output remains bit exact. The96ms buffer, factory calibration and protection are retained.
 - ✅ **Five quiet pause/resume/reset/format checks passed:**48kHz Float32,44.1kHz PCM16 and96kHz PCM24-in32 client formats. Cumulative failure fallback remained **1248 frames** throughout; no new fallback. Hardware remains16-bit.
 - ✅ ON/OFF/ON,120s complex quiet playback and8 Normal/RAW L/R checks passed. ⏳ Extended acoustic distortion and load testing remain; MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
 
 [Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
-
-<details>
-<summary>Previous verified progress</summary>
 
 #### 2026-12-01 — Dolby .24: controlled fallback and recovery
 
@@ -61,9 +69,9 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | --- | --- |
 | Four amplifiers | ✅ Installed and running; factory calibration preserved. |
 | Factory sound level | ✅ Quiet acoustic comparison passed for .30. ⏳ Wider qualification. |
-| Dolby stereo | ✅ .26 / lab35: 96 ms buffer, ON/OFF, recovery, pauses and client-format transitions verified. ⏳ Extended listening and load testing. |
+| Dolby stereo | ✅ .27 / lab37: ON/OFF, same-stream service recovery, pauses and client-format changes verified. ⏳ Cold restart interruption and extended listening. |
 | Stereo L/R | ✅ Digital checks and user listening checks of four speakers with rotation. |
-| Crackle and distortion | ⏳ Digital fallback corrected; user reports clean tracks so far. Extended distortion checks remain. |
+| Crackle and distortion | ⏳ Fallback and recovery verified; elimination of crackle during prolonged loud music remains unconfirmed. |
 | MiSound through Qualcomm DSP | ❌ Live processing unfinished. |
 | Atmos objects | ❌ Not implemented. |
 | Hardware PCM24 | ❌ Current hardware path remains 16-bit. |
