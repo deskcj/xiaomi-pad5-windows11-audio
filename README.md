@@ -35,8 +35,9 @@ Download: **4.17.27.20**. Development source: **4.17.27.20**. The published ZIP 
 | Dolby .22 saved preference | ✅ OFF/ON for new streams, live notifications and persistence across service restart; zero failure fallback. |
 | Dolby graph installation | ✅ Matching signed APO/SFX/backend, LocalService Automatic and verified rollback. |
 | Warm Dolby recovery | ✅ Same live audiodg/stream recovered with one 30 ms fallback; subsequent three minutes had zero fallback. |
+| Dolby .23 candidate | ✅ Signed, original-output equality, software gap smoothing, quiet ON/OFF/ON and digital Normal L/R on the tablet. ❌ Acoustic crackle fix unconfirmed. |
 | Permanent Dolby / Atmos | ❌ Cold-boot preference, latency/recovery and Atmos objects unfinished. |
-| Stereo L/R | ✅ Digital Normal/RAW separation. ❌ Physical four-speaker isolation unconfirmed. |
+| Stereo L/R | ✅ Digital Normal L/R. ❌ Current RAW measurement and physical four-speaker isolation unresolved. |
 | MiSound resources/control | ✅ Original factory data, command/source tests and bounded ACDB reading. |
 | MiSound in Qualcomm DSP | ❌ Live modules, graph, COPP and processing unfinished. |
 | Hardware PCM24 / HyperOS quality | ❌ Hardware bit depth, acoustics, sleep and maximum-volume safety unverified. |
@@ -45,13 +46,15 @@ Current tablet: amplifier **4.17.27.20**, APO **2.0.0.22**, bound SFX **.37** an
 
 ## Update history
 
+- **1 Dec:** ✅ Local .23 candidate: seven gap-transition checks, four exact original-output comparisons; 30 quiet seconds of ON/OFF/ON with zero fallback and digital Normal L/R pass. ❌ RAW signal insufficient; physical isolation and loud-volume crackle remain open. Downloads unchanged.
+
 - **26 Nov:** ✅ lab13 warm recovery: one 30 ms fallback; ON/OFF/ON, the next stream and three quiet minutes pass (8,634,816 wet frames, zero soak fallback). Telemetry writing moved off the processing thread; original-output checks and backend rollback pass. ❌ 128 ms latency, gapless recovery and cold boot remain open.
 
-[Evidence](docs/results/audio-dolby-warm-recovery-2026-11-26.json)
+[Earlier warm-recovery evidence](docs/results/audio-dolby-warm-recovery-2026-11-26.json)
 
 ## ⏳ In progress
 
-- ⏳ Dolby: lower latency, gapless recovery and startup qualification.
+- ⏳ Dolby: backend stalls, smoother recovery, latency and acoustic crackle investigation.
 - ❌ Unfinished: MiSound DSP, Atmos objects, physical four-speaker L/R and hardware PCM24.
 
 ## ❤️ Help bring better sound to Windows on nabu
