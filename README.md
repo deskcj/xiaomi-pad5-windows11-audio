@@ -6,11 +6,11 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — lab31: processor placement and recovery
+### 2026-12-02 — lab33: 96 ms Dolby buffer
 
-- ✅ Signed **lab31 / APO .24** installed. Active Dolby processing uses a free fast core, releases it when idle and reclaims it after a crash. Original digital output remains bit exact.
-- ✅ **120 s, two quiet streams, complex spectrum and changing levels: 5,754,816 original frames, zero failure fallback and zero new worker gaps.** Separate crash recovery: one **29.3 ms** fallback, followed by no further fallback through the 120-second run.
-- ⏳ Extended acoustic distortion checks and **128 ms** latency remain open. MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
+- ✅ Signed **lab33 / APO .24** installed. The Dolby buffer is **96 ms**; a free fast core is used during initialization and released before idle. Original processing remains bit exact.
+- ✅ Normal/irregular/reset and dense digital checks passed without fallback. **Default+Media ON/OFF/ON, 120 s quiet complex playback and 8 Normal/RAW L/R checks passed:** 5,754,880 original frames; only the forced recovery used **30.7 ms** fallback, with no further fallback or new gaps afterwards.
+- ⏳ Extended acoustic distortion and load testing remain. MiSound DSP, hardware PCM24 and Atmos objects are unfinished. The 96 ms value is buffer latency, not a measured full acoustic delay.
 
 [Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
@@ -61,7 +61,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | --- | --- |
 | Four amplifiers | ✅ Installed and running; factory calibration preserved. |
 | Factory sound level | ✅ Quiet acoustic comparison passed for .30. ⏳ Wider qualification. |
-| Dolby stereo | ✅ .24 / lab31: shared MFX, fast-core placement, controlled fallback and crash recovery; quiet complex playback passed. ⏳ 128 ms latency and extended listening. |
+| Dolby stereo | ✅ .24 / lab33: 96 ms buffer, shared MFX, ON/OFF and warm recovery; quiet complex playback passed. ⏳ Extended listening and load testing. |
 | Stereo L/R | ✅ Digital checks and user listening checks of four speakers with rotation. |
 | Crackle and distortion | ⏳ Digital fallback corrected; user reports clean tracks so far. Extended distortion checks remain. |
 | MiSound through Qualcomm DSP | ❌ Live processing unfinished. |
