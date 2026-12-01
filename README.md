@@ -6,27 +6,27 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-01 — factory sound level, candidate .30
+### 2026-12-01 — shared Dolby after the Windows mixer
 
-- ✅ Restored the factory amplifier gain. Quiet acoustic A/B/A measured **+7.85 dB L / +7.75 dB R** with identical PCM and unchanged Windows volume; the repeated baseline differed by only 0.1 dB.
-- ✅ Signed candidate tested on four amplifiers; factory calibration and protection settings preserved.
-- ⏳ Crackle and distortion at normal listening levels remain under investigation. Candidate .30 is experimental.
+- ✅ Two WASAPI Media streams use **one original Dolby MFX**. In 120 seconds: **5,606,975 processed frames, zero failure fallback and zero worker gaps**; ON/OFF/ON tested in the same audio graph.
+- ✅ **Eight digital L/R checks passed:** Normal/RAW, Dolby ON/OFF. Separate quiet L/R tones were also recorded with the tablet microphone; physical speaker positions remain open.
+- ✅ Automatic backend **lab28** and MFX **.41** installed; APO **.23**, kernel **.24** and factory calibration retained. Two quiet streams passed the 30-second check after installation.
 
-[Verified measurement](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7314093201)
+[Verified test results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7316768473)
 
 <details>
 <summary>Previous verified progress</summary>
 
-#### 2026-12-01 — Dolby APO .23
+#### 2026-12-01 — factory sound level, candidate .30
 
-- ✅ Original stereo Dolby processing tested in the Windows audio engine, with ON/OFF and an Automatic background service.
-- ✅ Digital L-only/R-only checks passed in Normal and RAW.
-- ⏳ Continuous multi-stream processing, recovery and latency still need improvement.
+- ✅ Quiet acoustic A/B/A measured **+7.85 dB L / +7.75 dB R** after restoring factory amplifier gain, with identical PCM and unchanged Windows volume.
+- ✅ Signed candidate tested on four amplifiers with calibration and protection preserved. ⏳ Broader qualification remains open.
+
+[Factory-gain measurement](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7314093201)
 
 #### 2026-11-26 — Dolby .22 / lab13
 
 - ✅ Signed experimental Dolby package published; original stereo processing verified.
-- ❌ Atmos object rendering and MiSound DSP processing remain unfinished.
 
 </details>
 
@@ -36,7 +36,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | --- | --- |
 | Four amplifiers | ✅ Installed and running; factory calibration preserved. |
 | Factory sound level | ✅ Quiet acoustic comparison passed for .30. ⏳ Wider qualification. |
-| Dolby stereo | ✅ Original processing and ON/OFF. ⏳ Multi-stream gaps, 128 ms latency and recovery. |
+| Dolby stereo | ✅ Shared MFX, two Media streams and ON/OFF verified. ⏳ 128 ms latency, recovery and Windows effect controls. |
 | Stereo L/R | ✅ Digital separation. ⏳ Physical left/right mapping of all four speakers. |
 | Crackle and distortion | ❌ Fix at normal listening levels not yet verified. |
 | MiSound through Qualcomm DSP | ❌ Live processing unfinished. |
