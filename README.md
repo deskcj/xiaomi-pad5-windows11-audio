@@ -6,7 +6,18 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-01 — four-speaker stereo and automatic rotation .32
+### 2026-12-01 — Dolby .24: controlled fallback and recovery
+
+- ✅ Signed **APO .24 / lab30** installed. Failure fallback follows the original Dolby level, preserves stereo and stays normalized; uninterrupted original processing remains exact.
+- ✅ **120 s / two Media streams: 5,754,816 original frames, zero failure fallback and zero new worker gaps.** ON/OFF, warm recovery in audiodg and eight Normal/RAW L/R checks passed. Recovery had 1472 fallback frames (~31 ms).
+- ⏳ Loud-music crackle still needs confirmation on this candidate; 128 ms latency and complex-signal deadlines remain open.
+
+[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7320167966)
+
+<details>
+<summary>Previous verified progress</summary>
+
+#### 2026-12-01 — four-speaker stereo and automatic rotation .32
 
 - ✅ Signed driver **.32** installed on four CS35L41 amplifiers. A native Automatic service selects each speaker's factory channel from the actual orientation sensor, including upside-down positions.
 - ✅ The user provisionally confirmed correct L/R in normal and inverted positions using the channel-test website and music.
@@ -14,9 +25,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 - ⏳ The user reports recurring crackle during prolonged playback and loud vocal transitions. Dolby gaps and fallback transitions are under investigation; a crackle fix is unconfirmed.
 
 [Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7318571860)
-
-<details>
-<summary>Previous verified progress</summary>
 
 #### 2026-12-01 — shared Dolby after the Windows mixer
 
@@ -45,9 +53,9 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | --- | --- |
 | Four amplifiers | ✅ Installed and running; factory calibration preserved. |
 | Factory sound level | ✅ Quiet acoustic comparison passed for .30. ⏳ Wider qualification. |
-| Dolby stereo | ✅ Shared MFX, two Media streams and ON/OFF verified. ⏳ 128 ms latency, recovery and Windows effect controls. |
+| Dolby stereo | ✅ .24 / lab30: original shared MFX, controlled fallback, ON/OFF and warm recovery. ⏳ 128 ms latency and complex-signal stability. |
 | Stereo L/R | ✅ Digital checks and user listening checks of four speakers with rotation. |
-| Crackle and distortion | ⏳ Recurs during loud transitions; investigating Dolby gaps and fallback. |
+| Crackle and distortion | ⏳ Digital fallback overshoot corrected; loud-music crackle remains unconfirmed. |
 | MiSound through Qualcomm DSP | ❌ Live processing unfinished. |
 | Atmos objects | ❌ Not implemented. |
 | Hardware PCM24 | ❌ Current hardware path remains 16-bit. |
