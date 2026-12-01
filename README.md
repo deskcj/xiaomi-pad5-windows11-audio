@@ -10,7 +10,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 - ✅ Signed **APO .24 / lab30** installed. Failure fallback follows the original Dolby level, preserves stereo and stays normalized; uninterrupted original processing remains exact.
 - ✅ **120 s / two Media streams: 5,754,816 original frames, zero failure fallback and zero new worker gaps.** ON/OFF, warm recovery in audiodg and eight Normal/RAW L/R checks passed. Recovery had 1472 fallback frames (~31 ms).
-- ⏳ Loud-music crackle still needs confirmation on this candidate; 128 ms latency and complex-signal deadlines remain open.
+- ⏳ The user provisionally reports clean sound on the original fragment and other tracks. One live minute had no new fallback; extended distortion checks, 128 ms latency and complex-signal deadlines remain open.
 
 [Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7320167966)
 
@@ -55,7 +55,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Factory sound level | ✅ Quiet acoustic comparison passed for .30. ⏳ Wider qualification. |
 | Dolby stereo | ✅ .24 / lab30: original shared MFX, controlled fallback, ON/OFF and warm recovery. ⏳ 128 ms latency and complex-signal stability. |
 | Stereo L/R | ✅ Digital checks and user listening checks of four speakers with rotation. |
-| Crackle and distortion | ⏳ Digital fallback overshoot corrected; loud-music crackle remains unconfirmed. |
+| Crackle and distortion | ⏳ Digital fallback corrected; user reports clean tracks so far. Extended distortion checks remain. |
 | MiSound through Qualcomm DSP | ❌ Live processing unfinished. |
 | Atmos objects | ❌ Not implemented. |
 | Hardware PCM24 | ❌ Current hardware path remains 16-bit. |
