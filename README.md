@@ -6,87 +6,77 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — speaker orientation lab2: wait for the sensor
+### 2026-12-02 — Audio status
 
-- ✅ Signed ARM64 **orientation service lab2** installed with **APO .29 / lab42**. It waits for a temporarily unavailable sensor; speaker routes stay unchanged during the wait. SCM stop completed in **269 ms**, and three simulated unavailable results were followed by the real sensor and four-amplifier routing.
-- ✅ Exact **lab1 rollback and lab2 restoration** verified on the tablet. Factory calibration, gain and protection preserved; installation and checks required no reboot.
-- ✅ **Two quiet Dolby streams, 300 s:** **14,395,872 original frames**, zero failure fallback or dropped requests, no new worker gaps. Windows volume unchanged. This is playback and digital evidence; acoustic crackle elimination remains unconfirmed.
-- ⏳ Extended system stability, later Windows boots and seamless recovery remain open. MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
+- ✅ **Working:** four-speaker PCM16 playback, stereo L/R and automatic channel rotation; Dolby stereo, ON/OFF and mixed application streams.
+- ✅ **Working:** Dolby resumes processing after an interruption. Two quiet streams played for five minutes without detected dropouts.
+- ⏳ **Current work:** crackle on demanding loud passages, extended sound stability, shorter recovery interruptions and real MiSound processing through Qualcomm DSP.
+- ❌ **Not ready:** MiSound DSP processing, hardware PCM24 and Atmos objects.
 
-[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
 <details>
-<summary>Previous verified progress</summary>
+<summary>Previous results</summary>
 
-#### 2026-12-02 — APO .29 / lab42: processing triggered by new input
+#### 2026-12-02 — Dolby: steady processing
 
-- ✅ Signed **APO .29 / lab42** installed. Input signals replace frequent queue polling; original Dolby processing and factory protection are preserved.
-- ✅ **Matched quiet 120 s test with Windows tracing:** fallback **36,448 → 0 frames**, zero dropped requests, **5,755,872 original frames**. Worker scheduled CPU time in this run: **84.0% → 74.4%**.
-- ✅ Original digital reference, **8 Normal/RAW L/R checks**, ON/OFF and **5 pause/Reset/client-format checks** passed. Broker and whole-service crashes recovered automatically in the same application and stream.
-- ⏳ Deliberate crashes still caused **3.42 / 3.43 s of fallback**. Loud-track acoustic crackle elimination remains unconfirmed; MiSound DSP, hardware PCM24 and Atmos objects remain unfinished.
+- ✅ Dolby processing, ON/OFF, Normal/RAW, pauses and application-format changes work in the checked scenarios.
+- ⏳ Loud-passage crackle and interruptions during recovery remain under investigation.
 
-[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
-#### 2026-12-02 — APO .28 / lab38: recovery after process crashes
+#### 2026-12-02 — Dolby: recovery after an interruption
 
-- ✅ Signed **APO .28 / lab38** installed. Fixed queue reconnection when a crashed worker PID has disappeared; the active audio timeline is preserved.
-- ✅ **120 s / two quiet complex streams:** automatic broker-crash recovery and full-service recovery after an explicit start passed in the same application and audio stream. New original frames were verified; no further fallback after recovery.
-- ✅ ON/OFF/ON, **8 Normal/RAW L/R checks** and **5 pause/Reset/format checks** passed; original digital output remains bit exact. Factory gain, calibration and protection are retained.
-- ⏳ Crash recovery still caused **3.41 / 2.90 s of fallback**. The user confirms crackle on the problematic track; real playback showed deadline fallback. Processing speed and whole-service automatic restart remain open.
+- ✅ Dolby processing can resume in the same application and audio stream.
+- ⏳ Crackle on demanding music and recovery interruptions remain unresolved.
 
-[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
-#### 2026-12-02 — APO .27 / lab37: Dolby recovery in an open stream
+#### 2026-12-02 — Dolby: preserving the active stream
 
-- ✅ Signed **APO .27 / lab37** installed. Dolby recovered after **two service restarts in the same application and audio stream** during 120 s of complex quiet playback; no new failure fallback after recovery.
-- ⏳ Cold restart still caused **2.50 / 2.33 s of fallback**. The 96 ms buffer, factory gain, calibration and protection are retained. Crackle elimination remains unconfirmed.
-- ✅ ON/OFF/ON, **8 Normal/RAW L/R checks** and **5 pause/Reset/client-format checks** passed. Original digital output remains bit exact. Active-thread High QoS and idle policy restoration were verified; a speed improvement was not demonstrated.
+- ✅ Audio resumes in the active application after a processing interruption.
+- ⏳ Seamless recovery and sustained acoustic quality remain in progress.
 
-[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
-#### 2026-12-02 — APO .26 / lab35: pauses and format transitions
+#### 2026-12-02 — Dolby: pauses and formats
 
-- ✅ Signed **APO .26 / lab35** installed. Failure totals survive Reset and stream close; original digital output remains bit exact. The96ms buffer, factory calibration and protection are retained.
-- ✅ **Five quiet pause/resume/reset/format checks passed:**48kHz Float32,44.1kHz PCM16 and96kHz PCM24-in32 client formats. Cumulative failure fallback remained **1248 frames** throughout; no new fallback. Hardware remains16-bit.
-- ✅ ON/OFF/ON,120s complex quiet playback and8 Normal/RAW L/R checks passed. ⏳ Extended acoustic distortion and load testing remain; MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
+- ✅ Pause/resume, stream reset and different application formats work in the checked scenarios.
+- ❌ Hardware PCM24 remains unfinished.
 
-[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
-#### 2026-12-01 — Dolby .24: controlled fallback and recovery
+#### 2026-12-01 — Dolby: smoother recovery
 
-- ✅ Signed **APO .24 / lab30** installed. Failure fallback follows the original Dolby level, preserves stereo and stays normalized; uninterrupted original processing remains exact.
-- ✅ **120 s / two Media streams: 5,754,816 original frames, zero failure fallback and zero new worker gaps.** ON/OFF, warm recovery in audiodg and eight Normal/RAW L/R checks passed. Recovery had 1472 fallback frames (~31 ms).
-- ⏳ The user provisionally reports clean sound on the original fragment and other tracks. One live minute had no new fallback; extended distortion checks, 128 ms latency and complex-signal deadlines remain open.
+- ✅ Recovery preserves stereo and controls abrupt level changes.
+- ⏳ Extended acoustic confirmation on demanding music remains open.
 
-[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7320167966)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7320167966)
 
-#### 2026-12-01 — four-speaker stereo and automatic rotation .32
+#### 2026-12-01 — Four-speaker stereo and rotation
 
-- ✅ Signed driver **.32** installed on four CS35L41 amplifiers. A native Automatic service selects each speaker's factory channel from the actual orientation sensor, including upside-down positions.
-- ✅ The user provisionally confirmed correct L/R in normal and inverted positions using the channel-test website and music.
-- ✅ Factory calibration, gain and protection retained; active calibration checked after playback, six invalid requests rejected, and digital Normal/RAW passed.
-- ⏳ The user reports recurring crackle during prolonged playback and loud vocal transitions. Dolby gaps and fallback transitions are under investigation; a crackle fix is unconfirmed.
+- ✅ Four-speaker L/R and normal/inverted rotations were provisionally confirmed by listening.
+- ⏳ Crackle and distortion on demanding passages remain in progress.
 
-[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7318571860)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7318571860)
 
-#### 2026-12-01 — shared Dolby after the Windows mixer
+#### 2026-12-01 — Dolby for mixed application streams
 
-- ✅ Two WASAPI Media streams use **one original Dolby MFX**. In 120 seconds: **5,606,975 processed frames, zero failure fallback and zero worker gaps**; ON/OFF/ON tested in the same audio graph.
-- ✅ **Eight digital L/R checks passed:** Normal/RAW, Dolby ON/OFF. Separate quiet L/R tones were also recorded with the tablet microphone; physical speaker positions remain open.
-- ✅ Automatic backend **lab28** and MFX **.41** installed; APO **.23**, kernel **.24** and factory calibration retained. Two quiet streams passed the 30-second check after installation.
+- ✅ Multiple application streams share Dolby processing after the Windows mixer.
+- ⏳ Extended stability and acoustic quality remain in progress.
 
-[Verified test results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7316768473)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7316768473)
 
-#### 2026-12-01 — factory sound level, candidate .30
+#### 2026-12-01 — Factory sound level
 
-- ✅ Quiet acoustic A/B/A measured **+7.85 dB L / +7.75 dB R** after restoring factory amplifier gain, with identical PCM and unchanged Windows volume.
-- ✅ Signed candidate tested on four amplifiers with calibration and protection preserved. ⏳ Broader qualification remains open.
+- ✅ Factory sound level was confirmed by a quiet acoustic comparison; calibration and amplifier protection are preserved.
+- ⏳ Wider acoustic qualification remains in progress.
 
-[Factory-gain measurement](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7314093201)
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7314093201)
 
-#### 2026-11-26 — Dolby .22 / lab13
+#### 2026-11-26 — Dolby stereo
 
-- ✅ Signed experimental Dolby package published; original stereo processing verified.
+- ✅ Original Dolby stereo processing was verified.
 
 </details>
 
@@ -94,15 +84,14 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 | Component | Status |
 | --- | --- |
-| Four amplifiers | ✅ Installed and running; factory calibration preserved. |
-| Factory sound level | ✅ Quiet acoustic comparison passed for .30. ⏳ Wider qualification. |
-| Dolby stereo | ✅ .29 / lab42: input-event processing, ON/OFF, formats and automatic broker/service recovery verified. ⏳ Extended acoustic qualification. |
-| Stereo L/R | ✅ Digital checks and user listening checks of four speakers with rotation. |
-| Crackle and distortion | ⏳ .29 / lab42: quiet 300 s, zero failure fallback. Loud-track acoustic confirmation remains open. |
-| MiSound through Qualcomm DSP | ❌ Live processing unfinished. |
-| Atmos objects | ❌ Not implemented. |
-| Hardware PCM24 | ❌ Current hardware path remains 16-bit. |
-| Channels on rotation | ✅ Kernel .32 / service lab2: real sensor and controlled unavailable-sensor recovery verified. ⏳ Later Windows boots. |
+| Four speakers | ✅ PCM16 playback works; factory calibration and amplifier protection are preserved. |
+| Dolby stereo | ✅ Processing, ON/OFF and multiple application streams work in the checked scenarios. |
+| Stereo L/R and rotation | ✅ Digital checks and listening support correct channels, including inverted positions. |
+| Recovery | ✅ Processing resumes after an interruption. ⏳ Shorter, seamless recovery. |
+| Crackle and distortion | ⏳ Quiet five-minute playback had no detected dropouts; loud-passage acoustic confirmation remains open. |
+| MiSound / Qualcomm DSP | ❌ Real processing is unfinished. ⏳ DSP resources, parameters and audio routing. |
+| Hardware PCM24 | ❌ Unfinished; the hardware audio path currently uses PCM16. |
+| Atmos objects | ❌ Unfinished. |
 
 ## Downloads
 
