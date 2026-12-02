@@ -18,6 +18,12 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 <details>
 <summary>Previous results</summary>
 
+#### 2026-12-02 — Qualcomm Hexagon transport
+
+- ✅ Windows ARM64 FastRPC roundtrip returned all 256 PCM16 samples exactly; input/output hashes match. Median sample RPC: 0.310 ms.
+- ✅ 3,573 bounded DSP requests over 60 seconds alongside two quiet Dolby playback clients: correct responses, no new playback fallback, drops or worker gaps.
+- ⏳ Block PCM processing and MiSound audio graph. This transport prototype is not yet a real-time audio processing path.
+
 #### 2026-12-02 — faster Dolby recovery
 
 - ✅ Four-speaker PCM16 playback, stereo L/R, channel rotation and Dolby stereo processing work in the checked scenarios.
@@ -107,7 +113,8 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Stereo L/R and rotation | ✅ Digital checks and listening support correct channels, including inverted positions. |
 | Recovery | ✅ Processing resumes sooner: 3.47 → 2.68 s of fallback in a quiet comparison. ⏳ Seamless recovery. |
 | Crackle and distortion | ⏳ Quiet five-minute playback had no detected dropouts; loud-passage acoustic confirmation remains open. |
-| MiSound / Qualcomm DSP | ❌ Real processing is unfinished. ⏳ DSP resources, parameters and audio routing. |
+| Qualcomm Hexagon DSP | ✅ Experimental FastRPC PCM sample transport and 60-second coexistence test work. ⏳ Block audio processing. |
+| MiSound | ❌ Audio processing is unfinished. ⏳ Compatible DSP graph and factory profiles. |
 | Hardware PCM24 | ❌ Unfinished; the hardware audio path currently uses PCM16. |
 | Atmos objects | ❌ Unfinished. |
 
