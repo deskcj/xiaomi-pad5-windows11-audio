@@ -6,7 +6,19 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — Cycle84: factory EQ chain and Dolby processing headroom
+### 2026-12-03 — Cycle85: faster original Dolby and MiSound firmware evidence
+
+- ✅ **Original Dolby processing:** native QMF/FFT preserves PCM and processing state exactly in 9 cases / 331,776 frames. Matched median block time **17.60 → 13.19 ms (25.1%)**; paced p99 **17.47 → 13.53 ms** against a 21.33-ms budget. Audio delay remains 96 ms.
+- ✅ **Original MiSound components:** original CAPI entry code and static module records are present in the ADSP firmware package; all five factory resource files match the captured Android files. This establishes component availability, not active MiSound processing or DSP ACK.
+- ⏳ **Current work:** sustained factory CDSP EQ → original Dolby, recovery and format qualification; the owning Windows ADM graph and original MiSound parameter control.
+- ❌ **Unconfirmed:** original MiSound processing, hardware PCM24, Atmos objects and acoustic crackle elimination.
+
+[Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
+<details>
+<summary>Previous results</summary>
+
+#### 2026-12-02 — Cycle84: factory EQ chain and Dolby processing headroom
 
 - ✅ **Digital EQ → original Dolby:** factory CDSP EQ matches the independent reference within 1.05×10⁻⁹; 196,608 following Dolby frames are byte-exact against the original renderer on the same captured PCM. This remains a compatible SOS alternative, not original MiSound.
 - ✅ **IPC correctness:** timely DSP output survives a delayed reader wakeup without extending the deadline. Three isolated host timeout fixtures preserved 102,400 source frames in order exactly once; no FastRPC fault was injected.
@@ -15,9 +27,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 - ❌ **Unfinished:** original MiSound module/ADM graph, hardware PCM24, Atmos objects and acoustic crackle elimination. Digital correctness and a short quiet pilot do not establish those features.
 
 [Cycle84 results](docs/CYCLE84.md) · [Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
-
-<details>
-<summary>Previous results</summary>
 
 #### 2026-12-02 — Factory EQ on Hexagon: working prototype
 
@@ -158,12 +167,12 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Component | Status |
 | --- | --- |
 | Four speakers | ✅ PCM16 playback works; factory calibration and amplifier protection are preserved. |
-| Dolby stereo | ✅ Processing, ON/OFF and mixed application streams work. Matched digital block time decreased 11.4%, preserving original output. |
+| Dolby stereo | ✅ Processing, ON/OFF and mixed application streams work. Matched QMF/FFT comparison is 25.1% faster with exact original PCM/state. |
 | Stereo L/R and rotation | ✅ Digital checks and listening support correct channels, including inverted positions. |
 | Recovery | ✅ Fresh processing resumes after service/DSP interruption; 0.218 s service fallback in the checked scenario. ⏳ Seamless recovery. |
 | Crackle and distortion | ⏳ Quiet 15/20-minute multi-source playback had no new digital dropouts; acoustic confirmation on demanding music remains open. |
 | Qualcomm Hexagon DSP | ✅ Unity ordinary-app processing and digital factory EQ → original Dolby are verified. ⏳ Sustained factory EQ integration within the processing budget. |
-| MiSound | ⏳ Factory SOS alternative works on CDSP. ❌ Original module, original arithmetic and full MiSound are unconfirmed. |
+| MiSound | ✅ Original CAPI code and factory resources identified. ⏳ Windows ADM graph/control. ❌ Original MiSound processing unconfirmed. |
 | Hardware PCM24 | ❌ Unfinished; the hardware audio path currently uses PCM16. |
 | Atmos objects | ❌ Unfinished. |
 
@@ -176,3 +185,4 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 [DonationAlerts](https://www.donationalerts.com/r/deskcj) · [Telegram](https://t.me/deskcj) · [Email](mailto:deskcj@gmail.com)
 
 Independent community project. Xiaomi, Qualcomm and Dolby names identify the hardware and technologies involved.
+
