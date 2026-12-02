@@ -6,7 +6,20 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — Factory EQ on Hexagon: working prototype
+### 2026-12-02 — Cycle84: factory EQ chain and Dolby processing headroom
+
+- ✅ **Digital EQ → original Dolby:** factory CDSP EQ matches the independent reference within 1.05×10⁻⁹; 196,608 following Dolby frames are byte-exact against the original renderer on the same captured PCM. This remains a compatible SOS alternative, not original MiSound.
+- ✅ **IPC correctness:** timely DSP output survives a delayed reader wakeup without extending the deadline. Three isolated host timeout fixtures preserved 102,400 source frames in order exactly once; no FastRPC fault was injected.
+- ✅ **Original Dolby CPU prototype:** a bounded native harmonic function preserves output and processing state in nine digital cases / 331,776 frames. Matched median block time: 18.40 → 17.64 ms (4.1%). [Own sources and measured scope](prototypes/cycle84/README.md).
+- ⏳ **Current work:** sustained factory EQ in ordinary applications. A 90-second quiet pilot passed, but extended qualification remains incomplete: the original Dolby processing stage still exceeds its 21.333-ms budget. Further processing headroom and recovery need verification; the historical system RPC timeout cause remains unproven.
+- ❌ **Unfinished:** original MiSound module/ADM graph, hardware PCM24, Atmos objects and acoustic crackle elimination. Digital correctness and a short quiet pilot do not establish those features.
+
+[Cycle84 results](docs/CYCLE84.md) · [Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
+<details>
+<summary>Previous results</summary>
+
+#### 2026-12-02 — Factory EQ on Hexagon: working prototype
 
 - ✅ **Factory EQ on CDSP:** 8 SOS sections and 9 scales from Xiaomi resources process PCM and filter state on Hexagon. This is a compatible alternative; original MiSound arithmetic remains unconfirmed. OFF returns source PCM exactly; ON matches an independent digital reference.
 - ✅ **Playback:** 15- and 20-minute quiet tests, factory DSP prototype alongside VLC and Chrome; 787,583 DSP blocks. No new APO drop/fallback frames in continuous streams, empty queues or DSP errors. Latest RPC p99: 1.150 ms; RPC calls above the block period: 18, without stream loss.
@@ -15,9 +28,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 - ❌ **Unfinished:** full original MiSound, hardware PCM24, Atmos objects and acoustic crackle elimination on demanding music. Quiet digital/streaming checks do not establish those results.
 
 [Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
-
-<details>
-<summary>Previous results</summary>
 
 #### 2026-12-02 — Sustained DSP playback and Dolby recovery
 
@@ -152,7 +162,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Stereo L/R and rotation | ✅ Digital checks and listening support correct channels, including inverted positions. |
 | Recovery | ✅ Fresh processing resumes after service/DSP interruption; 0.218 s service fallback in the checked scenario. ⏳ Seamless recovery. |
 | Crackle and distortion | ⏳ Quiet 15/20-minute multi-source playback had no new digital dropouts; acoustic confirmation on demanding music remains open. |
-| Qualcomm Hexagon DSP | ✅ Ordinary-app unity DSP path and factory SOS EQ in a separate playback prototype are verified. ⏳ Persistent factory EQ integration. |
+| Qualcomm Hexagon DSP | ✅ Unity ordinary-app processing and digital factory EQ → original Dolby are verified. ⏳ Sustained factory EQ integration within the processing budget. |
 | MiSound | ⏳ Factory SOS alternative works on CDSP. ❌ Original module, original arithmetic and full MiSound are unconfirmed. |
 | Hardware PCM24 | ❌ Unfinished; the hardware audio path currently uses PCM16. |
 | Atmos objects | ❌ Unfinished. |
