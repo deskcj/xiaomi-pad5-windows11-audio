@@ -6,17 +6,24 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — Qualcomm Hexagon DSP connection
+### 2026-12-02 — Hexagon block processing and playback
 
-- ✅ Windows ARM64 → FastRPC → Hexagon → Windows works: all 256 PCM16 samples returned exactly, with matching hashes; median RPC **0.310 ms**.
-- ✅ 3,573 DSP requests over 60 seconds alongside two quiet Dolby playback clients: correct responses, no new fallback, drops or worker gaps.
-- ⏳ Current work: block PCM transfer and a compatible MiSound DSP graph; demanding-passage crackle and seamless Dolby recovery.
-- ❌ MiSound DSP, hardware PCM24 and Atmos objects are unfinished. The FastRPC prototype is not yet a real-time music processing path.
+- ✅ **512 PCM16 samples per RPC** work; 256/1024/2048 blocks were also checked. For 512: p95 **0.749 ms**, p99 **0.909 ms** in sustained testing.
+- ✅ **Gain and stereo FIR on Hexagon CDSP** match the reference. The test DSP → WASAPI → Dolby path played a quiet signal for **60 seconds**, with no queue misses or new Dolby drops; RPC p99 **1.117 ms**.
+- ⏳ Current work: the DSP path for ordinary applications and original MiSound; demanding-passage crackle and seamless Dolby recovery. The current DSP playback path is in a test application.
+- ❌ Original MiSound DSP, hardware PCM24 and Atmos objects are unfinished. Acoustic crackle elimination is not confirmed.
 
 [Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
 <details>
 <summary>Previous results</summary>
+
+#### 2026-12-02 — Qualcomm Hexagon DSP connection
+
+- ✅ Windows ARM64 → FastRPC → Hexagon → Windows works: all 256 PCM16 samples returned exactly, with matching hashes; median RPC **0.310 ms**.
+- ✅ 3,573 DSP requests over 60 seconds alongside two quiet Dolby playback clients: correct responses, no new fallback, drops or worker gaps.
+- ⏳ Current work: block PCM transfer and a compatible MiSound DSP graph; demanding-passage crackle and seamless Dolby recovery.
+- ❌ MiSound DSP, hardware PCM24 and Atmos objects are unfinished. The FastRPC prototype is not yet a real-time music processing path.
 
 #### 2026-12-02 — more processing headroom for Dolby
 
@@ -114,7 +121,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Stereo L/R and rotation | ✅ Digital checks and listening support correct channels, including inverted positions. |
 | Recovery | ✅ Processing resumes sooner: 3.47 → 2.68 s of fallback in a quiet comparison. ⏳ Seamless recovery. |
 | Crackle and distortion | ⏳ Quiet five-minute playback had no detected dropouts; loud-passage acoustic confirmation remains open. |
-| Qualcomm Hexagon DSP | ✅ Experimental FastRPC PCM sample transport and 60-second coexistence test work. ⏳ Block audio processing. |
+| Qualcomm Hexagon DSP | ✅ Block PCM transport, Gain/FIR and quiet DSP playback in the test application are confirmed. ⏳ Ordinary-app DSP path and MiSound. |
 | MiSound | ❌ Audio processing is unfinished. ⏳ Compatible DSP graph and factory profiles. |
 | Hardware PCM24 | ❌ Unfinished; the hardware audio path currently uses PCM16. |
 | Atmos objects | ❌ Unfinished. |
