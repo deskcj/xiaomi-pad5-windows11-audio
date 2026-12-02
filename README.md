@@ -6,7 +6,19 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — faster Dolby recovery
+### 2026-12-02 — more processing headroom for Dolby
+
+- ✅ Original Dolby stereo processing is preserved. In a matched digital comparison, median block time decreased **18.47 → 16.37 ms (11.4%)**, with identical output and processing state.
+- ✅ Two quiet application streams, ON/OFF and processing recovery work in the checked scenarios. Five-minute quiet playback completed without detected dropouts.
+- ⏳ Current work: demanding loud-passage crackle, seamless recovery, extended stability and real MiSound processing through Qualcomm DSP.
+- ❌ MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
+
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
+<details>
+<summary>Previous results</summary>
+
+#### 2026-12-02 — faster Dolby recovery
 
 - ✅ Four-speaker PCM16 playback, stereo L/R, channel rotation and Dolby stereo processing work in the checked scenarios.
 - ✅ In a matched quiet comparison, failure fallback after a background-processing interruption decreased **from 3.47 to 2.68 s**. No new dropouts occurred after processing resumed.
@@ -14,9 +26,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 - ❌ MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
 
 [Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
-
-<details>
-<summary>Previous results</summary>
 
 #### 2026-12-02 — Audio status
 
@@ -94,7 +103,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Component | Status |
 | --- | --- |
 | Four speakers | ✅ PCM16 playback works; factory calibration and amplifier protection are preserved. |
-| Dolby stereo | ✅ Processing, ON/OFF and multiple application streams work in the checked scenarios. |
+| Dolby stereo | ✅ Processing, ON/OFF and mixed application streams work. Matched digital block time decreased 11.4%, preserving original output. |
 | Stereo L/R and rotation | ✅ Digital checks and listening support correct channels, including inverted positions. |
 | Recovery | ✅ Processing resumes sooner: 3.47 → 2.68 s of fallback in a quiet comparison. ⏳ Seamless recovery. |
 | Crackle and distortion | ⏳ Quiet five-minute playback had no detected dropouts; loud-passage acoustic confirmation remains open. |
