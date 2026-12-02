@@ -6,7 +6,19 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — Hexagon block processing and playback
+### 2026-12-02 — Hexagon in ordinary application playback
+
+- ✅ **Applications → APO → Hexagon CDSP → original Dolby:** VLC and Chrome played simultaneously. The 60-second quiet test verified **2,871 fresh DSP blocks**, with no new APO drops, dry frames or worker gaps. The DSP operation is currently neutral Gain 1.0.
+- ✅ Original Dolby output matches its digital reference for normal/irregular blocks and reset. CAPX ON/OFF, pause/resume and processing recovery after worker, Dolby and DSP restarts work in the checked scenarios.
+- ⏳ Current work: rare DSP deadline overruns, seamless Dolby recovery (**about 2.68 s** fallback remains after service restart), system effect visibility and the original MiSound graph.
+- ❌ Original MiSound DSP, hardware PCM24 and Atmos objects are unfinished. Acoustic crackle elimination on demanding loud music is not confirmed.
+
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
+<details>
+<summary>Previous results</summary>
+
+#### 2026-12-02 — Hexagon block processing and playback
 
 - ✅ **512 PCM16 samples per RPC** work; 256/1024/2048 blocks were also checked. For 512: p95 **0.749 ms**, p99 **0.909 ms** in sustained testing.
 - ✅ **Gain and stereo FIR on Hexagon CDSP** match the reference. The test DSP → WASAPI → Dolby path played a quiet signal for **60 seconds**, with no queue misses or new Dolby drops; RPC p99 **1.117 ms**.
@@ -15,8 +27,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 [Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
-<details>
-<summary>Previous results</summary>
 
 #### 2026-12-02 — Qualcomm Hexagon DSP connection
 
