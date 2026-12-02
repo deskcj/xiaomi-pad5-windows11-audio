@@ -6,7 +6,19 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — Hexagon in ordinary application playback
+### 2026-12-02 — Sustained DSP playback and Dolby recovery
+
+- ✅ **Hexagon CDSP → original Dolby:** 15- and 20-minute quiet VLC + Chrome tests, 98,320 fresh DSP blocks. No new APO dry/drop/gap frames or FastRPC errors; DSP deadline misses: 1. The DSP operation remains neutral Mul_f unity.
+- ✅ **Dolby:** output matches the original digital reference. ON/OFF and recovery with fresh frames were verified; service-restart fallback decreased from 2.677 s to 0.276 s in the checked scenario. Telemetry serialization is faster; DSP buffer ownership was verified.
+- ⏳ **MiSound:** factory resources and the original ARM64 parameter descriptor are verified. Current work: original DSP module loading, a compatible graph and confirmed parameter application.
+- ❌ **Unconfirmed:** original MiSound DSP processing, hardware PCM24, Atmos objects and acoustic crackle elimination on demanding music.
+
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
+<details>
+<summary>Previous results</summary>
+
+#### 2026-12-02 — Hexagon in ordinary application playback
 
 - ✅ **Applications → APO → Hexagon CDSP → original Dolby:** VLC and Chrome played simultaneously. The 60-second quiet test verified **2,871 fresh DSP blocks**, with no new APO drops, dry frames or worker gaps. The DSP operation is currently neutral Gain 1.0.
 - ✅ Original Dolby output matches its digital reference for normal/irregular blocks and reset. CAPX ON/OFF, pause/resume and processing recovery after worker, Dolby and DSP restarts work in the checked scenarios.
@@ -15,8 +27,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 [Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
-<details>
-<summary>Previous results</summary>
 
 #### 2026-12-02 — Hexagon block processing and playback
 
