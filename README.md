@@ -6,7 +6,19 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — Audio status
+### 2026-12-02 — faster Dolby recovery
+
+- ✅ Four-speaker PCM16 playback, stereo L/R, channel rotation and Dolby stereo processing work in the checked scenarios.
+- ✅ In a matched quiet comparison, failure fallback after a background-processing interruption decreased **from 3.47 to 2.68 s**. No new dropouts occurred after processing resumed.
+- ⏳ Current work: seamless recovery, demanding loud-passage crackle, extended sound stability and real MiSound processing through Qualcomm DSP.
+- ❌ MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
+
+[Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
+<details>
+<summary>Previous results</summary>
+
+#### 2026-12-02 — Audio status
 
 - ✅ **Working:** four-speaker PCM16 playback, stereo L/R and automatic channel rotation; Dolby stereo, ON/OFF and mixed application streams.
 - ✅ **Working:** Dolby resumes processing after an interruption. Two quiet streams played for five minutes without detected dropouts.
@@ -14,9 +26,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 - ❌ **Not ready:** MiSound DSP processing, hardware PCM24 and Atmos objects.
 
 [Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
-
-<details>
-<summary>Previous results</summary>
 
 #### 2026-12-02 — Dolby: steady processing
 
@@ -87,7 +96,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Four speakers | ✅ PCM16 playback works; factory calibration and amplifier protection are preserved. |
 | Dolby stereo | ✅ Processing, ON/OFF and multiple application streams work in the checked scenarios. |
 | Stereo L/R and rotation | ✅ Digital checks and listening support correct channels, including inverted positions. |
-| Recovery | ✅ Processing resumes after an interruption. ⏳ Shorter, seamless recovery. |
+| Recovery | ✅ Processing resumes sooner: 3.47 → 2.68 s of fallback in a quiet comparison. ⏳ Seamless recovery. |
 | Crackle and distortion | ⏳ Quiet five-minute playback had no detected dropouts; loud-passage acoustic confirmation remains open. |
 | MiSound / Qualcomm DSP | ❌ Real processing is unfinished. ⏳ DSP resources, parameters and audio routing. |
 | Hardware PCM24 | ❌ Unfinished; the hardware audio path currently uses PCM16. |
