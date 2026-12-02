@@ -6,7 +6,19 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — APO .28 / lab38: recovery after process crashes
+### 2026-12-02 — APO .29 / lab42: processing triggered by new input
+
+- ✅ Signed **APO .29 / lab42** installed. Input signals replace frequent queue polling; original Dolby processing and factory protection are preserved.
+- ✅ **Matched quiet 120 s test with Windows tracing:** fallback **36,448 → 0 frames**, zero dropped requests, **5,755,872 original frames**. Worker scheduled CPU time in this run: **84.0% → 74.4%**.
+- ✅ Original digital reference, **8 Normal/RAW L/R checks**, ON/OFF and **5 pause/Reset/client-format checks** passed. Broker and whole-service crashes recovered automatically in the same application and stream.
+- ⏳ Deliberate crashes still caused **3.42 / 3.43 s of fallback**. Loud-track acoustic crackle elimination remains unconfirmed; MiSound DSP, hardware PCM24 and Atmos objects remain unfinished.
+
+[Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
+<details>
+<summary>Previous verified progress</summary>
+
+#### 2026-12-02 — APO .28 / lab38: recovery after process crashes
 
 - ✅ Signed **APO .28 / lab38** installed. Fixed queue reconnection when a crashed worker PID has disappeared; the active audio timeline is preserved.
 - ✅ **120 s / two quiet complex streams:** automatic broker-crash recovery and full-service recovery after an explicit start passed in the same application and audio stream. New original frames were verified; no further fallback after recovery.
@@ -14,9 +26,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 - ⏳ Crash recovery still caused **3.41 / 2.90 s of fallback**. The user confirms crackle on the problematic track; real playback showed deadline fallback. Processing speed and whole-service automatic restart remain open.
 
 [Verified results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
-
-<details>
-<summary>Previous verified progress</summary>
 
 #### 2026-12-02 — APO .27 / lab37: Dolby recovery in an open stream
 
@@ -78,9 +87,9 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | --- | --- |
 | Four amplifiers | ✅ Installed and running; factory calibration preserved. |
 | Factory sound level | ✅ Quiet acoustic comparison passed for .30. ⏳ Wider qualification. |
-| Dolby stereo | ✅ .28 / lab38: automatic broker recovery, explicit whole-service restart, ON/OFF and transitions verified. ⏳ Full-service auto-restart and extended listening. |
+| Dolby stereo | ✅ .29 / lab42: input-event processing, ON/OFF, formats and automatic broker/service recovery verified. ⏳ Extended acoustic qualification. |
 | Stereo L/R | ✅ Digital checks and user listening checks of four speakers with rotation. |
-| Crackle and distortion | ⏳ User confirms crackle on .28 / lab38; live playback shows deadline fallback. Correction remains in progress. |
+| Crackle and distortion | ⏳ .29 / lab42: matched quiet 120 s fallback 36,448 → 0 frames. Loud-track acoustic confirmation remains open. |
 | MiSound through Qualcomm DSP | ❌ Live processing unfinished. |
 | Atmos objects | ❌ Not implemented. |
 | Hardware PCM24 | ❌ Current hardware path remains 16-bit. |
