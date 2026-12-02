@@ -6,12 +6,14 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-03 — Cycle85: faster original Dolby and MiSound firmware evidence
+### 2026-12-03 — Cycle85: Dolby service continuity and DSP memory safety
 
-- ✅ **Original Dolby processing:** native QMF/FFT preserves PCM and processing state exactly in 9 cases / 331,776 frames. Matched median block time **17.60 → 13.19 ms (25.1%)**; paced p99 **17.47 → 13.53 ms** against a 21.33-ms budget. Audio delay remains 96 ms.
-- ✅ **Original MiSound components:** original CAPI entry code and static module records are present in the ADSP firmware package; all five factory resource files match the captured Android files. This establishes component availability, not active MiSound processing or DSP ACK.
-- ⏳ **Current work:** sustained factory CDSP EQ → original Dolby, recovery and format qualification; the owning Windows ADM graph and original MiSound parameter control.
-- ❌ **Unconfirmed:** original MiSound processing, hardware PCM24, Atmos objects and acoustic crackle elimination.
+- ✅ **Original Dolby:** exact QMF/FFT output and state, 331,776 checked frames; matched median **17.60 → 13.19 ms (25.1%)**. Audio delay remains **96 ms**.
+- ✅ **Service recovery:** three quiet restarts kept the same processing worker with fresh frames and zero new bypass/drop/forward-gap frames. A further **3-minute two-application test** with a restart also passed. A bounded frontend outage no longer stops an already owned CPU stream.
+- ✅ **Application formats:** nine real PCM16/PCM24/Float32 × 44.1/48/96-kHz cases passed, **864,256 processed frames**, without new bypass/drop/forward gaps. The shared engine uses 48 kHz / Float32; hardware PCM24 is unconfirmed.
+- ✅ **Safe rollback:** streamed SHA256 verification and real return to verified processing preserve the bounded recovery policy and DSP safety block.
+- ⏳ **Current work:** retained FastRPC kernel allocation and an owning Windows ADM graph for original MiSound. Measured growth is **1,536 bytes per request**; continuous RPC processing remains disabled while original Dolby runs on the CPU. Original MiSound code and all five resource files are available, but live parameter ACK and processing remain unconfirmed.
+- ❌ **Unfinished:** full DSP/MiSound processing, seamless worker-crash recovery, 30-minute qualification, hardware PCM24, Atmos objects and acoustic crackle confirmation.
 
 [Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
