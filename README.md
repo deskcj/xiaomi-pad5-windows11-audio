@@ -6,23 +6,24 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
-### 2026-12-02 — more processing headroom for Dolby
+### 2026-12-02 — Qualcomm Hexagon DSP connection
 
-- ✅ Original Dolby stereo processing is preserved. In a matched digital comparison, median block time decreased **18.47 → 16.37 ms (11.4%)**, with identical output and processing state.
-- ✅ Two quiet application streams, ON/OFF and processing recovery work in the checked scenarios. Five-minute quiet playback completed without detected dropouts.
-- ⏳ Current work: demanding loud-passage crackle, seamless recovery, extended stability and real MiSound processing through Qualcomm DSP.
-- ❌ MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
+- ✅ Windows ARM64 → FastRPC → Hexagon → Windows works: all 256 PCM16 samples returned exactly, with matching hashes; median RPC **0.310 ms**.
+- ✅ 3,573 DSP requests over 60 seconds alongside two quiet Dolby playback clients: correct responses, no new fallback, drops or worker gaps.
+- ⏳ Current work: block PCM transfer and a compatible MiSound DSP graph; demanding-passage crackle and seamless Dolby recovery.
+- ❌ MiSound DSP, hardware PCM24 and Atmos objects are unfinished. The FastRPC prototype is not yet a real-time music processing path.
 
 [Results](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
 
 <details>
 <summary>Previous results</summary>
 
-#### 2026-12-02 — Qualcomm Hexagon transport
+#### 2026-12-02 — more processing headroom for Dolby
 
-- ✅ Windows ARM64 FastRPC roundtrip returned all 256 PCM16 samples exactly; input/output hashes match. Median sample RPC: 0.310 ms.
-- ✅ 3,573 bounded DSP requests over 60 seconds alongside two quiet Dolby playback clients: correct responses, no new playback fallback, drops or worker gaps.
-- ⏳ Block PCM processing and MiSound audio graph. This transport prototype is not yet a real-time audio processing path.
+- ✅ Original Dolby stereo processing is preserved. In a matched digital comparison, median block time decreased **18.47 → 16.37 ms (11.4%)**, with identical output and processing state.
+- ✅ Two quiet application streams, ON/OFF and processing recovery work in the checked scenarios. Five-minute quiet playback completed without detected dropouts.
+- ⏳ Current work: demanding loud-passage crackle, seamless recovery, extended stability and real MiSound processing through Qualcomm DSP.
+- ❌ MiSound DSP, hardware PCM24 and Atmos objects are unfinished.
 
 #### 2026-12-02 — faster Dolby recovery
 
