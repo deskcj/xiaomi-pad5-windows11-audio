@@ -6,6 +6,17 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
+### 2026-12-03 — Cycle86: preserving PCM through Dolby worker recovery
+
+- ✅ **Worker recovery:** input PCM stays in the queue until its processed reply is published. In the checked quiet worker-restart scenario, new bypass frames decreased from **1,024 to 0**; **51,200 fresh frames** and a further 15 seconds of stable playback were verified. Audio delay remains **96 ms**.
+- ✅ **Digital correctness:** the final candidate preserves original Dolby output for **196,608 frames**. Four interruption windows, partial requests, cursor wrap and queue-full refusal passed **407,930 assertions** on the isolated ARM64 fixture.
+- ✅ **DSP memory cause localized:** a lossless trace and offline driver analysis link **16 × 96 bytes per checked NN execute** to an allocated GUID string without cleanup in SMMU. The stock registered-buffer backend is incompatible with the current driver. This identifies the cause; the vendor memory leak is still unresolved.
+- ✅ **Mixed applications:** a 60-second quiet two-application test with one service restart completed with zero new bypass/drop/forward-gap frames and zero new DSP calls.
+- ⏳ **Current work:** preserving original adaptive Dolby state across worker replacement, extended playback and a compatible Windows ADM/resource path for original MiSound. Continuous FastRPC remains disabled.
+- ❌ **Unconfirmed:** original MiSound processing/DSP parameter ACK, hardware PCM24, Atmos objects, 30-minute qualification and acoustic crackle elimination.
+
+[Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
 ### 2026-12-03 — Cycle85: Dolby service continuity and DSP memory safety
 
 - ✅ **Original Dolby:** exact QMF/FFT output and state, 331,776 checked frames; matched median **17.60 → 13.19 ms (25.1%)**. Audio delay remains **96 ms**.
@@ -171,9 +182,9 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 | Four speakers | ✅ PCM16 playback works; factory calibration and amplifier protection are preserved. |
 | Dolby stereo | ✅ Processing, ON/OFF and mixed application streams work. Matched QMF/FFT comparison is 25.1% faster with exact original PCM/state. |
 | Stereo L/R and rotation | ✅ Digital checks and listening support correct channels, including inverted positions. |
-| Recovery | ✅ Fresh processing resumes after service/DSP interruption; 0.218 s service fallback in the checked scenario. ⏳ Seamless recovery. |
+| Recovery | ✅ Zero new bypass frames in the checked quiet CPU-worker replacement and service-restart tests. ⏳ Adaptive-state continuity and extended qualification. |
 | Crackle and distortion | ⏳ Quiet 15/20-minute multi-source playback had no new digital dropouts; acoustic confirmation on demanding music remains open. |
-| Qualcomm Hexagon DSP | ✅ Unity ordinary-app processing and digital factory EQ → original Dolby are verified. ⏳ Sustained factory EQ integration within the processing budget. |
+| Qualcomm Hexagon DSP | ✅ Earlier unity/factory-EQ digital prototypes verified. ⏳ Continuous RPC disabled: vendor SMMU allocation leak localized, unresolved. |
 | MiSound | ✅ Original CAPI code and factory resources identified. ⏳ Windows ADM graph/control. ❌ Original MiSound processing unconfirmed. |
 | Hardware PCM24 | ❌ Unfinished; the hardware audio path currently uses PCM16. |
 | Atmos objects | ❌ Unfinished. |
@@ -187,4 +198,5 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 [DonationAlerts](https://www.donationalerts.com/r/deskcj) · [Telegram](https://t.me/deskcj) · [Email](mailto:deskcj@gmail.com)
 
 Independent community project. Xiaomi, Qualcomm and Dolby names identify the hardware and technologies involved.
+
 
