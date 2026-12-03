@@ -2,7 +2,17 @@
 
 [← Current status](../../README.md)
 
-All 35 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 36 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle122–124: PCM and mapping ownership</summary>
+
+- ✅ **Original PCM media format:** 44-byte MEDIA_FMT_UPDATE_V2 with a 20-byte block, selector 27; the duplicate bit-depth field and all eight channel-map bytes are preserved. EWDK ARM64, 43 checks and 28 byte-exact original-instruction packets cover 16/24/32-bit fields, 44.1/48/96-kHz fields and 1/2/4/8 channels. These are packet parameters, not hardware-path qualification.
+- ✅ **Mapping ownership:** a synchronous adapter retains the allocation handle and source immediately; partial map is cleared before free and successful close clears the handle. Ambiguous power/unmap/free errors retain the owner and block repeated operations. Host backend: 1,038 ARM64 checks and 256 cycles. The live Qualcomm backend is not admitted; the SMMU leak is not claimed fixed.
+- ✅ **Exact SMMU ABI:** corrected the interface start 16 bytes after the QCADCM owner prefix. The original 400-byte/v0 provider table and six slots are captured in an isolated CPU harness with framework calls intercepted. The kernel ARM64 object passes 10 layout assertions and was only compiled. Original ref/deref callbacks only log; they do not prove lifetime or a D0 pin.
+- ⏳ **Next blocker:** actual allocator/map/unmap/address/power prerequisites, MDL/IOVA/cache coherence and safe free, then a compatible original MiSound graph/CAPI/resource path. Open/format/write/completion are prepared, but new DSP requests, ACK, loaded MiSound resources and processed PCM frames remain 0. Persistent FastRPC/SMMU, hardware PCM24 and Atmos are unconfirmed. No new playback or acoustic measurements; Dolby lab111 is preserved. Sources, binaries and archives stay local.
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle115–121: transport and ASM PCM preparation</summary>

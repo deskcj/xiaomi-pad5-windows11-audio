@@ -14,19 +14,30 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle115–121 · 2026-12-04
+## Latest result · Cycle122–124 · 2026-12-04
 
-- ✅ **On device:** fixed GLINK metadata GET returned correctly and cleaned up in **0.118 ms**. This is metadata-query timing, not DSP latency.
-- ✅ **ARM64 / digital bench:** **60 ASM open packets + 34 WRITE_V2 packets** match the original; **101 + 54 checks**. WRITE_DONE copying passes another **47 checks**. No PCM was sent to DSP.
-- ⏳ **MiSound:** ASM/ADM ownership, media format, mapping and factory graph. Live GLINK registration is blocked because provider D3 cleanup frees its handle.
-- ❌ **Unconfirmed:** MiSound DSP request/ACK/load/PCM — **0**; SMMU fix, hardware PCM24, Atmos and acoustic crackle elimination.
+- ✅ **PCM / ARM64:** 28 MEDIA_FMT_UPDATE packets match the original; 43 checks. Four-channel maps and original format fields are preserved; hardware PCM24 is not confirmed.
+- ✅ **Mapping ownership / bench:** 1,038 checks, 256 cycles; failure retains the handle and duplicate release is blocked. The exact 400-byte SMMU ABI is checked against the original and EWDK.
+- ⏳ **MiSound DSP:** actual graph/MDL/mapping ownership, cache synchronization and factory resources. SMMU ref/deref only log and do not prove lifetime.
+- ❌ **Unconfirmed:** MiSound DSP request/ACK/load/PCM — 0; live SMMU leak fix, hardware PCM24, Atmos and acoustic crackle elimination. No new playback tests.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-asm-transport-2026-12-04.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-pcm-and-mapping-2026-12-04.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>🕘 Project history · 10 previous stages</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle115–121: transport and ASM PCM preparation</summary>
+
+- ✅ **Real kernel GLINK GET:** one fixed query received the original 192-byte interface, returned version 0 for requested version 1. The 32-byte reply, interface release, target close and temporary helper cleanup were verified. 0.117709 ms measures metadata, not DSP/PCM latency. Audio configuration was preserved; new DSP requests 0.
+- ✅ **Original ASM:** the constructor requires 312 bytes and creates an ASM stream, not an ADM/COPP owner. ASM 0x0504→0x0407 and ADM 0x0505→0x0408 routes are separate. The ordinary write/duplex ARM64 codec passes 101 checks; 60 packets match the original QCADCM instructions byte for byte. Unknown and mapped branches are rejected.
+- ✅ **PCM WRITE_V2 preparation:** 52-byte packets with mapping bounds, address overflow, complete-frame and timestamp checks; 54 checks, 34 exact packets. Copying the three known WRITE_DONE fields passes 47 checks, including wrong token/route/buffer and poisoning source bytes after copying. Extended DSP status remains unqualified; these results do not authorize unmap or reuse.
+- ✅ **Safety:** 72 ARM64 APR request-ownership checks and 17 close/worker/buffer-fence checks. Isolated original GLINK execution attempted to free the same stale handle twice; every kernel import was intercepted. Live registration is blocked until provider power lifetime is qualified; the tablet was not subjected to that failure.
+- ⏳ **Next:** actual ASM/ADM ownership, PCM media format, mapping/cache synchronization/WRITE_DONE status and a compatible original MiSound factory graph. No new playback or acoustic measurements; quiet Dolby Cycle113 results are retained. MiSound DSP request/ACK/load/PCM 0; SMMU/FastRPC, hardware PCM24 and Atmos remain unconfirmed. Sources, binaries and intermediate experiments stay local.
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle112–114: GLINK and Dolby service recovery</summary>
@@ -128,21 +139,9 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 </details>
 
-<details>
-<summary>2026-12-03 — Cycle91: cancelable Dolby handoff</summary>
-
-- ✅ **Epoch handoff:** 1,169,536 frames match original Dolby outside measured fallback/ramp intervals in five windows. Full new-worker input hashes match the source; queue drop/gap counts are zero. These are private CPU/COM tests, without opening a sound device.
-- ✅ **Cancellation:** STOP passed after copy, reclaim and successor grant, before assignment and after authorization. Shutdown took 0.80–0.98 s without forced termination. A sent transaction cannot be aborted as unassigned; 1,634 native assertions verify ownership and immutable PCM journaling with no ongoing handle growth.
-- ✅ **Recovery guards:** a process-exit notification waits for the authenticated writer to stop; a newly assigned journal consumer must open its transport before streaming.
-- ✅ **MiSound resource preparation:** the original filename/full-read/profile mechanism is traced and ten new code spans match the actual ADSP image. Immutable factory-byte preparation passes six media cases and rejects seven corrupt/foreign resources. ⏳ Global cache lifetime/unwind remains unresolved; DSP loading/ACK and MiSound PCM are not confirmed.
-- ⏳ **Latency:** cold fallback measured 4.45–8.08 s. The latest warm test preserved exact output outside fallback but used 2,272 fallback frames, with first reply at 103.4 ms; seamless recovery is unconfirmed.
-- ⏳ **Next:** restore warm deadlines, shorten canceled-spare preparation and verify ON/OFF during recovery. MiSound resource loading and owned Windows DSP graph are in progress. ❌ Original MiSound DSP PCM, acoustic crackle elimination, hardware PCM24 and Atmos objects remain unconfirmed.
-
 </details>
 
-</details>
-
-[Full history — 35 updates](docs/history/audio-history.md)
+[Full history — 36 updates](docs/history/audio-history.md)
 <!-- audio-history:end -->
 
 ## Public builds

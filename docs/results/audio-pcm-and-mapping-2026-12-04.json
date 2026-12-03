@@ -1,0 +1,28 @@
+{
+  "Cycles": [
+    122,
+    123,
+    124
+  ],
+  "NativeArm64": true,
+  "MediaFormatChecks": 43,
+  "ExactOriginalMediaFormatPackets": 28,
+  "MappingOwnerChecks": 1038,
+  "HostMappingLifecycles": 256,
+  "OriginalSmmuTableBytes": 400,
+  "OriginalSmmuTableVersion": 0,
+  "KernelAbiCompiledOnly": true,
+  "KernelLayoutAssertions": 10,
+  "KernelExecuted": false,
+  "ProviderLifetimePinProven": false,
+  "NewLiveSmmuCalls": 0,
+  "NewDspRequests": 0,
+  "MiSoundDspAck": false,
+  "MiSoundResourceLoaded": false,
+  "MiSoundDspPcmFrames": 0,
+  "PoolLeakFixed": false,
+  "HardwarePcm24": false,
+  "Atmos": false,
+  "AcousticConfirmed": false,
+  "NewPlaybackFrames": 0
+}
