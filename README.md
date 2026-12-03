@@ -9,8 +9,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 ## What works and current work
 
 - ✅ **Verified:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
-- ✅ **Resolved:** repeated worker wakeups; exact two-stream recovery on the digital test bench.
-- ⏳ **In progress:** post-Cycle111 service recovery and ON/OFF, MiSound ADM/resources, safe FastRPC/SMMU.
+- ✅ **Resolved:** repeated worker wakeups; exact two-stream recovery; quiet service restarts and ON/OFF.
+- ⏳ **In progress:** GLINK/ADM ownership and original MiSound resources, safe FastRPC/SMMU.
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
