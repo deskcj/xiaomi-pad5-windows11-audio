@@ -6,6 +6,14 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
+### 2026-12-03 — Cycle92: CPU teardown and expired replies
+
+- ✅ **Original Dolby:** 585,216 frames match original PCM with zero fallback/unexpected output across normal, irregular blocks and reset in private CPU/COM tests.
+- ✅ **CPU-error recovery:** snapshot cleanup moves to a native owner in the same process after the actual writer stops. The tested reply arrives at 59.9 ms, before old-process exit at 120.4 ms; 196,384 frames are exact outside measured exclusions, with 160 fallback frames and zero queue drops/gaps. Existing writer-stop checks remain intact.
+- ✅ **Stream-end recovery:** two replacements preserve all 205,824 recovered input AND processed output frames against continuous original Dolby. 37,888 expired output frames are canceled after the consumer detaches; the prior full-queue timeout no longer occurs. No source samples or shared queue cursors are reset.
+- ✅ **MiSound host resources:** the original resource-context close is a no-op. A bounded validated host cache reuses two unchanged factory blobs for 128 concurrent references and publishes nothing on failed validation. ❌ This is not DSP loading/ACK or original MiSound PCM.
+- ⏳ **Still in progress:** cold fallback remains about 4.22 s; cancellation/ON-OFF with the new retirement path and ordinary-application qualification remain. No new playback/acoustic measurements. ❌ Acoustic crackle elimination, safe persistent FastRPC, hardware PCM24 and Atmos objects remain unconfirmed.
+
 ### 2026-12-03 — Cycle91: cancelable Dolby handoff
 
 - ✅ **Epoch handoff:** 1,169,536 frames match original Dolby outside measured fallback/ramp intervals in five windows. Full new-worker input hashes match the source; queue drop/gap counts are zero. These are private CPU/COM tests, without opening a sound device.
