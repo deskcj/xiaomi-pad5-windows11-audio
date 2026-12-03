@@ -6,6 +6,18 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
+### 2026-12-03 — Cycle89: bounded Dolby recovery and cancellation
+
+- ✅ **Warm CPU recovery:** all **196,608 frames** match continuous original Dolby, with **0 bypass/drop/gap** and the same **96-ms** delay. The final prototype's first reply arrived after **29.9 ms**, before old-process exit at **82.6 ms**. No sound device was opened.
+- ✅ **Cold continuation:** **206,624 input frames** were replayed from the journal without queue drops, processing errors or state divergence after recovery. Two consecutive replacements also preserved the original output outside the measured fallback/ramp intervals. ⏳ Cold recovery still used **200,032 fallback frames (4.17 s)** in the single-replacement test; this is not seamless recovery.
+- ✅ **Cancellation and limits:** actual receiver preparation and active journal replay were observed before shutdown. STOP now interrupts preparation before signal warmup completes; **384 private-pipe cases** passed with stable handle count after initialization. An isolated denied-memory build exited on timeout instead of waiting indefinitely. These are private CPU tests, not kernel fault injection.
+- ✅ **Reset race fixed:** an epoch change between render and reply publication cancels the old reply instead of terminating the worker with an ABI error. **585,216 frames** match original Dolby across normal/irregular blocks and reset. **128 isolated queue/journal epoch cases** preserved **131,072 fresh frames**, rejected stale replies and retained real ABI-error checks with zero handle growth.
+- ✅ **MiSound contract:** the original static module `0x1000a110` is `Mi3DAudioMappingSpkWrapper`, with a four-byte parameter `0x1000a130`. Its known default and code identity were qualified; this does not prove speaker-EQ resource loading or Windows DSP processing.
+- ⏳ **Current work:** worker exit with resource cleanup, receiver failure and ON/OFF through recovery and ordinary-application qualification. MiSound speaker-module graph/control and supported vendor SMMU cleanup remain open; continuous FastRPC stays disabled.
+- ❌ **Unconfirmed:** original MiSound processing/DSP ACK, hardware PCM24, Atmos objects and acoustic crackle elimination. No playback or acoustic test was performed in this cycle.
+
+[Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
 ### 2026-12-03 — Cycle88: original Dolby state through early CPU recovery
 
 - ✅ **Digital recovery prototype:** all **196,608 frames** match continuous original Dolby through one private CPU-worker replacement, with zero bypass/drop/gap frames and the same **96-ms** delay. The new reply arrived after **21.4 ms**, before old-process rundown completed at **95.8 ms**. This test opened no sound device.
@@ -217,7 +229,3 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 [DonationAlerts](https://www.donationalerts.com/r/deskcj) · [Telegram](https://t.me/deskcj) · [Email](mailto:deskcj@gmail.com)
 
 Independent community project. Xiaomi, Qualcomm and Dolby names identify the hardware and technologies involved.
-
-
-
-
