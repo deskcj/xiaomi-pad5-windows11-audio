@@ -6,6 +6,16 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
+### 2026-12-03 — Cycle90: CPU recovery ownership and original MiSound speaker contract
+
+- ✅ **Dolby continuity:** 585,216 frames match original PCM across normal/irregular blocks and reset. Warm replacement preserves 196,608 exact frames with 0 bypass/drop/gap, first reply 24.3 ms and the same 96-ms delay. All tests were private CPU fixtures, without opening a sound device.
+- ✅ **Failure recovery:** captured/granted actor ownership now covers CPU cleanup, receiver death before transport open and death during journal replay. Two replacements preserve original output outside measured fallback/ramp intervals with 0 queue drops or processing errors. ⏳ Graceful failure still used 89 ms of fallback; cold preparations used 4.67 s or 9.25 s total.
+- ✅ **Reset during replay:** all 196,608 fresh generation frames match original Dolby with 0 new fallback/drop. Obsolete generation data is discarded explicitly. CPU-error snapshot close avoids a measured 72-ms file flush; normal close retains flushing, and expedited exit is restricted to the audited CPU-only worker after cleanup.
+- ✅ **MiSound speaker core identified:** original module `0x1000a100` selects the four-channel factory resource and requires callback/ports/heap/media-format initialization. A verified host contract is implemented. ❌ Windows graph ownership, actual resource loading, DSP ACK and original MiSound PCM processing remain unconfirmed.
+- ⏳ **Next:** cancellation/ON-OFF and epoch changes during the handoff transaction; original speaker resource reader and supported SMMU cleanup. Continuous FastRPC remains disabled. ❌ Acoustic crackle elimination, hardware PCM24 and Atmos objects are unconfirmed; no new playback/acoustic test was performed.
+
+[Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
 ### 2026-12-03 — Cycle89: bounded Dolby recovery and cancellation
 
 - ✅ **Warm CPU recovery:** all **196,608 frames** match continuous original Dolby, with **0 bypass/drop/gap** and the same **96-ms** delay. The final prototype's first reply arrived after **29.9 ms**, before old-process exit at **82.6 ms**. No sound device was opened.
