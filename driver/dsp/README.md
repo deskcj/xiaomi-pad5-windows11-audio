@@ -44,6 +44,18 @@ This is a user-mode support library. Structural acceptance is not approval of ca
 
 The input must remain unchanged throughout a scan. Complete structural validation precedes callbacks; cancellation can still occur after earlier callbacks, leaving the optional summary untouched. Collect records before attempting a DSP transaction. Profile/module order and both selectors are preserved; DSP indices do not establish physical left/right speaker positions.
 
-From an ARM64 EWDK environment, run `powershell.exe -File .\Build-MiSoundSupport.ps1 -OutputDirectory <new-folder>`. It builds all ten components into `NabuMiSoundSupport.lib` and records the source hashes. No installation or device access occurs.
+From an ARM64 EWDK environment, run `powershell.exe -File .\Build-MiSoundSupport.ps1 -OutputDirectory <new-folder>`. It builds all eleven components into `NabuMiSoundSupport.lib` and records the source hashes. No installation or device access occurs.
 
 [Measured project status](../../docs/audio-system-progress.md)
+
+`QualcommAprRequest.c/.h` prepare the qualified 48-byte Windows ADM GET envelope. The in-band GET variant uses a zero mapping address/handle and accepts response capacities 16..120 bytes including the parameter header. It avoids an external response mapping; live ADM ownership, transport and token lifetime remain required. PREPARED is not DSP ACK. No device I/O, SET, module loading or audio processing is performed.
+
+`TestAprRequest.c` is a device-free regression for exact request bytes, boundary/alias checks, route reversal and rejection of stale or basic-only replies. It passed 14 checks on ARM64; the separate original-instruction comparison passed 19. Compile it separately from the support library (its `main` is not archived). From the ARM64 EWDK environment after building the library:
+
+```cmd
+cl /nologo /c /TC /MT /W4 /WX /O2 /GS /guard:cf /FoTestAprRequest.obj TestAprRequest.c
+link /nologo /machine:arm64 /guard:cf /dynamicbase /nxcompat /out:TestAprRequest.exe TestAprRequest.obj ARM64\Lab\NabuMiSoundSupport.lib kernel32.lib
+TestAprRequest.exe
+```
+
+`tools/RuntimeIdentity.py` separates native APO build identity from runtime file-content identity. Its caller must supply an independently trusted manifest hash; structural validation is not authentication or deployment approval. `tools/AudioEffectsProbe.cpp` uses standard Windows APIs to enumerate current effects, without Start, rendering, volume changes or effect state writes. Effect metadata is not proof of DSP PCM or acoustic quality.

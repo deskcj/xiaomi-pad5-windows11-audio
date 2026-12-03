@@ -1,0 +1,34 @@
+{
+  "Cycles": [
+    102,
+    103,
+    104,
+    105
+  ],
+  "Arm64Codec": true,
+  "OriginalInstructionChecks": 19,
+  "StandaloneCChecks": 14,
+  "LiveDirectDspRequests": 0,
+  "PcmFrames": 0,
+  "InBandCapacityIncludesParameterHeader": [
+    16,
+    120
+  ],
+  "SourceHasNoIo": true,
+  "WindowsTopologyDevices": 3,
+  "WindowsAudioModuleSupportedOnTraversedFilters": false,
+  "OemBasicSupportProperties": 3,
+  "WindowsReportedEffect": "AUDIO_EFFECT_TYPE_SPEAKER_PROTECTION",
+  "WindowsReportedState": "ON",
+  "CanSetState": false,
+  "AudioStreamStarted": false,
+  "FullTwoStreamQualification": false,
+  "RecoveryLatencyNewlyMeasured": false,
+  "PrivateBrokerStartupPassed": true,
+  "PrivateBrokerStartupSlots": 2,
+  "PrivateBrokerStartupPeakBytes": 197750784,
+  "NativeIdentityChecks": 4,
+  "OriginalMiSoundDspPcm": false,
+  "HardwarePcm24": false,
+  "Atmos": false
+}
