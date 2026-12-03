@@ -6,6 +6,16 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
+### 2026-12-03 — Cycle87 / Lab64: Dolby recovery without blocking journal writes
+
+- ✅ **Broker journal:** disk writes and flushes now run outside worker supervision. With an isolated 300-ms writer delay, 2,001 snapshots were accepted in **0.36 ms total**; latest-value delivery, write errors and 128 shutdown cycles passed without handle growth.
+- ✅ **Original Dolby:** **585,216 frames** match the reference across normal/irregular blocks and reset, with zero bypass or unexpected frames. Processing and the **96-ms** audio delay are preserved.
+- ✅ **Quiet playback:** one CPU-worker replacement produced **51,200 fresh frames**, zero new bypass/drop frames and a further 15 seconds of stable playback. This is a bounded playback result, not acoustic crackle qualification.
+- ⏳ **Current work:** preserving original adaptive state through delayed worker recovery, supported cleanup of the SMMU leak and a compatible Windows ADM/resource graph for original MiSound. Continuous FastRPC remains disabled.
+- ❌ **Unconfirmed:** original MiSound processing/DSP parameter ACK, hardware PCM24, Atmos objects, extended qualification and acoustic crackle elimination.
+
+[Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
 ### 2026-12-03 — Cycle86: preserving PCM through Dolby worker recovery
 
 - ✅ **Worker recovery:** input PCM stays in the queue until its processed reply is published. In the checked quiet worker-restart scenario, new bypass frames decreased from **1,024 to 0**; **51,200 fresh frames** and a further 15 seconds of stable playback were verified. Audio delay remains **96 ms**.
@@ -198,5 +208,6 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 [DonationAlerts](https://www.donationalerts.com/r/deskcj) · [Telegram](https://t.me/deskcj) · [Email](mailto:deskcj@gmail.com)
 
 Independent community project. Xiaomi, Qualcomm and Dolby names identify the hardware and technologies involved.
+
 
 
