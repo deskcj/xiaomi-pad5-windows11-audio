@@ -1,0 +1,41 @@
+{
+  "Cycles": [
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "DigitalOriginalCpu": {
+    "ExactFrames": 1179648,
+    "Fallback": 0,
+    "Drops": 0,
+    "Gaps": 0,
+    "FreshRepliesMs": [
+      53.2946875,
+      51.20489583333333
+    ],
+    "BufferMs": 96,
+    "CancellationStages": 6
+  },
+  "Playback": {
+    "Applications": 2,
+    "Seconds": 60,
+    "MeasuredFrames": 2863104,
+    "Bypass": 0,
+    "Drops": 0,
+    "ForwardGapFrames": 0,
+    "Peak": 0.000152588,
+    "QuietLimit": 0.004,
+    "ObservedApoSlots": 1,
+    "AcousticMeasurement": false
+  },
+  "OwnedReply": {
+    "Arm64Checks": 14,
+    "LiveDspRequests": 0,
+    "PcmFrames": 0
+  },
+  "MiSoundDspPcm": false,
+  "HardwarePcm24": false,
+  "Atmos": false
+}

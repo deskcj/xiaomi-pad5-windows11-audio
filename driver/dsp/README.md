@@ -44,7 +44,7 @@ This is a user-mode support library. Structural acceptance is not approval of ca
 
 The input must remain unchanged throughout a scan. Complete structural validation precedes callbacks; cancellation can still occur after earlier callbacks, leaving the optional summary untouched. Collect records before attempting a DSP transaction. Profile/module order and both selectors are preserved; DSP indices do not establish physical left/right speaker positions.
 
-From an ARM64 EWDK environment, run `powershell.exe -File .\Build-MiSoundSupport.ps1 -OutputDirectory <new-folder>`. It builds all eleven components into `NabuMiSoundSupport.lib` and records the source hashes. No installation or device access occurs.
+From an ARM64 EWDK environment, run `powershell.exe -File .\Build-MiSoundSupport.ps1 -OutputDirectory <new-folder>`. It builds all twelve components into `NabuMiSoundSupport.lib` and records the source hashes. No installation or device access occurs.
 
 [Measured project status](../../docs/audio-system-progress.md)
 
@@ -59,3 +59,13 @@ TestAprRequest.exe
 ```
 
 `tools/RuntimeIdentity.py` separates native APO build identity from runtime file-content identity. Its caller must supply an independently trusted manifest hash; structural validation is not authentication or deployment approval. `tools/AudioEffectsProbe.cpp` uses standard Windows APIs to enumerate current effects, without Start, rendering, volume changes or effect state writes. Effect metadata is not proof of DSP PCM or acoustic quality.
+
+`QualcommPpOwnedReply.c/.h` copy a validated ADM GET payload to caller-owned memory before a transport callback releases its borrowed packet/mapping. The existing endpoint, token, opcode, status and parameter checks remain mandatory. Callers must serialize against cancellation/unmapping and retain an owned transaction and immutable mapping; this helper does not create that ownership, send requests or implement MiSound. Short/invalid replies leave output untouched; overlap is supported. Zero-status basic GET responses still provide no parameter data.
+
+`TestOwnedReply.c` passed 14 native ARM64 checks, including consumer access after source release and rejected stale/error/basic replies with a real NOACCESS mapping. These are host memory/protocol fixtures, with zero live DSP requests and zero PCM frames. After building the library in the EWDK ARM64 environment:
+
+```cmd
+cl /nologo /c /TC /MT /W4 /WX /O2 /GS /guard:cf /FoTestOwnedReply.obj TestOwnedReply.c
+link /nologo /machine:arm64 /guard:cf /dynamicbase /nxcompat /out:TestOwnedReply.exe TestOwnedReply.obj ARM64\Lab\NabuMiSoundSupport.lib kernel32.lib
+TestOwnedReply.exe
+```
