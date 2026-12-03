@@ -1,0 +1,57 @@
+{
+  "Cycles": [
+    112,
+    113,
+    114
+  ],
+  "NativeGlinkMetadataChecks": 34,
+  "NativeLinkInboxChecks": 5037,
+  "ExactOrderedHostEvents": 5000,
+  "EventsAreNotPcm": true,
+  "KernelObjectCompiled": true,
+  "KernelExecuted": false,
+  "RealQuietFrames": 2819072,
+  "EmergencyBypassFrames": 0,
+  "DropFrames": 0,
+  "ForwardGapFrames": 0,
+  "TwoApplications": true,
+  "ScmRestarts": 3,
+  "ScmStopStartMs": [
+    250.0,
+    280.99999998812564,
+    297.0000000204891
+  ],
+  "FreshTelemetryObservedMs": [
+    609.0000000258442,
+    516.0000000032596,
+    734.0000000258442
+  ],
+  "TimingIsSampled": true,
+  "FreshFramesAfterRestarts": [
+    49152,
+    97280,
+    49152
+  ],
+  "OffIntentionalBypassFrames": 26401,
+  "OnFreshWetFrames": 27840,
+  "OutputPeak": 0.000152588,
+  "BufferMs": 96,
+  "VolumePreserved": true,
+  "PreferencePreserved": true,
+  "CommitHeadroomBytes": [
+    1525141504,
+    1465507840
+  ],
+  "PagedPoolBytes": [
+    5440577536,
+    5443022848
+  ],
+  "PoolLeakFixed": false,
+  "NewDspRequests": 0,
+  "MiSoundDspAck": false,
+  "MiSoundResourceLoaded": false,
+  "MiSoundDspPcmFrames": 0,
+  "AcousticConfirmed": false,
+  "HardwarePcm24": false,
+  "Atmos": false
+}
