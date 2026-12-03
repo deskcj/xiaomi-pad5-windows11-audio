@@ -6,6 +6,15 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
+### 2026-12-03 — Cycle88: original Dolby state through early CPU recovery
+
+- ✅ **Digital recovery prototype:** all **196,608 frames** match continuous original Dolby through one private CPU-worker replacement, with zero bypass/drop/gap frames and the same **96-ms** delay. The new reply arrived after **21.4 ms**, before old-process rundown completed at **95.8 ms**. This test opened no sound device.
+- ✅ **State integrity:** a completed snapshot followed by failure before reply publication now preserves the last acknowledged state. The failing control and repaired **1,318,912-byte** state were checked independently; ownership, resource identity and pending PCM passed the isolated ARM64 fixture.
+- ⏳ **Current work:** cold recovery without a ready spare, cancellation/receiver failure and ordinary-application playback qualification. Supported SMMU cleanup and the original MiSound Windows ADM/resource graph remain in progress; continuous FastRPC is disabled.
+- ❌ **Unconfirmed:** original MiSound processing/DSP ACK, hardware PCM24, Atmos objects, sustained qualification and acoustic crackle elimination. Digital correctness is not an acoustic result.
+
+[Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
 ### 2026-12-03 — Cycle87 / Lab64: Dolby recovery without blocking journal writes
 
 - ✅ **Broker journal:** disk writes and flushes now run outside worker supervision. With an isolated 300-ms writer delay, 2,001 snapshots were accepted in **0.36 ms total**; latest-value delivery, write errors and 128 shutdown cycles passed without handle growth.
@@ -208,6 +217,7 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 [DonationAlerts](https://www.donationalerts.com/r/deskcj) · [Telegram](https://t.me/deskcj) · [Email](mailto:deskcj@gmail.com)
 
 Independent community project. Xiaomi, Qualcomm and Dolby names identify the hardware and technologies involved.
+
 
 
 
