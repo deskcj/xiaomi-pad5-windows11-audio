@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 34 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 35 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle115–121: transport and ASM PCM preparation</summary>
+
+- ✅ **Real kernel GLINK GET:** one fixed query received the original 192-byte interface, returned version 0 for requested version 1. The 32-byte reply, interface release, target close and temporary helper cleanup were verified. 0.117709 ms measures metadata, not DSP/PCM latency. Audio configuration was preserved; new DSP requests 0.
+- ✅ **Original ASM:** the constructor requires 312 bytes and creates an ASM stream, not an ADM/COPP owner. ASM 0x0504→0x0407 and ADM 0x0505→0x0408 routes are separate. The ordinary write/duplex ARM64 codec passes 101 checks; 60 packets match the original QCADCM instructions byte for byte. Unknown and mapped branches are rejected.
+- ✅ **PCM WRITE_V2 preparation:** 52-byte packets with mapping bounds, address overflow, complete-frame and timestamp checks; 54 checks, 34 exact packets. Copying the three known WRITE_DONE fields passes 47 checks, including wrong token/route/buffer and poisoning source bytes after copying. Extended DSP status remains unqualified; these results do not authorize unmap or reuse.
+- ✅ **Safety:** 72 ARM64 APR request-ownership checks and 17 close/worker/buffer-fence checks. Isolated original GLINK execution attempted to free the same stale handle twice; every kernel import was intercepted. Live registration is blocked until provider power lifetime is qualified; the tablet was not subjected to that failure.
+- ⏳ **Next:** actual ASM/ADM ownership, PCM media format, mapping/cache synchronization/WRITE_DONE status and a compatible original MiSound factory graph. No new playback or acoustic measurements; quiet Dolby Cycle113 results are retained. MiSound DSP request/ACK/load/PCM 0; SMMU/FastRPC, hardware PCM24 and Atmos remain unconfirmed. Sources, binaries and intermediate experiments stay local.
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle112–114: GLINK and Dolby service recovery</summary>

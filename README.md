@@ -14,19 +14,30 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle112–114 · 2026-12-04
+## Latest result · Cycle115–121 · 2026-12-04
 
-- ✅ **Dolby / playback:** two applications, three service restarts and ON/OFF; **2,819,072 new frames, 0 emergency bypass/drop/gap**, 96-ms buffer, volume preserved.
-- ✅ **GLINK / isolated ARM64:** corrected the OEM returned interface version; **34 checks**. An owned queue copies borrowed callback state; **5,037 checks, 5,000 exact ordered events** — events, not DSP PCM.
-- ⏳ **Working on:** GLINK channel ownership, RX/TX completion and the ADM graph for original MiSound. Kernel execution and MiSound loading remain untested.
-- ❌ **MiSound DSP:** 0 new requests / ACK / PCM frames. FastRPC/SMMU, hardware PCM24, Atmos and acoustic crackle elimination remain open.
+- ✅ **On device:** fixed GLINK metadata GET returned correctly and cleaned up in **0.118 ms**. This is metadata-query timing, not DSP latency.
+- ✅ **ARM64 / digital bench:** **60 ASM open packets + 34 WRITE_V2 packets** match the original; **101 + 54 checks**. WRITE_DONE copying passes another **47 checks**. No PCM was sent to DSP.
+- ⏳ **MiSound:** ASM/ADM ownership, media format, mapping and factory graph. Live GLINK registration is blocked because provider D3 cleanup frees its handle.
+- ❌ **Unconfirmed:** MiSound DSP request/ACK/load/PCM — **0**; SMMU fix, hardware PCM24, Atmos and acoustic crackle elimination.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-glink-and-recovery-2026-12-04.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-asm-transport-2026-12-04.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>🕘 Project history · 10 previous stages</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle112–114: GLINK and Dolby service recovery</summary>
+
+- ✅ **GLINK correction:** QCADCM requests version 1; OEM GLINK registers and returns 0. Microsoft's KMDF source confirms the compatibility rule. Corrected metadata and cancellation after cleanup pass **34 EWDK ARM64 checks**. The kernel object was only compiled; no live kernel/GLINK/DSP query was executed.
+- ✅ **Notification ownership:** original SMEM/lpass is confirmed. GLINK can call back before registration returns, with a borrowed stack event under a spin lock. A bounded owned queue copies state, sequence and epoch without borrowed pointers. **5,037 ARM64 checks**, including **5,000 exact ordered events** across threads, overflow and a callback resuming after stop. These are host tests, not DSP PCM; final provider callback drain still needs qualification.
+- ✅ **Real quiet Dolby playback:** VLC + WASAPI, 60 seconds, three cooperative SCM stop/start cycles and ON/OFF — **2,819,072 new measured frames, 0 emergency bypass/drop/forward-gap**. Worker, generation and broker were retained. Fresh frames after restarts: **49,152 / 97,280 / 49,152**, three grace recoveries, 0 expirations. OFF: **26,401 intentional bypass frames**; ON: **27,840 fresh processed frames**. Peak **0.000153**, volume and original preference preserved, 96-ms buffer. No acoustic confirmation.
+- ✅ **Timing and resources:** SCM stop/start **250 / 281 / 297 ms**. Fresh telemetry observed at **609 / 516 / 734 ms** includes telemetry/poll sampling; this is not precise DSP/PCM latency. Commit headroom before/after **1,525,141,504 / 1,465,507,840 bytes**; paged pool **5,440,577,536 / 5,443,022,848 bytes**. These snapshots do not establish a leak fix. All test players ended.
+- ⏳ **Next:** RX/TX completion, close ACK, owned ADM graph and original MiSound resources. **New DSP requests 0; MiSound ACK/load/PCM 0**. Persistent FastRPC/SMMU, hardware PCM24 and Atmos remain unconfirmed. Sources, binaries and intermediate experiments stay local.
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle111: Dolby private-cursor wait</summary>
@@ -129,22 +140,9 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 </details>
 
-<details>
-<summary>2026-12-03 — Cycle90: CPU recovery ownership and original MiSound speaker contract</summary>
-
-- ✅ **Dolby continuity:** 585,216 frames match original PCM across normal/irregular blocks and reset. Warm replacement preserves 196,608 exact frames with 0 bypass/drop/gap, first reply 24.3 ms and the same 96-ms delay. All tests were private CPU fixtures, without opening a sound device.
-- ✅ **Failure recovery:** captured/granted actor ownership now covers CPU cleanup, receiver death before transport open and death during journal replay. Two replacements preserve original output outside measured fallback/ramp intervals with 0 queue drops or processing errors. ⏳ Graceful failure still used 89 ms of fallback; cold preparations used 4.67 s or 9.25 s total.
-- ✅ **Reset during replay:** all 196,608 fresh generation frames match original Dolby with 0 new fallback/drop. Obsolete generation data is discarded explicitly. CPU-error snapshot close avoids a measured 72-ms file flush; normal close retains flushing, and expedited exit is restricted to the audited CPU-only worker after cleanup.
-- ✅ **MiSound speaker core identified:** original module `0x1000a100` selects the four-channel factory resource and requires callback/ports/heap/media-format initialization. A verified host contract is implemented. ❌ Windows graph ownership, actual resource loading, DSP ACK and original MiSound PCM processing remain unconfirmed.
-- ⏳ **Next:** cancellation/ON-OFF and epoch changes during the handoff transaction; original speaker resource reader and supported SMMU cleanup. Continuous FastRPC remains disabled. ❌ Acoustic crackle elimination, hardware PCM24 and Atmos objects are unconfirmed; no new playback/acoustic test was performed.
-
-[Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
-
 </details>
 
-</details>
-
-[Full history — 34 updates](docs/history/audio-history.md)
+[Full history — 35 updates](docs/history/audio-history.md)
 <!-- audio-history:end -->
 
 ## Public builds
