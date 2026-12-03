@@ -1,0 +1,30 @@
+{
+  "Cycles": [
+    128,
+    129,
+    130
+  ],
+  "NativeArm64HostOnly": true,
+  "InterfaceGuardChecks": 1048,
+  "IndependentInterfaceOwnerCycles": 256,
+  "KernelLayoutAssertions": 9,
+  "KernelCompiledOnly": true,
+  "ReadDoneChecks": 375,
+  "ReadDoneExactOriginalFieldCopies": 4,
+  "ReadDonePcmBoundaryCases": 288,
+  "ReadDoneEnvelopeIsHostFixture": true,
+  "LiveReadDoneEnvelopeAndStatusQualified": false,
+  "ReadRequestChecks": 83,
+  "ExactOriginalReadRequestPackets": 64,
+  "ReadRequestPacketBytes": 40,
+  "NewLiveDspRequests": 0,
+  "MiSoundDspAck": false,
+  "MiSoundResourceLoaded": false,
+  "MiSoundDspPcmFrames": 0,
+  "SmmuLeakFixed": false,
+  "PersistentFastRpcQualified": false,
+  "HardwarePcm24": false,
+  "Atmos": false,
+  "NewPlaybackFrames": 0,
+  "AcousticCrackleEliminationConfirmed": false
+}

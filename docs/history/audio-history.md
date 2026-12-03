@@ -2,7 +2,19 @@
 
 [← Current status](../../README.md)
 
-All 36 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 37 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle128–130: interface rundown and PCM read</summary>
+
+- ✅ **Interface safety / ARM64 bench:** 1,048 checks, 256 cycles. Close waits for the active owner, rejects new calls and releases the reference once. Kernel code compiled; live DSP qualification remains open.
+- ✅ **PCM return / digital bench:** 64 READ packets match the original byte for byte; 83 checks. READ_DONE passes 375 checks and 4 field comparisons; foreign buffers, error status and out-of-bounds data are rejected. These are exchange preparations, not processed PCM frames.
+- ⏳ **MiSound DSP:** independently owned ASM/ADM graph, buffer lifetime/cache and factory module loading. Previously verified Dolby behavior is retained.
+- ❌ **Unconfirmed:** new MiSound request/ACK/resource/PCM — 0; SMMU/FastRPC leak fix, hardware PCM24, Atmos and acoustic crackle elimination. No new playback or acoustic measurements.
+
+[Measurements](../results/audio-asm-read-and-rundown-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle122–124: PCM and mapping ownership</summary>
