@@ -1,0 +1,37 @@
+{
+  "Cycle": 111,
+  "NativeArm64Checks": 18,
+  "OriginalCpuExactFrames": 1179648,
+  "Fallback": 0,
+  "Drops": 0,
+  "Gaps": 0,
+  "FreshReplyMs": [
+    42.66020833333334,
+    40.592135416666665
+  ],
+  "BufferMs": 96,
+  "QuietPlayback": {
+    "Seconds": 60,
+    "Applications": 2,
+    "SharedApoInstances": 1,
+    "MeasuredFrames": 2836480,
+    "Bypass": 0,
+    "Drops": 0,
+    "ForwardGap": 0,
+    "Peak": 0.000152588,
+    "VolumeUnchanged": true
+  },
+  "Idle": {
+    "Seconds": 3.015,
+    "PerWorkerWaits": 99,
+    "PerWorkerTimeouts": 99,
+    "SignalWakes": 0,
+    "NewFrames": 0
+  },
+  "AcousticConfirmation": false,
+  "ServiceRecoveryAfterFixTested": false,
+  "LiveDspRequests": 0,
+  "MiSoundDspPcm": false,
+  "HardwarePcm24": false,
+  "Atmos": false
+}
