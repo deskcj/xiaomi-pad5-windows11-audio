@@ -6,6 +6,14 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
+### 2026-12-03 — Cycle91: cancelable Dolby handoff
+
+- ✅ **Epoch handoff:** 1,169,536 frames match original Dolby outside measured fallback/ramp intervals in five windows. Full new-worker input hashes match the source; queue drop/gap counts are zero. These are private CPU/COM tests, without opening a sound device.
+- ✅ **Cancellation:** STOP passed after copy, reclaim and successor grant, before assignment and after authorization. Shutdown took 0.80–0.98 s without forced termination. A sent transaction cannot be aborted as unassigned; 1,634 native assertions verify ownership and immutable PCM journaling with no ongoing handle growth.
+- ✅ **Recovery guards:** a process-exit notification waits for the authenticated writer to stop; a newly assigned journal consumer must open its transport before streaming.
+- ⏳ **Latency:** cold fallback measured 4.45–8.08 s. The latest warm test preserved exact output outside fallback but used 2,272 fallback frames, with first reply at 103.4 ms; seamless recovery is unconfirmed.
+- ⏳ **Next:** restore warm deadlines, shorten canceled-spare preparation and verify ON/OFF during recovery. MiSound resource loading and owned Windows DSP graph are in progress. ❌ Original MiSound DSP PCM, acoustic crackle elimination, hardware PCM24 and Atmos objects remain unconfirmed.
+
 ### 2026-12-03 — Cycle90: CPU recovery ownership and original MiSound speaker contract
 
 - ✅ **Dolby continuity:** 585,216 frames match original PCM across normal/irregular blocks and reset. Warm replacement preserves 196,608 exact frames with 0 bypass/drop/gap, first reply 24.3 ms and the same 96-ms delay. All tests were private CPU fixtures, without opening a sound device.
