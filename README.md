@@ -6,6 +6,16 @@ Experimental audio driver for Xiaomi Pad 5 (nabu) and its four CS35L41 speakers.
 
 ## Update history
 
+### 2026-12-03 — Cycle98–101: exact Dolby state with less memory
+
+- ✅ **Original Dolby on CPU:** pristine state reduced from 17,338,368 to 1,318,912 bytes; the 16 MiB heap capacity is retained. All **24,576 PCM frames** match the previous representation, including repeat after reset. Separate runs show peak private bytes 115,494,912 → 87,384,064. This does not measure worker recovery latency.
+- ✅ **State protection:** ARM64/EWDK helper passes 12 private-memory checks and 10 original-CPU ownership/cursor/fallback checks. Nonzero unused state is retained in full; foreign thread/allocation changes are rejected before writes. Original Dolby and native broker bytes are retained.
+- ⏳ **Qualcomm/MiSound:** two active real ADCM interfaces and five original kernel callbacks are traced. Corrected size/version and unsupported commands that return zero without dispatch prevent false ACK conclusions. ADM graph ownership, original MiSound resources, DSP ACK and PCM processing are still unconfirmed.
+- ⏳ **Next:** qualify two simultaneous Dolby streams and recovery with native timing, then advance the owned ADM/resource path. The new two-stream test has not run; no new speaker playback/acoustic data. Source and binaries remain local.
+- ❌ **Unconfirmed:** safe persistent FastRPC/SMMU cleanup, original MiSound DSP audio, acoustic crackle elimination, hardware PCM24 and Atmos objects.
+
+[Status](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022)
+
 ### 2026-12-03 — Cycle96/97: reply lifetime and precise recovery measurements
 
 - ✅ **Receive-only host prototype:** 618 checks pass, including 64 duplicate-delivery races and 64 cancellation races. Stale token/epoch, timeout and canceled replies are rejected before reading unavailable input; a basic GET result never substitutes for parameter data. ARM64 code is built with EWDK. This is synthetic host validation, not a live DSP ACK.
