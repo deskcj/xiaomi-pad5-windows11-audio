@@ -2,7 +2,19 @@
 
 [← Current status](../../README.md)
 
-All 42 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 43 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle206–214: full original MiSound CAPI CPU prototype</summary>
+
+- ✅ **Full original MiSound core / CPU prototype:** seven factory profiles loaded into the original constructor; OAL1/NORM/OAL2 initialized. Original CAPI processes **384 frames / 1,536 samples** with explicit HOST adapters: **498 nonzero, 1,008 changed samples**; all **1,111 owned heap objects freed**. This is not DSP execution or acoustic verification.
+- ✅ **EWDK ARM64 preparation:** **69 checks** for the correct four-channel cache slot and **PCM32/Q27** contract. Float32 and ordinary Q31 are rejected before preparation; factory resource bytes are preserved.
+- ✅ **Smaller reference harness:** **48-MiB heap/metaspace**, **192-MiB job cap**, peak commit **168.7 MiB**. Output matches the earlier partial test byte for byte; constructor snapshots avoid repeated cold initialization. The 8-ms audio sample still takes **179 s on CPU**; real-time processing and tail drain are unconfirmed.
+- ⏳ **Current work:** Windows ADM/AMDB and file-provider ownership, D0/buffer/callback lifetime, then genuine MiSound DSP PCM and safe Dolby integration. ❌ New DSP requests/ACK/resources/PCM remain **0**; hardware PCM24, Atmos and crackle elimination are unconfirmed. No new playback or acoustic checks.
+
+[Measurements](../results/audio-original-misound-capi-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle197–203: full factory MiSound resources and OAL2 continuity</summary>
