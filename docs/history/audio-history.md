@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 45 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 46 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle232–235: quiet OEM APR trace and callback DLL lifetime</summary>
+
+- ✅ **Quiet OEM DSP-transport observation:** **356,802 client frames**, peak **0.000152588**; **1,699 requests** matched to Windows transport completions, **0 trace events/buffers lost**. This does not prove MiSound DSP processing. The worker-gap counter rose by **1**; acoustic crackle elimination remains unconfirmed.
+- ✅ **EWDK ARM64 fixes:** separated Windows wait status from DSP status and handled the original ADM OPEN/CLOSE shared header correctly: **30,768 decoder + 44 ledger checks**. Callback DLL now remains loaded through timeout/error and unloads after drain: **1,404 checks, 275 lifecycles**, private memory **946,176 → 946,176 bytes**, handles **56 → 56** on the isolated HOST bench.
+- ⏳ **Next:** real listener binding/vendor errors and independently owned ADM/AMDB/D0/buffers, then MiSound DSP replies and changed PCM with Dolby. ❌ **MiSound DSP ACK/PCM, hardware PCM24, Atmos and crackle elimination remain unconfirmed**. No acoustic measurement.
+
+[Measurements](../results/audio-oem-apr-and-library-lifetime-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle225–231: owned HOST callbacks and original zero-byte resource reads</summary>

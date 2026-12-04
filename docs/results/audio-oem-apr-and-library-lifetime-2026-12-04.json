@@ -1,0 +1,92 @@
+{
+  "Cycles": [
+    232,
+    233,
+    234,
+    235
+  ],
+  "Scope": "Existing OEM Windows graph observation plus isolated HOST decoder and library lifetime; not a MiSound DSP implementation",
+  "EwdkArm64": true,
+  "Playback": {
+    "ClientFrames": 356802,
+    "ClientFormat": "PCM16/44100",
+    "EngineFormat": "48000/32bit; hardware bit depth unqualified",
+    "Peak": 0.000152588,
+    "QuietCeiling": 0.004,
+    "VolumeUnchanged": true,
+    "AcousticMeasurement": false,
+    "WorkerGapCounterBefore": 3,
+    "WorkerGapCounterAfter": 4,
+    "WorkerGapCounterDelta": 1,
+    "DropFreePlaybackConfirmed": false
+  },
+  "Trace": {
+    "EventsSeen": 67612,
+    "SelectedWppEvents": 10095,
+    "EventsLost": 0,
+    "BuffersLost": 0,
+    "TraceBytes": 6029312,
+    "MinimumCommitHeadroom": 1453551616,
+    "TraceSha256": "781c2ddcf819c079cc86df473bfc81eb255670c598114a20f3d0d1091b1606ce"
+  },
+  "Decoder": {
+    "Checks": 30768,
+    "LedgerChecks": 44,
+    "MatchedTransportCompletions": 1699,
+    "TransportErrors": 0,
+    "ObservedAdmOperations": {
+      "0x1035b": 1,
+      "0x1035d": 10,
+      "0x1035e": 1664,
+      "0x10325": 1,
+      "0x10327": 1
+    },
+    "UnmatchedHeaderPairs": {
+      "0x10ddb": 799
+    },
+    "FirstHeaderMs": {
+      "Min": 0.1217,
+      "Median": 0.214,
+      "P95": 0.4692,
+      "P99": 0.6094,
+      "Max": 3.2507
+    },
+    "WaitMs": {
+      "Min": 0.1325,
+      "Median": 0.246,
+      "P95": 0.5104,
+      "P99": 0.6955,
+      "Max": 3.2596
+    },
+    "TimingScope": "Command transport; not audio latency",
+    "DspStatusKnown": 0,
+    "ParameterBodiesRecovered": 0,
+    "WindowsWaitIsNotDspAck": true,
+    "ProvenInPlaceHeaders": 2
+  },
+  "HostModule": {
+    "Checks": 1404,
+    "Loads": 275,
+    "Unloads": 275,
+    "PrivateBefore": 946176,
+    "PrivateAfter": 946176,
+    "HandlesBefore": 56,
+    "HandlesAfter": 56,
+    "TimeoutAndErrorRetainDll": true,
+    "CallbackLibraryOwnedByHostExecutable": true,
+    "PausedCallbackFixtureOnly": true,
+    "MemoryScope": "CPU HOST process, not kernel pool/SMMU"
+  },
+  "ManualDspRequests": 0,
+  "MiSoundDspAck": 0,
+  "MiSoundDspProcessedPcmFrames": 0,
+  "OriginalResourcesChanged": false,
+  "ActualWindowsListenerRegistered": false,
+  "VendorErrorTranslationQualified": false,
+  "IndependentWindowsAdmGraphQualified": false,
+  "PersistentFastRpcQualified": false,
+  "SmmuLeakFixed": false,
+  "HardwarePcm24": false,
+  "Atmos": false,
+  "AcousticCrackleElimination": false
+}
