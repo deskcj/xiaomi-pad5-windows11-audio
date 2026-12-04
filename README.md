@@ -14,18 +14,29 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle240–244 · 2026-12-04
+## Latest result · Cycle245–246 · 2026-12-04
 
-- ✅ **Actual Windows ACDB reads:** the original **56-byte / v1** OEM interface returned **59 device IDs (712 bytes)**, then **59 successful common-information reads (472 useful bytes)**. Interface plus database timings: **1.049 ms / 0.334 ms** for different requests, not DSP/audio latency. Temporary query references and scratch storage were released.
-- ✅ **EWDK ARM64:** both fixed read-only paths built; **16 new boundary checks + 4 ABI assertions** passed. Existing Dolby/CAPI tests were reused. The four Android speaker ACDB IDs are absent from this Windows catalog; copying those IDs into a graph is not qualified. This does not establish MiSound module absence.
-- ⏳ **Next:** device-specific configuration, compatible factory topology and independently owned ADM/D0/mappings. ❌ **Our DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustics; crackle elimination, safe persistent FastRPC, hardware PCM24 and Atmos remain unconfirmed.
+- ✅ **Actual OEM device profiles:** **59/59** read-only device-specific queries succeeded, **2,544 useful bytes**, **0.303 ms** for the whole interface/database batch. The new EWDK ARM64 reader uses the original **20-byte ABI / pointer at offset 12**, with four layout assertions. Total new HOST ACDB calls: **119**; this is not DSP/audio latency.
+- ✅ **Original port projection:** **55 actual HOST profiles** matched original ARM64 code in an isolated CPU guest. Four other-version records remain unqualified. The two four-channel profiles use **ADM live-capture mode 2**; no four-channel playback profile was found among the 55 qualified records. They cannot be used as a four-speaker MiSound playback route.
+- ⏳ **Next:** independently owned, compatible playback graph, D0 and buffers, then genuine MiSound resource loading and PCM. ❌ **Our DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback/acoustics; crackle elimination, persistent FastRPC, hardware PCM24 and Atmos remain unconfirmed.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-oem-acdb-catalog-2026-12-04.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-oem-device-profiles-2026-12-04.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle240–244: actual OEM ACDB device catalog and profile namespace</summary>
+
+- ✅ **Actual Windows ACDB reads:** the original **56-byte / v1** OEM interface returned **59 device IDs (712 bytes)**, then **59 successful common-information reads (472 useful bytes)**. Interface plus database timings: **1.049 ms / 0.334 ms** for different requests, not DSP/audio latency. Temporary query references and scratch storage were released.
+- ✅ **EWDK ARM64:** both fixed read-only paths built; **16 new boundary checks + 4 ABI assertions** passed. Existing Dolby/CAPI tests were reused. The four Android speaker ACDB IDs are absent from this Windows catalog; copying those IDs into a graph is not qualified. This does not establish MiSound module absence.
+- ⏳ **Next:** device-specific configuration, compatible factory topology and independently owned ADM/D0/mappings. ❌ **Our DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustics; crackle elimination, safe persistent FastRPC, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](docs/results/audio-oem-acdb-catalog-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle236–239: actual OEM subsystem binding and kernel reference lifetime</summary>
@@ -128,18 +139,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** original MiSound DSP requests/ACK/resources/PCM remain 0; safe persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic measurements.
 
 [Measurements](docs/results/audio-original-factory-reference-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle140–142: ADM resource ownership</summary>
-
-- ✅ **ADM / ARM64 prototype:** OPEN, factory-parameter and CLOSE preparation; **1,651 checks and 256 packets matching original instructions byte for byte**. This is a digital bench with no DSP requests.
-- ✅ **Resource ownership:** a late successful OPEN after cancellation retains COPP for close; a failed CLOSE keeps it. Counts above eight channels and truncated channel-map values are rejected before request preparation.
-- ⏳ **MiSound:** compatible factory graph, module loading and mapped-buffer lifetime/cache, then confirmed ACK and real PCM. Previously verified Dolby behavior is retained.
-- ❌ **Unconfirmed:** new MiSound application/ACK/resources/PCM — 0; SMMU/FastRPC leak fix, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic measurements.
-
-[Measurements](docs/results/audio-adm-ownership-2026-12-04.json)
 
 </details>
 

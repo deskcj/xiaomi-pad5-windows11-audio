@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 48 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 49 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle245–246: actual device profiles and capture versus playback</summary>
+
+- ✅ **Actual OEM device profiles:** **59/59** read-only device-specific queries succeeded, **2,544 useful bytes**, **0.303 ms** for the whole interface/database batch. The new EWDK ARM64 reader uses the original **20-byte ABI / pointer at offset 12**, with four layout assertions. Total new HOST ACDB calls: **119**; this is not DSP/audio latency.
+- ✅ **Original port projection:** **55 actual HOST profiles** matched original ARM64 code in an isolated CPU guest. Four other-version records remain unqualified. The two four-channel profiles use **ADM live-capture mode 2**; no four-channel playback profile was found among the 55 qualified records. They cannot be used as a four-speaker MiSound playback route.
+- ⏳ **Next:** independently owned, compatible playback graph, D0 and buffers, then genuine MiSound resource loading and PCM. ❌ **Our DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback/acoustics; crackle elimination, persistent FastRPC, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](../results/audio-oem-device-profiles-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle240–244: actual OEM ACDB device catalog and profile namespace</summary>

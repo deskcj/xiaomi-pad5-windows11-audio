@@ -1,0 +1,554 @@
+{
+  "Cycles": [
+    245,
+    246
+  ],
+  "Scope": "Actual OEM HOST device-specific reads and original CPU port projection, not DSP processing",
+  "EwdkArm64": true,
+  "SpecificInputBytes": 20,
+  "BufferPointerOffset": 12,
+  "NewKernelAbiAssertions": 4,
+  "UnchangedOutputBoundaryTests244Reused": true,
+  "HostAcdbCallsTotal": 119,
+  "NewSpecificCalls": 59,
+  "SuccessfulSpecificCalls": 59,
+  "UsefulSpecificBytes": 2544,
+  "PaddedTransportBytes": 8264,
+  "WholeInterfaceAndAcdbReadMs": 0.3030210209544748,
+  "TimingScope": "One metadata batch, not DSP/audio latency or a distribution",
+  "ResourcesBefore": {
+    "CommitTotal": 10688352256,
+    "CommitLimit": 12111560704,
+    "CommitPeak": 12111560704,
+    "PhysicalTotal": 5861564416,
+    "PhysicalAvailable": 1194995712,
+    "SystemCache": 1086214144,
+    "KernelTotal": 5996826624,
+    "KernelPaged": 5587791872,
+    "KernelNonpaged": 409034752,
+    "CommitHeadroom": 1423208448,
+    "HandleCount": 74308,
+    "ProcessCount": 173,
+    "ThreadCount": 1912
+  },
+  "ResourcesAfter": {
+    "CommitTotal": 10691940352,
+    "CommitLimit": 12111560704,
+    "CommitPeak": 12111560704,
+    "PhysicalTotal": 5861564416,
+    "PhysicalAvailable": 1195941888,
+    "SystemCache": 1086316544,
+    "KernelTotal": 5997154304,
+    "KernelPaged": 5587968000,
+    "KernelNonpaged": 409186304,
+    "CommitHeadroom": 1419620352,
+    "HandleCount": 74309,
+    "ProcessCount": 173,
+    "ThreadCount": 1908
+  },
+  "MemoryScope": "System snapshots include other processes; no kernel pool leak-freedom claim",
+  "CleanupVerified": true,
+  "OriginalCpuProfileComparisons": 55,
+  "QualifiedLegacyProfileCount": 55,
+  "ProjectedProfiles": [
+    {
+      "DeviceId": 81,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 9
+    },
+    {
+      "DeviceId": 77,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 9
+    },
+    {
+      "DeviceId": 78,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4006",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 9
+    },
+    {
+      "DeviceId": 79,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4006",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 70,
+      "DeviceType": "0x12a50",
+      "PortId": "0x1002",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 71,
+      "DeviceType": "0x12a50",
+      "PortId": "0x1004",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 74,
+      "DeviceType": "0x12a50",
+      "PortId": "0x1003",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 76,
+      "DeviceType": "0x12a50",
+      "PortId": "0x1007",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 80,
+      "DeviceType": "0x12a50",
+      "PortId": "0x1008",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 65,
+      "DeviceType": "0x12a50",
+      "PortId": "0x1000",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 3,
+      "DeviceType": "0x12a55",
+      "PortId": "0x8005",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 66,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4001",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 117,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 8
+    },
+    {
+      "DeviceId": 75,
+      "DeviceType": "0x12a50",
+      "PortId": "0x1001",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 2,
+      "DeviceType": "0x12a55",
+      "PortId": "0x8004",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 61,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4009",
+      "OriginalAdmMode": 2,
+      "Channels": 4,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 73,
+      "DeviceType": "0x12a50",
+      "PortId": "0x1006",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 107,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4002",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 30,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4000",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 7,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4000",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 6,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4001",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 85,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 8
+    },
+    {
+      "DeviceId": 33,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4001",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 82,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 8
+    },
+    {
+      "DeviceId": 4,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4001",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 84,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 8
+    },
+    {
+      "DeviceId": 88,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 8
+    },
+    {
+      "DeviceId": 18,
+      "DeviceType": "0x12a54",
+      "PortId": "0x6020",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 1984
+    },
+    {
+      "DeviceId": 91,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4002",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 28,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4002",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 26,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4002",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 17,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4002",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 86,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 8
+    },
+    {
+      "DeviceId": 83,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4005",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 8
+    },
+    {
+      "DeviceId": 16,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4003",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 8,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4003",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 10,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4002",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 92,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4002",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 100,
+      "DeviceType": "0x102a4",
+      "PortId": "0x7000",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 32767
+    },
+    {
+      "DeviceId": 98,
+      "DeviceType": "0x102a4",
+      "PortId": "0x7000",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 32767
+    },
+    {
+      "DeviceId": 102,
+      "DeviceType": "0x102a4",
+      "PortId": "0x7000",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 32767
+    },
+    {
+      "DeviceId": 101,
+      "DeviceType": "0x102a4",
+      "PortId": "0x7001",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 32767
+    },
+    {
+      "DeviceId": 103,
+      "DeviceType": "0x102a4",
+      "PortId": "0x7001",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 32767
+    },
+    {
+      "DeviceId": 99,
+      "DeviceType": "0x102a4",
+      "PortId": "0x7001",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 32767
+    },
+    {
+      "DeviceId": 9,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4002",
+      "OriginalAdmMode": 1,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 93,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4004",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 12,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4007",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 15,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4007",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 13,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4007",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 63,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4009",
+      "OriginalAdmMode": 2,
+      "Channels": 4,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 87,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4001",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 8
+    },
+    {
+      "DeviceId": 68,
+      "DeviceType": "0x12a52",
+      "PortId": "0x400d",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 1
+    },
+    {
+      "DeviceId": 69,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4004",
+      "OriginalAdmMode": 1,
+      "Channels": 2,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 11,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4007",
+      "OriginalAdmMode": 2,
+      "Channels": 1,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 34,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4001",
+      "OriginalAdmMode": 2,
+      "Channels": 2,
+      "SampleRateMask": 256
+    }
+  ],
+  "UnqualifiedVersions": [
+    {
+      "DeviceId": 96,
+      "VersionWord": 65537,
+      "Reason": "Not a qualified legacy profile"
+    },
+    {
+      "DeviceId": 95,
+      "VersionWord": 65537,
+      "Reason": "Not a qualified legacy profile"
+    },
+    {
+      "DeviceId": 97,
+      "VersionWord": 65537,
+      "Reason": "Not a qualified legacy profile"
+    },
+    {
+      "DeviceId": 94,
+      "VersionWord": 65537,
+      "Reason": "Not a qualified legacy profile"
+    }
+  ],
+  "FourChannelProfiles": [
+    {
+      "DeviceId": 61,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4009",
+      "OriginalAdmMode": 2,
+      "Channels": 4,
+      "SampleRateMask": 256
+    },
+    {
+      "DeviceId": 63,
+      "DeviceType": "0x12a52",
+      "PortId": "0x4009",
+      "OriginalAdmMode": 2,
+      "Channels": 4,
+      "SampleRateMask": 256
+    }
+  ],
+  "QualifiedFourChannelPlaybackProfiles": [],
+  "PhysicalSpeakerSidesConfirmed": false,
+  "HardwareFourSpeakerSupportRuledOut": false,
+  "AudioBypassDropGap": "Not applicable to metadata readers",
+  "ActualDspListenerRegistered": false,
+  "ManualDspRequests": 0,
+  "GenuineDspAck": 0,
+  "MiSoundResourcesLoaded": 0,
+  "MiSoundDspProcessedPcmFrames": 0,
+  "NewPlaybackFrames": 0,
+  "AcousticMeasurements": 0,
+  "IndependentGraphQualified": false,
+  "D0LeaseQualified": false,
+  "PersistentFastRpcQualified": false,
+  "SmmuLeakFixed": false,
+  "FactoryCalibrationChanged": false,
+  "HardwarePcm24": false,
+  "Atmos": false,
+  "AcousticCrackleElimination": false
+}
