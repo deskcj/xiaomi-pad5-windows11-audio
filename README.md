@@ -14,19 +14,30 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle206–214 · 2026-12-04
+## Latest result · Cycle218–224 · 2026-12-04
+
+- ✅ **MiSound resource transport / HOST:** implemented a read-only EWDK ARM64 adapter for the confirmed Windows `apps_std` open/read/close shapes: **173 native checks**, **11,312 factory bytes exact**; independent original Windows dispatcher CPU test: **87 checks**. Neither test executes MiSound on DSP.
+- ✅ **Cancellation and cleanup:** native adapter publishes open replies under the cancellation lock; **12,820 opens/closes, 0 live resources**. Separate provider test: **4,567 checks**, **1,077 lifecycles**; four repeat batches kept private memory at **19,230,720 bytes** and process handles at **164**. This does not fix the Qualcomm SMMU leak.
+- ⏳ **Next:** real Windows listener callback leases and shutdown, vendor error mapping, then owned ADM/AMDB/D0/mapping and MiSound DSP PCM with Dolby. ❌ New DSP requests/ACK/resources/PCM: **0**; hardware PCM24, Atmos and crackle elimination remain unconfirmed. No new playback or acoustic measurements.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-misound-resource-transport-2026-12-04.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle206–214: full original MiSound CAPI CPU prototype</summary>
 
 - ✅ **Full original MiSound core / CPU prototype:** seven factory profiles loaded into the original constructor; OAL1/NORM/OAL2 initialized. Original CAPI processes **384 frames / 1,536 samples** with explicit HOST adapters: **498 nonzero, 1,008 changed samples**; all **1,111 owned heap objects freed**. This is not DSP execution or acoustic verification.
 - ✅ **EWDK ARM64 preparation:** **69 checks** for the correct four-channel cache slot and **PCM32/Q27** contract. Float32 and ordinary Q31 are rejected before preparation; factory resource bytes are preserved.
 - ✅ **Smaller reference harness:** **48-MiB heap/metaspace**, **192-MiB job cap**, peak commit **168.7 MiB**. Output matches the earlier partial test byte for byte; constructor snapshots avoid repeated cold initialization. The 8-ms audio sample still takes **179 s on CPU**; real-time processing and tail drain are unconfirmed.
 - ⏳ **Current work:** Windows ADM/AMDB and file-provider ownership, D0/buffer/callback lifetime, then genuine MiSound DSP PCM and safe Dolby integration. ❌ New DSP requests/ACK/resources/PCM remain **0**; hardware PCM24, Atmos and crackle elimination are unconfirmed. No new playback or acoustic checks.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-original-misound-capi-2026-12-04.json)
-<!-- audio-latest:end -->
+[Measurements](docs/results/audio-original-misound-capi-2026-12-04.json)
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle197–203: full factory MiSound resources and OAL2 continuity</summary>
@@ -132,17 +143,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 </details>
 
-<details>
-<summary>2026-12-04 — Cycle111: Dolby private-cursor wait</summary>
-
-- ✅ **Fixed repeated idle wakeups:** the worker waits on its private replay cursor while retaining partial PCM until a full reply publishes. EWDK ARM64 passes **18 checks**, including unchanged cursor/data and normal stop.
-- ✅ **Original Dolby / isolated CPU:** two streams and two recoveries — **1,179,648 exact frames, 0 fallback/drop/gap**, fresh replies **42.660 / 40.592 ms**, buffer 96 ms.
-- ✅ **Real quiet playback:** VLC plus WASAPI, 60 seconds — **2,836,480 measured engine frames, 0 new bypass/drop/forward gap**, meter peak **0.000153**, volume unchanged. After playback, each worker made **99 waits/99 timeouts/0 signal wakes in 3.015 seconds**, with no new frames. The applications share one APO instance. Acoustic crackle elimination remains unconfirmed.
-- ⏳ **Next:** service recovery and ON/OFF in the real audio path after this change, then owned ADM/resources/transport for original MiSound. Native ADM reply-copy preparation remains qualified; real MiSound loading/ACK/DSP PCM and persistent FastRPC/SMMU cleanup are unfinished.
-- ❌ Hardware PCM24, Atmos and acoustic confirmation remain incomplete. Private recovery sources stay local until their dependency bundle is ready; binaries and failed prototypes are not published.
-
-</details>
-
 </details>
 
 [Full history](docs/history/audio-history.md)
@@ -157,3 +157,4 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 This is an independent community project. Company and product names identify the hardware and technologies involved.
 
 > Experimental kernel drivers are provided as is. Back up Windows and keep a recovery method available before installing a test build.
+

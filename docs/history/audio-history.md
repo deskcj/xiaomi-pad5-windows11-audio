@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 43 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 44 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle218–224: owned MiSound resource transport on HOST</summary>
+
+- ✅ **MiSound resource transport / HOST:** implemented a read-only EWDK ARM64 adapter for the confirmed Windows `apps_std` open/read/close shapes: **173 native checks**, **11,312 factory bytes exact**; independent original Windows dispatcher CPU test: **87 checks**. Neither test executes MiSound on DSP.
+- ✅ **Cancellation and cleanup:** native adapter publishes open replies under the cancellation lock; **12,820 opens/closes, 0 live resources**. Separate provider test: **4,567 checks**, **1,077 lifecycles**; four repeat batches kept private memory at **19,230,720 bytes** and process handles at **164**. This does not fix the Qualcomm SMMU leak.
+- ⏳ **Next:** real Windows listener callback leases and shutdown, vendor error mapping, then owned ADM/AMDB/D0/mapping and MiSound DSP PCM with Dolby. ❌ New DSP requests/ACK/resources/PCM: **0**; hardware PCM24, Atmos and crackle elimination remain unconfirmed. No new playback or acoustic measurements.
+
+[Measurements](../results/audio-misound-resource-transport-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle206–214: full original MiSound CAPI CPU prototype</summary>
@@ -494,3 +505,4 @@ All 43 entries are preserved. They describe each stage at its date; the current 
 - ✅ Original Dolby stereo processing was verified.
 
 </details>
+
