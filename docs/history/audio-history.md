@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 49 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 50 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle247–249: actual KS playback format and safe admission</summary>
+
+- ✅ **Real OEM playback interface:** the native ARM64 reader found **two render pins**. Pin 0 returned the concrete **PCM16 stereo / 48 kHz format, 82 bytes** through standard KS negotiation; the whole query process took **172 ms**, not DSP/audio latency. No pin or audio mapping was created.
+- ✅ **Safer diagnostics and builds:** **3 original-code CPU allocation cases + 2 admission/cancellation checks** passed. Pin-creation code is removed; `--open-stop` now stops before any device request. Sequential EWDK compile/link passed with **77.7 / 48.6 MiB** peaks under the unchanged 96 MiB limit. Dolby remains Ready/error 0.
+- ⏳ **Next:** qualify the OEM transport lifetime and independent power ownership before opening the playback graph. ❌ **Own DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustic measurements; crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](../results/audio-ks-playback-qualification-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle245–246: actual device profiles and capture versus playback</summary>
