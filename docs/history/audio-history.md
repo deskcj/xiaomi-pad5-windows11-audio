@@ -2,7 +2,19 @@
 
 [← Current status](../../README.md)
 
-All 41 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 42 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle197–203: full factory MiSound resources and OAL2 continuity</summary>
+
+- ✅ **Complete factory NORM resources / EWDK ARM64:** fixed the missing MMFD/MAXS media section needed by MBC0. Owned NORM/OAL2 copies preserve all **156 controls** across four profile variants; **577 native checks**. Copies survive resource release.
+- ✅ **Original MiSound modules on CPU:** PBE0, MBC0 and MMS0 each process **128 frames / 512 samples** and change **254 samples**; XTC0 matches its previous 128-frame reference byte for byte. All **334 allocations freed**. Modules were tested independently; the full DSP chain is not proved.
+- ✅ **Factory OAL2 continuity on CPU:** all **512 frames / 2,048 samples** return byte exact after **240 frames / 5 ms** of buffering. A 256-frame silent flush leaves **0 pending signal frames**; all 14 allocations freed. This measures the CPU reference, not hardware latency or limiting accuracy.
+- ⏳ **Current work:** compatible Windows ADM/AMDB graph, power/buffer lifetime and original DSP resource loading, then safe Dolby integration. ❌ **Unconfirmed:** new MiSound DSP requests/ACK/resources/PCM remain **0**; persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic checks.
+
+[Measurements](../results/audio-original-misound-modules-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle190–195: accurate factory XTC0/FIR and four logical channels</summary>
