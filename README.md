@@ -14,18 +14,29 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle247–249 · 2026-12-04
+## Latest result · Cycle250–252 · 2026-12-04
 
-- ✅ **Real OEM playback interface:** the native ARM64 reader found **two render pins**. Pin 0 returned the concrete **PCM16 stereo / 48 kHz format, 82 bytes** through standard KS negotiation; the whole query process took **172 ms**, not DSP/audio latency. No pin or audio mapping was created.
-- ✅ **Safer diagnostics and builds:** **3 original-code CPU allocation cases + 2 admission/cancellation checks** passed. Pin-creation code is removed; `--open-stop` now stops before any device request. Sequential EWDK compile/link passed with **77.7 / 48.6 MiB** peaks under the unchanged 96 MiB limit. Dolby remains Ready/error 0.
-- ⏳ **Next:** qualify the OEM transport lifetime and independent power ownership before opening the playback graph. ❌ **Own DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustic measurements; crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+- ✅ **Independent STOP pin on the tablet:** **5 pins created and closed**, each with **0 → 1 → 0 instances**, state STOP and no API errors. The prototype owns its pin, packet and worker thread through completion. No active DSP graph, PCM mapping or manual Qualcomm command was started.
+- ✅ **Repeat lifecycle and ARM64:** four owners in one process; **90 handles after every close**. Private memory increased once by **36 KiB**, then stayed flat across the next three opens. Pin construction after warmup: **0.111–0.113 ms**, not DSP/audio latency. **5 original-code lifetime checks + 10 format admission checks** passed; EWDK ARM64 builds passed. Dolby remains Ready/error 0.
+- ⏳ **Cycle253:** D0 ownership, WaveRT buffer lifetime and active graph creation, then a genuine DSP reply and MiSound. ❌ **MiSound resource loads/ACK/processed PCM: 0**. No new playback/acoustics; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-ks-playback-qualification-2026-12-04.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-owned-stop-lifecycle-2026-12-04.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle247–249: actual KS playback format and safe admission</summary>
+
+- ✅ **Real OEM playback interface:** the native ARM64 reader found **two render pins**. Pin 0 returned the concrete **PCM16 stereo / 48 kHz format, 82 bytes** through standard KS negotiation; the whole query process took **172 ms**, not DSP/audio latency. No pin or audio mapping was created.
+- ✅ **Safer diagnostics and builds:** **3 original-code CPU allocation cases + 2 admission/cancellation checks** passed. Pin-creation code is removed; `--open-stop` now stops before any device request. Sequential EWDK compile/link passed with **77.7 / 48.6 MiB** peaks under the unchanged 96 MiB limit. Dolby remains Ready/error 0.
+- ⏳ **Next:** qualify the OEM transport lifetime and independent power ownership before opening the playback graph. ❌ **Own DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustic measurements; crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](docs/results/audio-ks-playback-qualification-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle245–246: actual device profiles and capture versus playback</summary>
@@ -126,18 +137,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Current work:** compatible Windows ADM/AMDB graph, power/buffer ownership, full MiSound resource loading and safe Dolby integration. ❌ **Unconfirmed:** MiSound DSP new requests/ACK/resources/PCM remain **0**; safe persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic checks.
 
 [Measurements](docs/results/audio-original-xtc-accuracy-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle160–175: original NORM/XTC0 and ARM64 preparation</summary>
-
-- ✅ **Original NORM/XTC0 on CPU:** construction, factory parameters, OFF/ON and memory cleanup checked. L-only/R-only: **128 frames / 256 samples** per case; ON changes **248 samples**, OFF preserves PCM byte for byte. This is one MiSound stage, not DSP processing yet.
-- ✅ **EWDK ARM64:** NORM/XTC0 preparation from two original resources — **2,678 checks**, including **2,536 truncations against inaccessible memory**. All five controls stay byte exact; the copy survives resource release.
-- ⏳ **Current work:** FFT/FIR accuracy and PCM continuity across block sizes, then a compatible ADM/AMDB graph, power and buffer ownership.
-- ❌ **Unconfirmed:** full MiSound DSP requests/ACK/resources/PCM remain **0**; safe persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic checks.
-
-[Measurements](docs/results/audio-original-xtc-reference-2026-12-04.json)
 
 </details>
 

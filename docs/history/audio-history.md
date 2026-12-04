@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 50 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 51 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle250–252: independent STOP ownership and repeated tablet lifecycle</summary>
+
+- ✅ **Independent STOP pin on the tablet:** **5 pins created and closed**, each with **0 → 1 → 0 instances**, state STOP and no API errors. The prototype owns its pin, packet and worker thread through completion. No active DSP graph, PCM mapping or manual Qualcomm command was started.
+- ✅ **Repeat lifecycle and ARM64:** four owners in one process; **90 handles after every close**. Private memory increased once by **36 KiB**, then stayed flat across the next three opens. Pin construction after warmup: **0.111–0.113 ms**, not DSP/audio latency. **5 original-code lifetime checks + 10 format admission checks** passed; EWDK ARM64 builds passed. Dolby remains Ready/error 0.
+- ⏳ **Cycle253:** D0 ownership, WaveRT buffer lifetime and active graph creation, then a genuine DSP reply and MiSound. ❌ **MiSound resource loads/ACK/processed PCM: 0**. No new playback/acoustics; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](../results/audio-owned-stop-lifecycle-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle247–249: actual KS playback format and safe admission</summary>
