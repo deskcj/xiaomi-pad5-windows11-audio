@@ -2,7 +2,19 @@
 
 [← Current status](../../README.md)
 
-All 39 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 40 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle160–175: original NORM/XTC0 and ARM64 preparation</summary>
+
+- ✅ **Original NORM/XTC0 on CPU:** construction, factory parameters, OFF/ON and memory cleanup checked. L-only/R-only: **128 frames / 256 samples** per case; ON changes **248 samples**, OFF preserves PCM byte for byte. This is one MiSound stage, not DSP processing yet.
+- ✅ **EWDK ARM64:** NORM/XTC0 preparation from two original resources — **2,678 checks**, including **2,536 truncations against inaccessible memory**. All five controls stay byte exact; the copy survives resource release.
+- ⏳ **Current work:** FFT/FIR accuracy and PCM continuity across block sizes, then a compatible ADM/AMDB graph, power and buffer ownership.
+- ❌ **Unconfirmed:** full MiSound DSP requests/ACK/resources/PCM remain **0**; safe persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic checks.
+
+[Measurements](../results/audio-original-xtc-reference-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle151–158: original factory MiSound stage on a CPU bench</summary>
