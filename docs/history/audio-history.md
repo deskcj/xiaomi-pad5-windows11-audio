@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 44 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 45 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle225–231: owned HOST callbacks and original zero-byte resource reads</summary>
+
+- ✅ **Owned HOST callbacks / EWDK ARM64:** **1,710 checks**. Stop retains the provider and executing callback on timeout; duplicate release is rejected, concurrent Stop destroys once. Wait-failure and paused-callback cases use isolated test fixtures, absent from production.
+- ✅ **Original-compatible resource reads:** fixed rejected zero-byte reads, including null zero-capacity output. **18 cases match original Windows code**, **40 CPU-oracle checks**; integrated native path: **5,347 checks**, **1,058 contexts and 2,138 callbacks**, all freed. Four repeat batches kept private memory at **16,650,240 bytes** and handles at **135**.
+- ⏳ **Next:** actual Windows registry/cache lifetime and vendor errors, then independently owned ADM/AMDB/D0/mappings and MiSound DSP PCM with Dolby. ❌ New MiSound DSP requests/ACK/resources/PCM: **0**. HOST cleanup does not fix SMMU; hardware PCM24, Atmos and crackle elimination remain unconfirmed. No new playback or acoustics.
+
+[Measurements](../results/audio-misound-callback-lifetime-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle218–224: owned MiSound resource transport on HOST</summary>
