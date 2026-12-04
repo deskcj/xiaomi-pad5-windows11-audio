@@ -14,18 +14,29 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle253–254 · 2026-12-04
+## Latest result · Cycle256–257 · 2026-12-05
 
-- ✅ **Safer request admission:** the ARM64 prototype now permits only proven pin metadata and STOP-state reads. WaveRT BUFFER/unknown requests are blocked **before device I/O**. **3 admission checks + 4 original-code mapping/unmap checks** passed. The OEM allocator can return a valid HOST MDL after a mapping error; HOST free can continue after an unmap error. These failures were tested in an isolated CPU guest.
-- ✅ **Tablet regression:** STOP ownership still passes **0 → 1 → 0**, state STOP, no API errors; **6 total independent pins created/closed**. No buffer mapping or audio state change was attempted. Dolby remains Ready/error 0. Existing ARM64 and same-process lifecycle evidence was reused; no playback/acoustic test was repeated.
-- ⏳ **Cycle255:** provider D0 and mapping ownership/cleanup, then active graph, genuine DSP reply and MiSound. ❌ **MiSound loads/ACK/processed PCM: 0**. SMMU repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+- ✅ **Mapping ownership / EWDK ARM64:** the retained owner now binds each handle to its original backend. A changed context or callback is rejected **before any callback or state change**. The old wrong-backend cleanup was reproduced; the fix passes **11 focused cases / 35 assertions**, with **0 foreign callbacks** and no retry after an ambiguous unmap error. This is an isolated HOST test.
+- ✅ **Actual OEM power path:** **10 original-code CPU cases** identify configuration selection separately from PortCls idle policy. The OEM idle wrapper masks API errors and allows counter underflow/overflow; a zero return is insufficient for a D0 grant. Dolby remains Ready/error 0; previous playback evidence was retained.
+- ⏳ **Next:** qualify actual D0/removal and mapping completion before an active MiSound graph. ❌ **MiSound DSP loads/ACK/processed PCM: 0**. No new playback or acoustics; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-mapping-admission-2026-12-04.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-mapping-backend-and-idle-policy-2026-12-05.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle253–254: mapping request admission and original failure handling</summary>
+
+- ✅ **Safer request admission:** the ARM64 prototype now permits only proven pin metadata and STOP-state reads. WaveRT BUFFER/unknown requests are blocked **before device I/O**. **3 admission checks + 4 original-code mapping/unmap checks** passed. The OEM allocator can return a valid HOST MDL after a mapping error; HOST free can continue after an unmap error. These failures were tested in an isolated CPU guest.
+- ✅ **Tablet regression:** STOP ownership still passes **0 → 1 → 0**, state STOP, no API errors; **6 total independent pins created/closed**. No buffer mapping or audio state change was attempted. Dolby remains Ready/error 0. Existing ARM64 and same-process lifecycle evidence was reused; no playback/acoustic test was repeated.
+- ⏳ **Cycle255:** provider D0 and mapping ownership/cleanup, then active graph, genuine DSP reply and MiSound. ❌ **MiSound loads/ACK/processed PCM: 0**. SMMU repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](docs/results/audio-mapping-admission-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle250–252: independent STOP ownership and repeated tablet lifecycle</summary>
@@ -124,18 +135,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Current work:** Windows ADM/AMDB and file-provider ownership, D0/buffer/callback lifetime, then genuine MiSound DSP PCM and safe Dolby integration. ❌ New DSP requests/ACK/resources/PCM remain **0**; hardware PCM24, Atmos and crackle elimination are unconfirmed. No new playback or acoustic checks.
 
 [Measurements](docs/results/audio-original-misound-capi-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle197–203: full factory MiSound resources and OAL2 continuity</summary>
-
-- ✅ **Complete factory NORM resources / EWDK ARM64:** fixed the missing MMFD/MAXS media section needed by MBC0. Owned NORM/OAL2 copies preserve all **156 controls** across four profile variants; **577 native checks**. Copies survive resource release.
-- ✅ **Original MiSound modules on CPU:** PBE0, MBC0 and MMS0 each process **128 frames / 512 samples** and change **254 samples**; XTC0 matches its previous 128-frame reference byte for byte. All **334 allocations freed**. Modules were tested independently; the full DSP chain is not proved.
-- ✅ **Factory OAL2 continuity on CPU:** all **512 frames / 2,048 samples** return byte exact after **240 frames / 5 ms** of buffering. A 256-frame silent flush leaves **0 pending signal frames**; all 14 allocations freed. This measures the CPU reference, not hardware latency or limiting accuracy.
-- ⏳ **Current work:** compatible Windows ADM/AMDB graph, power/buffer lifetime and original DSP resource loading, then safe Dolby integration. ❌ **Unconfirmed:** new MiSound DSP requests/ACK/resources/PCM remain **0**; persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic checks.
-
-[Measurements](docs/results/audio-original-misound-modules-2026-12-04.json)
 
 </details>
 

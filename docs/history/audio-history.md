@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 52 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 53 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle256–257: backend identity and actual OEM idle policy</summary>
+
+- ✅ **Mapping ownership / EWDK ARM64:** the retained owner now binds each handle to its original backend. A changed context or callback is rejected **before any callback or state change**. The old wrong-backend cleanup was reproduced; the fix passes **11 focused cases / 35 assertions**, with **0 foreign callbacks** and no retry after an ambiguous unmap error. This is an isolated HOST test.
+- ✅ **Actual OEM power path:** **10 original-code CPU cases** identify configuration selection separately from PortCls idle policy. The OEM idle wrapper masks API errors and allows counter underflow/overflow; a zero return is insufficient for a D0 grant. Dolby remains Ready/error 0; previous playback evidence was retained.
+- ⏳ **Next:** qualify actual D0/removal and mapping completion before an active MiSound graph. ❌ **MiSound DSP loads/ACK/processed PCM: 0**. No new playback or acoustics; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](../results/audio-mapping-backend-and-idle-policy-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle253–254: mapping request admission and original failure handling</summary>
