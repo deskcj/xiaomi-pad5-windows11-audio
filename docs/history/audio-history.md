@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 51 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 52 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle253–254: mapping request admission and original failure handling</summary>
+
+- ✅ **Safer request admission:** the ARM64 prototype now permits only proven pin metadata and STOP-state reads. WaveRT BUFFER/unknown requests are blocked **before device I/O**. **3 admission checks + 4 original-code mapping/unmap checks** passed. The OEM allocator can return a valid HOST MDL after a mapping error; HOST free can continue after an unmap error. These failures were tested in an isolated CPU guest.
+- ✅ **Tablet regression:** STOP ownership still passes **0 → 1 → 0**, state STOP, no API errors; **6 total independent pins created/closed**. No buffer mapping or audio state change was attempted. Dolby remains Ready/error 0. Existing ARM64 and same-process lifecycle evidence was reused; no playback/acoustic test was repeated.
+- ⏳ **Cycle255:** provider D0 and mapping ownership/cleanup, then active graph, genuine DSP reply and MiSound. ❌ **MiSound loads/ACK/processed PCM: 0**. SMMU repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](../results/audio-mapping-admission-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle250–252: independent STOP ownership and repeated tablet lifecycle</summary>
