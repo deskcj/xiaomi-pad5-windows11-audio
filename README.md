@@ -14,18 +14,29 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle232–235 · 2026-12-04
+## Latest result · Cycle236–239 · 2026-12-04
 
-- ✅ **Quiet OEM DSP-transport observation:** **356,802 client frames**, peak **0.000152588**; **1,699 requests** matched to Windows transport completions, **0 trace events/buffers lost**. This does not prove MiSound DSP processing. The worker-gap counter rose by **1**; acoustic crackle elimination remains unconfirmed.
-- ✅ **EWDK ARM64 fixes:** separated Windows wait status from DSP status and handled the original ADM OPEN/CLOSE shared header correctly: **30,768 decoder + 44 ledger checks**. Callback DLL now remains loaded through timeout/error and unloads after drain: **1,404 checks, 275 lifecycles**, private memory **946,176 → 946,176 bytes**, handles **56 → 56** on the isolated HOST bench.
-- ⏳ **Next:** real listener binding/vendor errors and independently owned ADM/AMDB/D0/buffers, then MiSound DSP replies and changed PCM with Dolby. ❌ **MiSound DSP ACK/PCM, hardware PCM24, Atmos and crackle elimination remain unconfirmed**. No acoustic measurement.
+- ✅ **Actual OEM Windows interface:** the tablet returned the original **72-byte / v0x100** audio-subsystem table; **seven routine offsets matched QCADCM**. New kernel binding retains its reference with **EX_RUNDOWN_REF** and retires it after synchronous access. Two read-only queries: **0.357 / 0.143 ms**, cleanup verified. These are interface timings, not DSP or audio latency.
+- ✅ **EWDK ARM64:** **51 new interface-contract + 9 reference-transfer checks**; failed query and invalid ABI balance their references. APR copy validates the complete packet before publication: **4,192 checks**, oversized/truncated/mismatched bodies rejected. Existing CAPI and Dolby tests were reused without repetition.
+- ⏳ **MiSound:** independently owned frontend/topology, D0, mappings and real DSP replies remain required. ❌ **Our DSP listener registration, MiSound resource loads/ACK/PCM: 0**. Safe persistent FastRPC/SMMU, hardware PCM24, Atmos and acoustic crackle elimination remain unconfirmed. No new playback or acoustics.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-oem-apr-and-library-lifetime-2026-12-04.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-oem-subsystem-binding-2026-12-04.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle232–235: quiet OEM APR trace and callback DLL lifetime</summary>
+
+- ✅ **Quiet OEM DSP-transport observation:** **356,802 client frames**, peak **0.000152588**; **1,699 requests** matched to Windows transport completions, **0 trace events/buffers lost**. This does not prove MiSound DSP processing. The worker-gap counter rose by **1**; acoustic crackle elimination remains unconfirmed.
+- ✅ **EWDK ARM64 fixes:** separated Windows wait status from DSP status and handled the original ADM OPEN/CLOSE shared header correctly: **30,768 decoder + 44 ledger checks**. Callback DLL now remains loaded through timeout/error and unloads after drain: **1,404 checks, 275 lifecycles**, private memory **946,176 → 946,176 bytes**, handles **56 → 56** on the isolated HOST bench.
+- ⏳ **Next:** real listener binding/vendor errors and independently owned ADM/AMDB/D0/buffers, then MiSound DSP replies and changed PCM with Dolby. ❌ **MiSound DSP ACK/PCM, hardware PCM24, Atmos and crackle elimination remain unconfirmed**. No acoustic measurement.
+
+[Measurements](docs/results/audio-oem-apr-and-library-lifetime-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle225–231: owned HOST callbacks and original zero-byte resource reads</summary>
@@ -130,16 +141,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** new MiSound request/ACK/resource/PCM — 0; SMMU/FastRPC leak fix, hardware PCM24, Atmos and acoustic crackle elimination. No new playback or acoustic measurements.
 
 [Measurements](docs/results/audio-asm-read-and-rundown-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle122–124: PCM and mapping ownership</summary>
-
-- ✅ **Original PCM media format:** 44-byte MEDIA_FMT_UPDATE_V2 with a 20-byte block, selector 27; the duplicate bit-depth field and all eight channel-map bytes are preserved. EWDK ARM64, 43 checks and 28 byte-exact original-instruction packets cover 16/24/32-bit fields, 44.1/48/96-kHz fields and 1/2/4/8 channels. These are packet parameters, not hardware-path qualification.
-- ✅ **Mapping ownership:** a synchronous adapter retains the allocation handle and source immediately; partial map is cleared before free and successful close clears the handle. Ambiguous power/unmap/free errors retain the owner and block repeated operations. Host backend: 1,038 ARM64 checks and 256 cycles. The live Qualcomm backend is not admitted; the SMMU leak is not claimed fixed.
-- ✅ **Exact SMMU ABI:** corrected the interface start 16 bytes after the QCADCM owner prefix. The original 400-byte/v0 provider table and six slots are captured in an isolated CPU harness with framework calls intercepted. The kernel ARM64 object passes 10 layout assertions and was only compiled. Original ref/deref callbacks only log; they do not prove lifetime or a D0 pin.
-- ⏳ **Next blocker:** actual allocator/map/unmap/address/power prerequisites, MDL/IOVA/cache coherence and safe free, then a compatible original MiSound graph/CAPI/resource path. Open/format/write/completion are prepared, but new DSP requests, ACK, loaded MiSound resources and processed PCM frames remain 0. Persistent FastRPC/SMMU, hardware PCM24 and Atmos are unconfirmed. No new playback or acoustic measurements; Dolby lab111 is preserved. Sources, binaries and archives stay local.
 
 </details>
 

@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 46 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 47 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle236–239: actual OEM subsystem binding and kernel reference lifetime</summary>
+
+- ✅ **Actual OEM Windows interface:** the tablet returned the original **72-byte / v0x100** audio-subsystem table; **seven routine offsets matched QCADCM**. New kernel binding retains its reference with **EX_RUNDOWN_REF** and retires it after synchronous access. Two read-only queries: **0.357 / 0.143 ms**, cleanup verified. These are interface timings, not DSP or audio latency.
+- ✅ **EWDK ARM64:** **51 new interface-contract + 9 reference-transfer checks**; failed query and invalid ABI balance their references. APR copy validates the complete packet before publication: **4,192 checks**, oversized/truncated/mismatched bodies rejected. Existing CAPI and Dolby tests were reused without repetition.
+- ⏳ **MiSound:** independently owned frontend/topology, D0, mappings and real DSP replies remain required. ❌ **Our DSP listener registration, MiSound resource loads/ACK/PCM: 0**. Safe persistent FastRPC/SMMU, hardware PCM24, Atmos and acoustic crackle elimination remain unconfirmed. No new playback or acoustics.
+
+[Measurements](../results/audio-oem-subsystem-binding-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle232–235: quiet OEM APR trace and callback DLL lifetime</summary>
