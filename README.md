@@ -14,19 +14,31 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle140–142 · 2026-12-04
+## Latest result · Cycle151–158 · 2026-12-04
+
+- ✅ **First factory MiSound stage / OAL1:** original reader, AMP0 construction, parameters and object cleanup checked on a CPU bench. **4 logical channels, 192 frames / 768 exact samples**, 44.1/48/96 kHz host media fixtures; all **18 allocations freed**. This is not DSP processing yet.
+- ✅ **ARM64 resource preparation:** **478 checks**, including **344 PAGE_NOACCESS truncation boundaries**; late-record corruption and OAL1/SYSS mismatch rejected before publication. Digital AMP0 compatibility with original Dolby: **8,192 exact CPU frames**.
+- ⏳ **Current work:** complete factory NORM/OAL2 and compatible Windows ADM/AMDB graph, then genuine DSP ACK and PCM. Without its native helper, the checked offline Dolby renderer is slower than real time.
+- ❌ **Unconfirmed:** original MiSound DSP requests/ACK/resources/PCM remain 0; safe persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic measurements.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-original-factory-reference-2026-12-04.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle140–142: ADM resource ownership</summary>
 
 - ✅ **ADM / ARM64 prototype:** OPEN, factory-parameter and CLOSE preparation; **1,651 checks and 256 packets matching original instructions byte for byte**. This is a digital bench with no DSP requests.
 - ✅ **Resource ownership:** a late successful OPEN after cancellation retains COPP for close; a failed CLOSE keeps it. Counts above eight channels and truncated channel-map values are rejected before request preparation.
 - ⏳ **MiSound:** compatible factory graph, module loading and mapped-buffer lifetime/cache, then confirmed ACK and real PCM. Previously verified Dolby behavior is retained.
 - ❌ **Unconfirmed:** new MiSound application/ACK/resources/PCM — 0; SMMU/FastRPC leak fix, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic measurements.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-adm-ownership-2026-12-04.json)
-<!-- audio-latest:end -->
+[Measurements](docs/results/audio-adm-ownership-2026-12-04.json)
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle128–130: interface rundown and PCM read</summary>
@@ -125,17 +137,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ✅ **Dolby recovery measurements:** native cycle counters detect work in all 512 short intervals where coarse CPU time reads zero. Maximum sampling cost is 0.00172 ms; native test handles stay 54 → 54 and private bytes 724,992 → 724,992. The restore fixture retains the same state guards/writes; 38 wrapper checks pass. Actual recovery latency/fallback has not been retested.
 - ⏳ **Windows DSP integration:** pinned kernel interfaces distinguish SMMU, host ACDB/callbacks and SLIMbus from a module loader. Subsystem command ownership and the complete ADM/resource graph remain unresolved; original MiSound loading, DSP ACK and PCM are not confirmed.
 - ⏳ **Next:** qualify the owned subsystem/APR transport, then measure two-stream Dolby recovery with enough memory. No new sound-device playback or acoustic measurements; ❌ safe persistent FastRPC, crackle elimination, hardware PCM24 and Atmos objects remain unconfirmed.
-
-</details>
-
-<details>
-<summary>2026-12-03 — Cycle95: native ownership of original MiSound resources</summary>
-
-- ✅ **Native host resource provider:** two unchanged factory speaker files are validated before atomic publication; up to 64 leases, busy-close protection, stale-token rejection and cleanup on failed initialization. ARM64 code is built with EWDK.
-- ✅ **Host lifetime checks:** 1,922 checks include 256 initialization cycles, 1,024 concurrent lease cycles and 64 failed second-resource loads. Handles remain unchanged; measured private-memory delta is zero in this harness. A separate native 1,536-cycle run ends on a stable plateau after an 8 KiB increase.
-- ✅ **Original factory records:** all 14 profiles round-trip byte-exactly, including 38 internal module records and 464 parameter records. Four-channel differences are eight additional MMS0 records; opaque fields and coefficient bits are preserved.
-- ⏳ **Actual MiSound processing:** Windows ADSP/ADM resource ownership, original DSP loading, ACK and PCM processing remain unconfirmed. The current FastRPC/DMA combination is not admitted; exported mapping/registration symbols include unsupported stubs and a no-op.
-- ⏳ **Still open:** Dolby recovery deadlines with multiple streams, safe SMMU lifetime, real playback/acoustic qualification, hardware PCM24 and Atmos objects. No new playback or acoustic tests in this cycle.
 
 </details>
 

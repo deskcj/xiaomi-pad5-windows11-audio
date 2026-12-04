@@ -2,7 +2,19 @@
 
 [← Current status](../../README.md)
 
-All 38 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 39 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle151–158: original factory MiSound stage on a CPU bench</summary>
+
+- ✅ **First factory MiSound stage / OAL1:** original reader, AMP0 construction, parameters and object cleanup checked on a CPU bench. **4 logical channels, 192 frames / 768 exact samples**, 44.1/48/96 kHz host media fixtures; all **18 allocations freed**. This is not DSP processing yet.
+- ✅ **ARM64 resource preparation:** **478 checks**, including **344 PAGE_NOACCESS truncation boundaries**; late-record corruption and OAL1/SYSS mismatch rejected before publication. Digital AMP0 compatibility with original Dolby: **8,192 exact CPU frames**.
+- ⏳ **Current work:** complete factory NORM/OAL2 and compatible Windows ADM/AMDB graph, then genuine DSP ACK and PCM. Without its native helper, the checked offline Dolby renderer is slower than real time.
+- ❌ **Unconfirmed:** original MiSound DSP requests/ACK/resources/PCM remain 0; safe persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic measurements.
+
+[Measurements](../results/audio-original-factory-reference-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle140–142: ADM resource ownership</summary>
