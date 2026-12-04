@@ -1,0 +1,39 @@
+{
+  "Cycles": [
+    140,
+    141,
+    142
+  ],
+  "Evidence": "native ARM64 host and isolated original-instruction fixtures",
+  "Checks": 1651,
+  "OpenPackets": 128,
+  "ClosePackets": 64,
+  "CalibrationPackets": 64,
+  "PacketComparisons": 256,
+  "ProcessedDspPcmFrames": 0,
+  "LiveDspRequests": 0,
+  "GenuineDspAck": false,
+  "FactoryMiSoundLoaded": false,
+  "FactoryParametersApplied": false,
+  "ProviderDrainQualified": false,
+  "DigitalChecksPassed": true,
+  "NewPlaybackFrames": 0,
+  "AcousticMeasurements": 0,
+  "SmmuLeakFixed": false,
+  "PersistentFastRpcQualified": false,
+  "HardwarePcm24": false,
+  "Atmos": false,
+  "BuildPeakCommitBytes": [
+    41603072,
+    42336256,
+    33046528
+  ],
+  "TestPeakCommitBytes": [
+    61046784,
+    61087744,
+    61112320
+  ],
+  "CommitHeadroomBefore": 1337188352,
+  "CommitHeadroomAfter": 1274466304,
+  "MemoryComparisonIsSystemSnapshotNotSmmuLeakTest": true
+}

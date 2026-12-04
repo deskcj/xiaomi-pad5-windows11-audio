@@ -2,7 +2,19 @@
 
 [← Current status](../../README.md)
 
-All 37 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 38 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle140–142: ADM resource ownership</summary>
+
+- ✅ **ADM / ARM64 prototype:** OPEN, factory-parameter and CLOSE preparation; **1,651 checks and 256 packets matching original instructions byte for byte**. This is a digital bench with no DSP requests.
+- ✅ **Resource ownership:** a late successful OPEN after cancellation retains COPP for close; a failed CLOSE keeps it. Counts above eight channels and truncated channel-map values are rejected before request preparation.
+- ⏳ **MiSound:** compatible factory graph, module loading and mapped-buffer lifetime/cache, then confirmed ACK and real PCM. Previously verified Dolby behavior is retained.
+- ❌ **Unconfirmed:** new MiSound application/ACK/resources/PCM — 0; SMMU/FastRPC leak fix, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic measurements.
+
+[Measurements](../results/audio-adm-ownership-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle128–130: interface rundown and PCM read</summary>
