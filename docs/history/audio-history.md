@@ -2,7 +2,19 @@
 
 [← Current status](../../README.md)
 
-All 40 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 41 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle190–195: accurate factory XTC0/FIR and four logical channels</summary>
+
+- ✅ **Accurate factory XTC0/FIR CPU reference:** corrected an instruction-model error. FFT → IFFT error: **2.46×10⁻⁸**; original FIR with **513 factory coefficients**, 256 frames / 512 samples: **1.2×10⁻⁹** versus independent convolution. Factory DSP code and parameters are preserved.
+- ✅ **XTC0 continuity/control on CPU:** 2×128 versus 1×256 frames differ by only **3.09×10⁻¹⁰**; byte-exact output is not claimed. Repeated OFF/ON: **512 frames / 1,024 samples**; OFF preserves input bytes, ON processes a new signal. All objects are freed.
+- ✅ **Four logical channels:** two independent pairs, L-only/R-only — **256 frames / 1,024 samples**, pair outputs byte exact; each run ends with **128 frees, 0 outstanding allocations**. This is a digital bench, not physical-speaker measurement.
+- ⏳ **Current work:** compatible Windows ADM/AMDB graph, power/buffer ownership, full MiSound resource loading and safe Dolby integration. ❌ **Unconfirmed:** MiSound DSP new requests/ACK/resources/PCM remain **0**; safe persistent FastRPC/SMMU, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic checks.
+
+[Measurements](../results/audio-original-xtc-accuracy-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle160–175: original NORM/XTC0 and ARM64 preparation</summary>
