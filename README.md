@@ -14,18 +14,29 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle256–257 · 2026-12-05
+## Latest result · Cycle260–262 · 2026-12-05
 
-- ✅ **Mapping ownership / EWDK ARM64:** the retained owner now binds each handle to its original backend. A changed context or callback is rejected **before any callback or state change**. The old wrong-backend cleanup was reproduced; the fix passes **11 focused cases / 35 assertions**, with **0 foreign callbacks** and no retry after an ambiguous unmap error. This is an isolated HOST test.
-- ✅ **Actual OEM power path:** **10 original-code CPU cases** identify configuration selection separately from PortCls idle policy. The OEM idle wrapper masks API errors and allows counter underflow/overflow; a zero return is insufficient for a D0 grant. Dolby remains Ready/error 0; previous playback evidence was retained.
-- ⏳ **Next:** qualify actual D0/removal and mapping completion before an active MiSound graph. ❌ **MiSound DSP loads/ACK/processed PCM: 0**. No new playback or acoustics; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+- ✅ **D0 + mapping lifetime implemented / EWDK ARM64:** the new provider-side kernel library requires a D0 ticket **before allocation** and holds it through mapping retirement. Incomplete PCM operations block cleanup; pending power requests never enter the allocator; ambiguous errors retain ownership. **10 new isolated HOST cases / 18 assertions passed**. Earlier successful tests were reused.
+- ⏳ **Actual provider + owned ADM graph:** original power callbacks and the WaveRT ACQUIRE path are identified. The current Qualcomm provider does not expose the new contract; ACQUIRE includes parallel work and an unbounded wait. Hardware integration remains unqualified.
+- ❌ **MiSound DSP loads/ACK/processed PCM: 0.** No new playback or acoustics. Dolby remains Ready/error 0; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos are unconfirmed.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-mapping-backend-and-idle-policy-2026-12-05.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-d0-mapping-lifetime-2026-12-05.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-05 — Cycle256–257: backend identity and actual OEM idle policy</summary>
+
+- ✅ **Mapping ownership / EWDK ARM64:** the retained owner now binds each handle to its original backend. A changed context or callback is rejected **before any callback or state change**. The old wrong-backend cleanup was reproduced; the fix passes **11 focused cases / 35 assertions**, with **0 foreign callbacks** and no retry after an ambiguous unmap error. This is an isolated HOST test.
+- ✅ **Actual OEM power path:** **10 original-code CPU cases** identify configuration selection separately from PortCls idle policy. The OEM idle wrapper masks API errors and allows counter underflow/overflow; a zero return is insufficient for a D0 grant. Dolby remains Ready/error 0; previous playback evidence was retained.
+- ⏳ **Next:** qualify actual D0/removal and mapping completion before an active MiSound graph. ❌ **MiSound DSP loads/ACK/processed PCM: 0**. No new playback or acoustics; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](docs/results/audio-mapping-backend-and-idle-policy-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle253–254: mapping request admission and original failure handling</summary>
@@ -123,18 +134,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Next:** real Windows listener callback leases and shutdown, vendor error mapping, then owned ADM/AMDB/D0/mapping and MiSound DSP PCM with Dolby. ❌ New DSP requests/ACK/resources/PCM: **0**; hardware PCM24, Atmos and crackle elimination remain unconfirmed. No new playback or acoustic measurements.
 
 [Measurements](docs/results/audio-misound-resource-transport-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle206–214: full original MiSound CAPI CPU prototype</summary>
-
-- ✅ **Full original MiSound core / CPU prototype:** seven factory profiles loaded into the original constructor; OAL1/NORM/OAL2 initialized. Original CAPI processes **384 frames / 1,536 samples** with explicit HOST adapters: **498 nonzero, 1,008 changed samples**; all **1,111 owned heap objects freed**. This is not DSP execution or acoustic verification.
-- ✅ **EWDK ARM64 preparation:** **69 checks** for the correct four-channel cache slot and **PCM32/Q27** contract. Float32 and ordinary Q31 are rejected before preparation; factory resource bytes are preserved.
-- ✅ **Smaller reference harness:** **48-MiB heap/metaspace**, **192-MiB job cap**, peak commit **168.7 MiB**. Output matches the earlier partial test byte for byte; constructor snapshots avoid repeated cold initialization. The 8-ms audio sample still takes **179 s on CPU**; real-time processing and tail drain are unconfirmed.
-- ⏳ **Current work:** Windows ADM/AMDB and file-provider ownership, D0/buffer/callback lifetime, then genuine MiSound DSP PCM and safe Dolby integration. ❌ New DSP requests/ACK/resources/PCM remain **0**; hardware PCM24, Atmos and crackle elimination are unconfirmed. No new playback or acoustic checks.
-
-[Measurements](docs/results/audio-original-misound-capi-2026-12-04.json)
 
 </details>
 

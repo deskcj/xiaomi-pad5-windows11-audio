@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 53 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 54 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle260–262: provider D0 and mapping lifetime</summary>
+
+- ✅ **D0 + mapping lifetime implemented / EWDK ARM64:** the new provider-side kernel library requires a D0 ticket **before allocation** and holds it through mapping retirement. Incomplete PCM operations block cleanup; pending power requests never enter the allocator; ambiguous errors retain ownership. **10 new isolated HOST cases / 18 assertions passed**. Earlier successful tests were reused.
+- ⏳ **Actual provider + owned ADM graph:** original power callbacks and the WaveRT ACQUIRE path are identified. The current Qualcomm provider does not expose the new contract; ACQUIRE includes parallel work and an unbounded wait. Hardware integration remains unqualified.
+- ❌ **MiSound DSP loads/ACK/processed PCM: 0.** No new playback or acoustics. Dolby remains Ready/error 0; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos are unconfirmed.
+
+[Measurements](../results/audio-d0-mapping-lifetime-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle256–257: backend identity and actual OEM idle policy</summary>
