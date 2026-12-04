@@ -1,0 +1,974 @@
+{
+  "Cycles": [
+    240,
+    241,
+    242,
+    243,
+    244
+  ],
+  "Scope": "Actual OEM HOST ACDB database reads, not a registered DSP listener or processed audio",
+  "EwdkArm64": true,
+  "Interface": {
+    "Guid": "4ee2204f-14ff-4139-9853-0da54d6849d5",
+    "Bytes": 56,
+    "Version": 1,
+    "ActualKernelGetterInvoked": true
+  },
+  "HostAcdbCalls": 60,
+  "LiveReads": [
+    {
+      "Cycle": 242,
+      "Command": "0x11114",
+      "Param": "0x1117e",
+      "Devices": 59,
+      "UsefulBytes": 712,
+      "WholeInterfaceAndAcdbReadMs": 1.0494269954506308,
+      "CleanupVerified": true,
+      "ResourcesBefore": {
+        "CommitTotal": 10663251968,
+        "CommitLimit": 12111560704,
+        "CommitPeak": 12111560704,
+        "PhysicalTotal": 5861564416,
+        "PhysicalAvailable": 1267220480,
+        "SystemCache": 1264418816,
+        "KernelTotal": 5988610048,
+        "KernelPaged": 5583634432,
+        "KernelNonpaged": 404975616,
+        "CommitHeadroom": 1448308736,
+        "HandleCount": 73827,
+        "ProcessCount": 172,
+        "ThreadCount": 1881
+      },
+      "ResourcesAfter": {
+        "CommitTotal": 10667515904,
+        "CommitLimit": 12111560704,
+        "CommitPeak": 12111560704,
+        "PhysicalTotal": 5861564416,
+        "PhysicalAvailable": 1242812416,
+        "SystemCache": 1265688576,
+        "KernelTotal": 5989400576,
+        "KernelPaged": 5583908864,
+        "KernelNonpaged": 405491712,
+        "CommitHeadroom": 1444044800,
+        "HandleCount": 73828,
+        "ProcessCount": 172,
+        "ThreadCount": 1881
+      }
+    },
+    {
+      "Cycle": 244,
+      "Command": "0x11290",
+      "Calls": 59,
+      "Successes": 59,
+      "UsefulBytes": 472,
+      "PaddedTransportBytes": 8264,
+      "WholeInterfaceAndAcdbReadMs": 0.3343230055179447,
+      "CleanupVerified": true,
+      "ResourcesBefore": {
+        "CommitTotal": 10687119360,
+        "CommitLimit": 12111560704,
+        "CommitPeak": 12111560704,
+        "PhysicalTotal": 5861564416,
+        "PhysicalAvailable": 1207922688,
+        "SystemCache": 1075097600,
+        "KernelTotal": 5989888000,
+        "KernelPaged": 5585022976,
+        "KernelNonpaged": 404865024,
+        "CommitHeadroom": 1424441344,
+        "HandleCount": 73796,
+        "ProcessCount": 171,
+        "ThreadCount": 1875
+      },
+      "ResourcesAfter": {
+        "CommitTotal": 10695618560,
+        "CommitLimit": 12111560704,
+        "CommitPeak": 12111560704,
+        "PhysicalTotal": 5861564416,
+        "PhysicalAvailable": 1199710208,
+        "SystemCache": 1075539968,
+        "KernelTotal": 5990678528,
+        "KernelPaged": 5585281024,
+        "KernelNonpaged": 405397504,
+        "CommitHeadroom": 1415942144,
+        "HandleCount": 73796,
+        "ProcessCount": 171,
+        "ThreadCount": 1875
+      }
+    }
+  ],
+  "DeviceCapabilities": [
+    {
+      "DeviceId": 81,
+      "RawCapabilityWord1": 9,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 77,
+      "RawCapabilityWord1": 9,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 78,
+      "RawCapabilityWord1": 9,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 79,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 70,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 71,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 74,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 76,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 80,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 96,
+      "RawCapabilityWord1": 9,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 95,
+      "RawCapabilityWord1": 9,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 97,
+      "RawCapabilityWord1": 9,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 65,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 3
+    },
+    {
+      "DeviceId": 3,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 94,
+      "RawCapabilityWord1": 9,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 66,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 117,
+      "RawCapabilityWord1": 8,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 75,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 2,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 61,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 3
+    },
+    {
+      "DeviceId": 73,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 107,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 30,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 7,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 6,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 85,
+      "RawCapabilityWord1": 8,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 33,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 82,
+      "RawCapabilityWord1": 8,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 4,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 84,
+      "RawCapabilityWord1": 8,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 88,
+      "RawCapabilityWord1": 8,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 18,
+      "RawCapabilityWord1": 1984,
+      "RawCapabilityWord2": 3
+    },
+    {
+      "DeviceId": 91,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 28,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 26,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 17,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 86,
+      "RawCapabilityWord1": 8,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 83,
+      "RawCapabilityWord1": 8,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 16,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 8,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 10,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 92,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 100,
+      "RawCapabilityWord1": 32767,
+      "RawCapabilityWord2": 7
+    },
+    {
+      "DeviceId": 98,
+      "RawCapabilityWord1": 32767,
+      "RawCapabilityWord2": 7
+    },
+    {
+      "DeviceId": 102,
+      "RawCapabilityWord1": 32767,
+      "RawCapabilityWord2": 7
+    },
+    {
+      "DeviceId": 101,
+      "RawCapabilityWord1": 32767,
+      "RawCapabilityWord2": 7
+    },
+    {
+      "DeviceId": 103,
+      "RawCapabilityWord1": 32767,
+      "RawCapabilityWord2": 7
+    },
+    {
+      "DeviceId": 99,
+      "RawCapabilityWord1": 32767,
+      "RawCapabilityWord2": 7
+    },
+    {
+      "DeviceId": 9,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 93,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 12,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 15,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 13,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 63,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 3
+    },
+    {
+      "DeviceId": 87,
+      "RawCapabilityWord1": 8,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 68,
+      "RawCapabilityWord1": 1,
+      "RawCapabilityWord2": 4
+    },
+    {
+      "DeviceId": 69,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 2
+    },
+    {
+      "DeviceId": 11,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    },
+    {
+      "DeviceId": 34,
+      "RawCapabilityWord1": 256,
+      "RawCapabilityWord2": 1
+    }
+  ],
+  "DeviceCommonInformation": [
+    {
+      "DeviceId": 81,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 77,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 78,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 79,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 70,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76368
+      ]
+    },
+    {
+      "DeviceId": 71,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76368
+      ]
+    },
+    {
+      "DeviceId": 74,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76368
+      ]
+    },
+    {
+      "DeviceId": 76,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76368
+      ]
+    },
+    {
+      "DeviceId": 80,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76368
+      ]
+    },
+    {
+      "DeviceId": 96,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76369
+      ]
+    },
+    {
+      "DeviceId": 95,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76369
+      ]
+    },
+    {
+      "DeviceId": 97,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76369
+      ]
+    },
+    {
+      "DeviceId": 65,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76368
+      ]
+    },
+    {
+      "DeviceId": 3,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76373
+      ]
+    },
+    {
+      "DeviceId": 94,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76369
+      ]
+    },
+    {
+      "DeviceId": 66,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 117,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 75,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76368
+      ]
+    },
+    {
+      "DeviceId": 2,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76373
+      ]
+    },
+    {
+      "DeviceId": 61,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 73,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76368
+      ]
+    },
+    {
+      "DeviceId": 107,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 30,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 7,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 6,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 85,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 33,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 82,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 4,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 84,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 88,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 18,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76372
+      ]
+    },
+    {
+      "DeviceId": 91,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 28,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 26,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 17,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 86,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 83,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 16,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 8,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 10,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 92,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 100,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        66212
+      ]
+    },
+    {
+      "DeviceId": 98,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        66212
+      ]
+    },
+    {
+      "DeviceId": 102,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        66212
+      ]
+    },
+    {
+      "DeviceId": 101,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        66212
+      ]
+    },
+    {
+      "DeviceId": 103,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        66212
+      ]
+    },
+    {
+      "DeviceId": 99,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        66212
+      ]
+    },
+    {
+      "DeviceId": 9,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 93,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 12,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 15,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 13,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 63,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 87,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 68,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 69,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 11,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    },
+    {
+      "DeviceId": 34,
+      "Status": 0,
+      "Bytes": 8,
+      "Words": [
+        70311,
+        76370
+      ]
+    }
+  ],
+  "AndroidSpeakerIds": [
+    {
+      "Name": "SND_DEVICE_OUT_SPEAKER",
+      "AcdbId": 10011,
+      "InWindowsCatalog": false
+    },
+    {
+      "Name": "SND_DEVICE_OUT_SPEAKER_LEFT",
+      "AcdbId": 10031,
+      "InWindowsCatalog": false
+    },
+    {
+      "Name": "SND_DEVICE_OUT_SPEAKER_RIGHT",
+      "AcdbId": 10030,
+      "InWindowsCatalog": false
+    },
+    {
+      "Name": "SND_DEVICE_OUT_SPEAKER_PROTECTED",
+      "AcdbId": 124,
+      "InWindowsCatalog": false
+    }
+  ],
+  "DirectAndroidIdReuseQualified": false,
+  "MiSoundModuleAbsenceInferred": false,
+  "NativeBoundaryChecks": 16,
+  "NativeAbiAssertions": 4,
+  "ExistingDolbyAndCapiTestsNotRepeated": true,
+  "MemoryScope": "System-wide snapshots include other processes; no kernel pool leak-freedom claim",
+  "TimingScope": "Different metadata requests, not a distribution, DSP latency or measured performance improvement",
+  "AudioFrameBypassDropGap": "Not applicable to metadata readers",
+  "ActualDspListenerRegistered": false,
+  "ManualDspRequests": 0,
+  "GenuineDspAck": 0,
+  "MiSoundResourcesLoaded": 0,
+  "MiSoundDspProcessedPcmFrames": 0,
+  "NewPlaybackFrames": 0,
+  "AcousticMeasurements": 0,
+  "IndependentGraphQualified": false,
+  "D0LeaseQualified": false,
+  "PersistentFastRpcQualified": false,
+  "SmmuLeakFixed": false,
+  "FactoryCalibrationChanged": false,
+  "HardwarePcm24": false,
+  "Atmos": false,
+  "AcousticCrackleElimination": false
+}

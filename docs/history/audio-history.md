@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 47 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 48 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-04 — Cycle240–244: actual OEM ACDB device catalog and profile namespace</summary>
+
+- ✅ **Actual Windows ACDB reads:** the original **56-byte / v1** OEM interface returned **59 device IDs (712 bytes)**, then **59 successful common-information reads (472 useful bytes)**. Interface plus database timings: **1.049 ms / 0.334 ms** for different requests, not DSP/audio latency. Temporary query references and scratch storage were released.
+- ✅ **EWDK ARM64:** both fixed read-only paths built; **16 new boundary checks + 4 ABI assertions** passed. Existing Dolby/CAPI tests were reused. The four Android speaker ACDB IDs are absent from this Windows catalog; copying those IDs into a graph is not qualified. This does not establish MiSound module absence.
+- ⏳ **Next:** device-specific configuration, compatible factory topology and independently owned ADM/D0/mappings. ❌ **Our DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustics; crackle elimination, safe persistent FastRPC, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](../results/audio-oem-acdb-catalog-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle236–239: actual OEM subsystem binding and kernel reference lifetime</summary>

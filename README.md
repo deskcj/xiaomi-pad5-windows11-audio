@@ -14,18 +14,29 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle236–239 · 2026-12-04
+## Latest result · Cycle240–244 · 2026-12-04
 
-- ✅ **Actual OEM Windows interface:** the tablet returned the original **72-byte / v0x100** audio-subsystem table; **seven routine offsets matched QCADCM**. New kernel binding retains its reference with **EX_RUNDOWN_REF** and retires it after synchronous access. Two read-only queries: **0.357 / 0.143 ms**, cleanup verified. These are interface timings, not DSP or audio latency.
-- ✅ **EWDK ARM64:** **51 new interface-contract + 9 reference-transfer checks**; failed query and invalid ABI balance their references. APR copy validates the complete packet before publication: **4,192 checks**, oversized/truncated/mismatched bodies rejected. Existing CAPI and Dolby tests were reused without repetition.
-- ⏳ **MiSound:** independently owned frontend/topology, D0, mappings and real DSP replies remain required. ❌ **Our DSP listener registration, MiSound resource loads/ACK/PCM: 0**. Safe persistent FastRPC/SMMU, hardware PCM24, Atmos and acoustic crackle elimination remain unconfirmed. No new playback or acoustics.
+- ✅ **Actual Windows ACDB reads:** the original **56-byte / v1** OEM interface returned **59 device IDs (712 bytes)**, then **59 successful common-information reads (472 useful bytes)**. Interface plus database timings: **1.049 ms / 0.334 ms** for different requests, not DSP/audio latency. Temporary query references and scratch storage were released.
+- ✅ **EWDK ARM64:** both fixed read-only paths built; **16 new boundary checks + 4 ABI assertions** passed. Existing Dolby/CAPI tests were reused. The four Android speaker ACDB IDs are absent from this Windows catalog; copying those IDs into a graph is not qualified. This does not establish MiSound module absence.
+- ⏳ **Next:** device-specific configuration, compatible factory topology and independently owned ADM/D0/mappings. ❌ **Our DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustics; crackle elimination, safe persistent FastRPC, hardware PCM24 and Atmos remain unconfirmed.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-oem-subsystem-binding-2026-12-04.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-oem-acdb-catalog-2026-12-04.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-04 — Cycle236–239: actual OEM subsystem binding and kernel reference lifetime</summary>
+
+- ✅ **Actual OEM Windows interface:** the tablet returned the original **72-byte / v0x100** audio-subsystem table; **seven routine offsets matched QCADCM**. New kernel binding retains its reference with **EX_RUNDOWN_REF** and retires it after synchronous access. Two read-only queries: **0.357 / 0.143 ms**, cleanup verified. These are interface timings, not DSP or audio latency.
+- ✅ **EWDK ARM64:** **51 new interface-contract + 9 reference-transfer checks**; failed query and invalid ABI balance their references. APR copy validates the complete packet before publication: **4,192 checks**, oversized/truncated/mismatched bodies rejected. Existing CAPI and Dolby tests were reused without repetition.
+- ⏳ **MiSound:** independently owned frontend/topology, D0, mappings and real DSP replies remain required. ❌ **Our DSP listener registration, MiSound resource loads/ACK/PCM: 0**. Safe persistent FastRPC/SMMU, hardware PCM24, Atmos and acoustic crackle elimination remain unconfirmed. No new playback or acoustics.
+
+[Measurements](docs/results/audio-oem-subsystem-binding-2026-12-04.json)
+
+</details>
 
 <details>
 <summary>2026-12-04 — Cycle232–235: quiet OEM APR trace and callback DLL lifetime</summary>
@@ -129,18 +140,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** new MiSound application/ACK/resources/PCM — 0; SMMU/FastRPC leak fix, hardware PCM24, Atmos and crackle elimination. No new playback or acoustic measurements.
 
 [Measurements](docs/results/audio-adm-ownership-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle128–130: interface rundown and PCM read</summary>
-
-- ✅ **Interface safety / ARM64 bench:** 1,048 checks, 256 cycles. Close waits for the active owner, rejects new calls and releases the reference once. Kernel code compiled; live DSP qualification remains open.
-- ✅ **PCM return / digital bench:** 64 READ packets match the original byte for byte; 83 checks. READ_DONE passes 375 checks and 4 field comparisons; foreign buffers, error status and out-of-bounds data are rejected. These are exchange preparations, not processed PCM frames.
-- ⏳ **MiSound DSP:** independently owned ASM/ADM graph, buffer lifetime/cache and factory module loading. Previously verified Dolby behavior is retained.
-- ❌ **Unconfirmed:** new MiSound request/ACK/resource/PCM — 0; SMMU/FastRPC leak fix, hardware PCM24, Atmos and acoustic crackle elimination. No new playback or acoustic measurements.
-
-[Measurements](docs/results/audio-asm-read-and-rundown-2026-12-04.json)
 
 </details>
 
