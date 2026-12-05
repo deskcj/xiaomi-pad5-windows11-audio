@@ -2,7 +2,32 @@
 
 [← Current status](../../README.md)
 
-All 62 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 69 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle265–266: OEM GUID allocation candidate</summary>
+
+- ✅ **OEM GUID allocation candidate / EWDK ARM64:** implemented allocation-free formatting in a caller-owned buffer. In an isolated CPU comparison, **256 ON/OFF pairs** produced **512 original GUID allocations versus 0 in the candidate**, with matching status, counters, mutex and PoFx calls. **21 native ARM64 unwind cases / 30 checks passed**. Kernel dependencies were intercepted.
+- ⏳ **Physical D0 + owned ADM graph:** the candidate remains offline; hardware leak repair and provider integration are unconfirmed. Work continues on the actual DEFAULT/RAW graph and safe WaveRT mapping lifetime.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. The installed audio path is retained; CPU results do not prove DSP execution.
+
+[Measurements](docs/results/audio-oem-guid-candidate-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-06 — Cycle293: Exact audio PDO and input query</summary>
+
+## Latest result · 6 December 2026 · Cycle293
+
+- ✅ **Real QCRT PDO confirmed on the tablet:** a read-only native query checked the exact audio device identity. The target file/PDO references and PnP notification were safely retired.
+- ✅ **Local ARM64 diagnostic:** three local kernel source files, two EWDK kernel objects; the real metadata query was executed. Main audio code remains at the preserved **17-object Cycle288** build. Unchanged HOST audio tests were not repeated.
+- ⏳ **Specific DMA blocker:** the extended IOMMU interface is available, but its input mapping query returned **STATUS_NOT_IMPLEMENTED** for QCRT. No input IDs or DMA mappings were obtained. Next: check the actual standard bus DMA interface; D0 and APR/ASM/SSR ownership remain unqualified.
+- ❌ **MiSound DSP evidence:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound playback **0**. Existing audio service configuration was preserved; this was a metadata check, not PCM playback.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-qcrt-input-query-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle260–262: provider D0 and mapping lifetime</summary>
