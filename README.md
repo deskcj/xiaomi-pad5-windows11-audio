@@ -11,11 +11,28 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 **Engineering progress is real; original MiSound has not yet been demonstrated on the DSP. There is no public release.**
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
-- ✅ **New source changes and build:** native D0/WaveRT ownership, retained ADM/ASM requests and safer PCM buffer validation; EWDK ARM64 build passed.
-- ⏳ **Native DMA integration:** an independent supported OEM buffer grant, physical D0 and APR/ASM/SSR retirement remain unqualified. The inspected client constructor does not grant resource ownership.
+- ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle288; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
+- ❌ **Native DMA integration blocked:** no qualified OEM per-client PCM/DMA/D0 and callback-retirement contract. The checked alternatives cannot safely enable the native backend.
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
+## Latest result · 6 December 2026 · Cycle304
+
+- ✅ **Specific OEM blocker identified:** an inspected region-allocation error path reserves in one address space but rolls back through another before deleting the allocation record. This is static evidence; no failure was triggered on the tablet.
+- ❌ **Native DSP integration blocked:** the checked descriptor, notifier and address-query methods do not provide an owned PCM/DMA grant or independently prove callback retirement. A supported owner-side D0/mapping/rundown contract or compatible provider implementation is required.
+- ✅ **Local code/build preserved:** main code remains at **Cycle288, 17 ARM64 objects**; the latest native diagnostic build remains **Cycle299**. No main source change, new ARM64 build or repeated HOST audio test is claimed.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No native allocator, DMA map, DSP command or playback test was run.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-owner-blocker-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle302: OEM client constructor and DMA ownership</summary>
+
 ## Latest result · 6 December 2026 · Cycle302
 
 - ✅ **OEM DMA ownership narrowed:** the original client constructor uses the caller's supplied range and rejects a zero span. It does not grant an independent DMA range. Its allocator cleanup does not establish DSP/APR/SSR retirement.
@@ -24,11 +41,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No allocator, DMA mapping or DSP command was invoked.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-oem-client-ownership-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle301: exact IORT resolver and QCRT identity</summary>
@@ -146,17 +160,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST packets are synthetic. No new playback or acoustics; installed audio and factory calibration/protection retained.
 
 [Measurements](docs/results/audio-asm-close-rundown-2026-12-05.json)
-
-</details>
-
-<details>
-<summary>2026-12-05 — Cycle269: PortCls D0 and both mapped OPEN buffers</summary>
-
-- ✅ **Main kernel integration / EWDK ARM64:** added checked PortCls idle votes, a finite D0 caller wait with retained worker lifetime, and both position/PCM mapping reservations before allocation. Mapped OPEN uses the owned addresses and preserves the logical ring size. Pending retirement remains retryable; exposed buffers wait for actual provider drain. Six kernel-library objects built; **26 focused HOST cases / 827 checks passed**, including late cancelled OPEN replies and failure quarantine.
-- ⏳ **Actual OEM binding:** the installed miniport has not been connected to this code. Native power callbacks, shared idle users, source MDL lifetime and real CLOSE/abort drain still require qualification. HOST thread completion is not a hardware D0 grant.
-- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Installed audio and factory protection/calibration retained.
-
-[Measurements](docs/results/audio-portcls-d0-mapped-open-2026-12-05.json)
 
 </details>
 

@@ -2,7 +2,32 @@
 
 [← Current status](../../README.md)
 
-All 73 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 75 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle269: PortCls D0 and both mapped OPEN buffers</summary>
+
+- ✅ **Main kernel integration / EWDK ARM64:** added checked PortCls idle votes, a finite D0 caller wait with retained worker lifetime, and both position/PCM mapping reservations before allocation. Mapped OPEN uses the owned addresses and preserves the logical ring size. Pending retirement remains retryable; exposed buffers wait for actual provider drain. Six kernel-library objects built; **26 focused HOST cases / 827 checks passed**, including late cancelled OPEN replies and failure quarantine.
+- ⏳ **Actual OEM binding:** the installed miniport has not been connected to this code. Native power callbacks, shared idle users, source MDL lifetime and real CLOSE/abort drain still require qualification. HOST thread completion is not a hardware D0 grant.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Installed audio and factory protection/calibration retained.
+
+[Measurements](docs/results/audio-portcls-d0-mapped-open-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-06 — Cycle302: OEM client constructor and DMA ownership</summary>
+
+## Latest result · 6 December 2026 · Cycle302
+
+- ✅ **OEM DMA ownership narrowed:** the original client constructor uses the caller's supplied range and rejects a zero span. It does not grant an independent DMA range. Its allocator cleanup does not establish DSP/APR/SSR retirement.
+- ✅ **Local work preserved:** the main driver remains at **Cycle288, 17 ARM64 objects**; the latest native diagnostic build remains **Cycle299**. No unchanged build or HOST audio suite was repeated.
+- ⏳ **Next:** qualify a distinct supported OEM buffer grant that returns its owner on partial failure and retains physical D0 and callback lifetime. The native backend remains disabled until this contract is proved.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No allocator, DMA mapping or DSP command was invoked.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-oem-client-ownership-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle268: Mapped OPEN replies and native power owner</summary>
