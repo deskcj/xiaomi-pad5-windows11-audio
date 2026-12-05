@@ -2,7 +2,32 @@
 
 [← Current status](../../README.md)
 
-All 71 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 73 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle268: Mapped OPEN replies and native power owner</summary>
+
+- ✅ **Mapped OPEN reply lifetime / EWDK ARM64:** integrated matching OPEN replies into the main support library. Cancel and send-error retain a late successful OPEN for owned CLOSE; vendor status is copied unchanged. The former discarded late reply was reproduced; **12 focused HOST cases / 78 checks passed**. **10 unchanged objects reused; 12-object library built.** Earlier packet/audio tests were retained.
+- ⏳ **Actual D0 integration:** identified the OEM PortCls adapter-power callback and its notification path. The installed D0-request API uses an unbounded power-IRP wait, so live invocation remains unqualified. Two mapping reservations and real CLOSE/abort fences still need provider integration.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Valid HOST replies are not genuine DSP ACK; installed audio remains unchanged.
+
+[Measurements](docs/results/audio-mapped-open-reply-lifetime-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-06 — Cycle301: exact IORT resolver and QCRT identity</summary>
+
+## Latest result · 6 December 2026 · Cycle301
+
+- ✅ **DMA blocker narrowed:** the current tablet IORT was re-read and checksum/hash verified. It contains the parent **ADCM**, but **no exact QCRT entry**. The inspected standard SMMUv2 resolver requires the device's exact identity; the parent's mapping cannot be substituted.
+- ✅ **Evidence and local work preserved:** exact Microsoft kernel symbols were matched to the installed image and used to identify the resolver. Main audio code remains at **Cycle288, 17 ARM64 objects**; the latest native diagnostic build remains **Cycle299**. Unchanged builds and HOST audio suites were not repeated.
+- ⏳ **Next:** qualify a supported OEM mapping grant for our own client, including physical D0, ownership on partial failure and APR/ASM/SSR retirement. An available IOMMU interface and matching ACPI device ID do not yet provide this contract.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound playback **0**. No allocator, DMA mapping or DSP command was invoked in this investigation.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-qcrt-iort-association-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle267: Mapped ASM playback OPEN</summary>
