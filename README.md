@@ -16,6 +16,23 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
+## Latest result · 6 December 2026 · Cycle293
+
+- ✅ **Real QCRT PDO confirmed on the tablet:** a read-only native query checked the exact audio device identity. The target file/PDO references and PnP notification were safely retired.
+- ✅ **Local ARM64 diagnostic:** three local kernel source files, two EWDK kernel objects; the real metadata query was executed. Main audio code remains at the preserved **17-object Cycle288** build. Unchanged HOST audio tests were not repeated.
+- ⏳ **Specific DMA blocker:** the extended IOMMU interface is available, but its input mapping query returned **STATUS_NOT_IMPLEMENTED** for QCRT. No input IDs or DMA mappings were obtained. Next: check the actual standard bus DMA interface; D0 and APR/ASM/SSR ownership remain unqualified.
+- ❌ **MiSound DSP evidence:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound playback **0**. Existing audio service configuration was preserved; this was a metadata check, not PCM playback.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-qcrt-input-query-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle292: Native IOMMU capability</summary>
+
 ## Latest result · 6 December 2026 · Cycle292
 
 - ✅ **New native evidence on the tablet:** the documented extended kernel IOMMU interface returned success, a valid V1 table and an input mapping query function. The earlier on-disk default pointers did not determine runtime support.
@@ -24,11 +41,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound DSP proof:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound-path playback **0**. No PCM was sent through the candidate DSP path. Existing audio service configuration was preserved.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-iommu-capability-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle288: Own PDO lifetime</summary>
@@ -134,17 +148,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. The installed audio path is retained; CPU results do not prove DSP execution.
 
 [Measurements](docs/results/audio-oem-guid-candidate-2026-12-05.json)
-
-</details>
-
-<details>
-<summary>2026-12-05 — Cycle260–262: provider D0 and mapping lifetime</summary>
-
-- ✅ **D0 + mapping lifetime implemented / EWDK ARM64:** the new provider-side kernel library requires a D0 ticket **before allocation** and holds it through mapping retirement. Incomplete PCM operations block cleanup; pending power requests never enter the allocator; ambiguous errors retain ownership. **10 new isolated HOST cases / 18 assertions passed**. Earlier successful tests were reused.
-- ⏳ **Actual provider + owned ADM graph:** original power callbacks and the WaveRT ACQUIRE path are identified. The current Qualcomm provider does not expose the new contract; ACQUIRE includes parallel work and an unbounded wait. Hardware integration remains unqualified.
-- ❌ **MiSound DSP loads/ACK/processed PCM: 0.** No new playback or acoustics. Dolby remains Ready/error 0; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos are unconfirmed.
-
-[Measurements](docs/results/audio-d0-mapping-lifetime-2026-12-05.json)
 
 </details>
 

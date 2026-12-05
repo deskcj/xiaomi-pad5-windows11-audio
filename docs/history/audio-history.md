@@ -5,6 +5,31 @@
 All 62 entries are preserved. They describe each stage at its date; the current result is on the home page.
 
 <details>
+<summary>2026-12-05 — Cycle260–262: provider D0 and mapping lifetime</summary>
+
+- ✅ **D0 + mapping lifetime implemented / EWDK ARM64:** the new provider-side kernel library requires a D0 ticket **before allocation** and holds it through mapping retirement. Incomplete PCM operations block cleanup; pending power requests never enter the allocator; ambiguous errors retain ownership. **10 new isolated HOST cases / 18 assertions passed**. Earlier successful tests were reused.
+- ⏳ **Actual provider + owned ADM graph:** original power callbacks and the WaveRT ACQUIRE path are identified. The current Qualcomm provider does not expose the new contract; ACQUIRE includes parallel work and an unbounded wait. Hardware integration remains unqualified.
+- ❌ **MiSound DSP loads/ACK/processed PCM: 0.** No new playback or acoustics. Dolby remains Ready/error 0; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos are unconfirmed.
+
+[Measurements](docs/results/audio-d0-mapping-lifetime-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-06 — Cycle292: Native IOMMU capability</summary>
+
+## Latest result · 6 December 2026 · Cycle292
+
+- ✅ **New native evidence on the tablet:** the documented extended kernel IOMMU interface returned success, a valid V1 table and an input mapping query function. The earlier on-disk default pointers did not determine runtime support.
+- ✅ **Local ARM64 implementation:** a read-only kernel diagnostic was built with EWDK and measured this capability. The main audio driver remains at the verified Cycle288 build of **17 objects**; its sources were preserved. Unchanged HOST audio tests were not repeated.
+- ⏳ **Next concrete step:** qualify the exact audio PDO and query its valid DMA input IDs. Capability availability does not establish owned DMA mappings, physical D0 or safe APR/ASM/SSR lifetime; native audio START remains unsupported.
+- ❌ **MiSound DSP proof:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound-path playback **0**. No PCM was sent through the candidate DSP path. Existing audio service configuration was preserved.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-iommu-capability-2026-12-06.json)
+
+</details>
+
+<details>
 <summary>2026-12-05 — Cycle256–257: backend identity and actual OEM idle policy</summary>
 
 - ✅ **Mapping ownership / EWDK ARM64:** the retained owner now binds each handle to its original backend. A changed context or callback is rejected **before any callback or state change**. The old wrong-backend cleanup was reproduced; the fix passes **11 focused cases / 35 assertions**, with **0 foreign callbacks** and no retry after an ambiguous unmap error. This is an isolated HOST test.
