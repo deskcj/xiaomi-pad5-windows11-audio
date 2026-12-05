@@ -14,18 +14,29 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle269 · 2026-12-05
+## Latest result · Cycle271 · 2026-12-05
 
-- ✅ **Main kernel integration / EWDK ARM64:** added checked PortCls idle votes, a finite D0 caller wait with retained worker lifetime, and both position/PCM mapping reservations before allocation. Mapped OPEN uses the owned addresses and preserves the logical ring size. Pending retirement remains retryable; exposed buffers wait for actual provider drain. Six kernel-library objects built; **26 focused HOST cases / 827 checks passed**, including late cancelled OPEN replies and failure quarantine.
-- ⏳ **Actual OEM binding:** the installed miniport has not been connected to this code. Native power callbacks, shared idle users, source MDL lifetime and real CLOSE/abort drain still require qualification. HOST thread completion is not a hardware D0 grant.
-- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Installed audio and factory protection/calibration retained.
+- ✅ **Main mapping retirement / EWDK ARM64:** a zero drain return can no longer release exposed position/PCM buffers. The main driver now requires a separate matching ASM CLOSE response for the same OPEN and a separate provider callback rundown. Pending rundown keeps the confirmed CLOSE without resending it. **19 new focused HOST cases / 368 checks passed**; seven kernel objects and the 13-object support library built, with 12 unchanged main objects reused.
+- ⏳ **Native binding:** the original close chain discards the actual ASM CLOSE status and continues cleanup. Those wrapper returns are not DSP fences. Actual PortCls owner, native listener, power and mapping/abort integration still require qualification.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST packets are synthetic. No new playback or acoustics; installed audio and factory calibration/protection retained.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-portcls-d0-mapped-open-2026-12-05.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-asm-close-rundown-2026-12-05.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-05 — Cycle269: PortCls D0 and both mapped OPEN buffers</summary>
+
+- ✅ **Main kernel integration / EWDK ARM64:** added checked PortCls idle votes, a finite D0 caller wait with retained worker lifetime, and both position/PCM mapping reservations before allocation. Mapped OPEN uses the owned addresses and preserves the logical ring size. Pending retirement remains retryable; exposed buffers wait for actual provider drain. Six kernel-library objects built; **26 focused HOST cases / 827 checks passed**, including late cancelled OPEN replies and failure quarantine.
+- ⏳ **Actual OEM binding:** the installed miniport has not been connected to this code. Native power callbacks, shared idle users, source MDL lifetime and real CLOSE/abort drain still require qualification. HOST thread completion is not a hardware D0 grant.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Installed audio and factory protection/calibration retained.
+
+[Measurements](docs/results/audio-portcls-d0-mapped-open-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle268: Mapped OPEN replies and native power owner</summary>
@@ -123,17 +134,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Next:** independently owned, compatible playback graph, D0 and buffers, then genuine MiSound resource loading and PCM. ❌ **Our DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback/acoustics; crackle elimination, persistent FastRPC, hardware PCM24 and Atmos remain unconfirmed.
 
 [Measurements](docs/results/audio-oem-device-profiles-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle240–244: actual OEM ACDB device catalog and profile namespace</summary>
-
-- ✅ **Actual Windows ACDB reads:** the original **56-byte / v1** OEM interface returned **59 device IDs (712 bytes)**, then **59 successful common-information reads (472 useful bytes)**. Interface plus database timings: **1.049 ms / 0.334 ms** for different requests, not DSP/audio latency. Temporary query references and scratch storage were released.
-- ✅ **EWDK ARM64:** both fixed read-only paths built; **16 new boundary checks + 4 ABI assertions** passed. Existing Dolby/CAPI tests were reused. The four Android speaker ACDB IDs are absent from this Windows catalog; copying those IDs into a graph is not qualified. This does not establish MiSound module absence.
-- ⏳ **Next:** device-specific configuration, compatible factory topology and independently owned ADM/D0/mappings. ❌ **Our DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustics; crackle elimination, safe persistent FastRPC, hardware PCM24 and Atmos remain unconfirmed.
-
-[Measurements](docs/results/audio-oem-acdb-catalog-2026-12-04.json)
 
 </details>
 

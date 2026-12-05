@@ -1,0 +1,32 @@
+{
+  "Cycles": [
+    271
+  ],
+  "Evidence": "EWDK ARM64 main mapping CLOSE integration and synthetic CPU fixture; offline OEM error propagation trace",
+  "EwdkArm64": true,
+  "KernelObjects": 7,
+  "MainSupportObjects": 13,
+  "UnchangedMainObjectsReused": 12,
+  "FocusedHostCases": 19,
+  "FocusedHostChecks": 368,
+  "SeparateMatchedCloseRequired": true,
+  "CloseBoundToSameOpen": true,
+  "SeparateCallbackRundownRequired": true,
+  "ConfirmedCloseNotResentDuringRundown": true,
+  "OriginalAggregateDiscardsAsmCloseStatus": true,
+  "NativeOwnerBindingQualified": false,
+  "BuildPeakCommitBytes": 54538240,
+  "FixturePeakCommitBytes": 2428928,
+  "BuildCapMiB": 96,
+  "HostCapMiB": 32,
+  "CommitFloorMiB": 512,
+  "RealD0Requests": 0,
+  "ActualMappings": 0,
+  "MiSoundResourceLoads": 0,
+  "GenuineDspAck": 0,
+  "MiSoundDspPcmFrames": 0,
+  "NewPlaybackFrames": 0,
+  "AcousticMeasurements": 0,
+  "InstalledAudioPathChanged": false,
+  "CalibrationOrProtectionChanged": false
+}

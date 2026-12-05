@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 58 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 59 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle271: Matched ASM CLOSE and callback rundown</summary>
+
+- ✅ **Main mapping retirement / EWDK ARM64:** a zero drain return can no longer release exposed position/PCM buffers. The main driver now requires a separate matching ASM CLOSE response for the same OPEN and a separate provider callback rundown. Pending rundown keeps the confirmed CLOSE without resending it. **19 new focused HOST cases / 368 checks passed**; seven kernel objects and the 13-object support library built, with 12 unchanged main objects reused.
+- ⏳ **Native binding:** the original close chain discards the actual ASM CLOSE status and continues cleanup. Those wrapper returns are not DSP fences. Actual PortCls owner, native listener, power and mapping/abort integration still require qualification.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST packets are synthetic. No new playback or acoustics; installed audio and factory calibration/protection retained.
+
+[Measurements](../results/audio-asm-close-rundown-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle269: PortCls D0 and both mapped OPEN buffers</summary>
