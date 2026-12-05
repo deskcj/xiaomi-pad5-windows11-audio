@@ -5,6 +5,31 @@
 All 62 entries are preserved. They describe each stage at its date; the current result is on the home page.
 
 <details>
+<summary>2026-12-05 — Cycle256–257: backend identity and actual OEM idle policy</summary>
+
+- ✅ **Mapping ownership / EWDK ARM64:** the retained owner now binds each handle to its original backend. A changed context or callback is rejected **before any callback or state change**. The old wrong-backend cleanup was reproduced; the fix passes **11 focused cases / 35 assertions**, with **0 foreign callbacks** and no retry after an ambiguous unmap error. This is an isolated HOST test.
+- ✅ **Actual OEM power path:** **10 original-code CPU cases** identify configuration selection separately from PortCls idle policy. The OEM idle wrapper masks API errors and allows counter underflow/overflow; a zero return is insufficient for a D0 grant. Dolby remains Ready/error 0; previous playback evidence was retained.
+- ⏳ **Next:** qualify actual D0/removal and mapping completion before an active MiSound graph. ❌ **MiSound DSP loads/ACK/processed PCM: 0**. No new playback or acoustics; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
+
+[Measurements](docs/results/audio-mapping-backend-and-idle-policy-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-05 — Cycle288: Own PDO lifetime</summary>
+
+## Latest result · 5 December 2026 · Cycle288
+
+- ✅ **Local driver ownership fix:** the native adapter now retains the validated physical device object from its own audio stack and passes it separately from the PortCls and transport objects. The reference survives incomplete startup and retained shutdown.
+- ✅ **EWDK ARM64:** all **17 kernel objects** built; **4 local source files** changed. The build is verified against the saved local sources. Unchanged HOST suites were not repeated.
+- ⏳ **Actual OEM integration:** an object reference is not a D0 hold or DMA/DSP mapping. Safe power retention, partial mapping failure ownership and asynchronous callback/SSR retirement remain the blocker; native START remains unsupported.
+- ❌ **MiSound hardware evidence:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound-path playback **0**. No candidate installation or new tablet playback test.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-own-pdo-lifetime-2026-12-05.json)
+
+</details>
+
+<details>
 <summary>2026-12-05 — Cycle287: Native PCM identity</summary>
 
 ## Latest result · 5 December 2026 · Cycle287
