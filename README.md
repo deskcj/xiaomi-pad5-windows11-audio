@@ -12,10 +12,27 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
 - ✅ **New source changes and build:** native D0/WaveRT ownership, retained ADM/ASM requests and safer PCM buffer validation; EWDK ARM64 build passed.
-- ⏳ **Native integration:** the exact audio PDO now exposes IOMMU bus V2 and a matching ACPI device ID. Own DMA input mapping, physical D0 and safe APR/ASM/SSR retirement remain unresolved.
+- ⏳ **Native DMA integration:** QCRT identity is confirmed, but its own IORT mapping grant is missing. Supported OEM per-client mapping, physical D0 and safe APR/ASM/SSR retirement remain unresolved.
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
+## Latest result · 6 December 2026 · Cycle301
+
+- ✅ **DMA blocker narrowed:** the current tablet IORT was re-read and checksum/hash verified. It contains the parent **ADCM**, but **no exact QCRT entry**. The inspected standard SMMUv2 resolver requires the device's exact identity; the parent's mapping cannot be substituted.
+- ✅ **Evidence and local work preserved:** exact Microsoft kernel symbols were matched to the installed image and used to identify the resolver. Main audio code remains at **Cycle288, 17 ARM64 objects**; the latest native diagnostic build remains **Cycle299**. Unchanged builds and HOST audio suites were not repeated.
+- ⏳ **Next:** qualify a supported OEM mapping grant for our own client, including physical D0, ownership on partial failure and APR/ASM/SSR retirement. An available IOMMU interface and matching ACPI device ID do not yet provide this contract.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound playback **0**. No allocator, DMA mapping or DSP command was invoked in this investigation.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-qcrt-iort-association-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle294–299: IOMMU bus and ACPI device ID</summary>
+
 ## Latest result · 6 December 2026 · Cycle294–299
 
 - ✅ **New tablet evidence:** the standard DMA bus query returned **STATUS_NOT_SUPPORTED**, but an alternative **IOMMU bus V2** query succeeds for the exact audio PDO. Windows **ACPI.sys** provides the interface; its real **54-byte device ID** matches QCRT.
@@ -24,11 +41,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound DSP evidence:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound playback **0**. No DMA device/domain/map or DSP command was created; existing audio configuration was preserved.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-qcrt-iommu-bus-device-id-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle293: Exact audio PDO and input query</summary>
@@ -140,17 +154,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Valid HOST replies are not genuine DSP ACK; installed audio remains unchanged.
 
 [Measurements](docs/results/audio-mapped-open-reply-lifetime-2026-12-05.json)
-
-</details>
-
-<details>
-<summary>2026-12-05 — Cycle267: Mapped ASM playback OPEN</summary>
-
-- ✅ **Actual DEFAULT/RAW mapped OPEN / EWDK ARM64:** added the original mapped ASM playback OPEN branch to the main DSP support library. **6 new packets match original QCADCM byte for byte; 21 focused checks passed.** The encoder preserves separate PCM ring and mapped-region sizes and rejects overflow, aliasing and malformed requests. All 11 support-library objects built for ARM64.
-- ⏳ **Provider D0 + safe mappings + active graph:** the encoder performs no I/O. Actual provider ownership, two buffer mappings and completion/abort fences still need hardware integration before dispatch.
-- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Existing installed audio is retained; CPU packet comparisons do not prove DSP execution.
-
-[Measurements](docs/results/audio-mapped-asm-open-2026-12-05.json)
 
 </details>
 

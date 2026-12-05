@@ -2,7 +2,32 @@
 
 [← Current status](../../README.md)
 
-All 69 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 71 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle267: Mapped ASM playback OPEN</summary>
+
+- ✅ **Actual DEFAULT/RAW mapped OPEN / EWDK ARM64:** added the original mapped ASM playback OPEN branch to the main DSP support library. **6 new packets match original QCADCM byte for byte; 21 focused checks passed.** The encoder preserves separate PCM ring and mapped-region sizes and rejects overflow, aliasing and malformed requests. All 11 support-library objects built for ARM64.
+- ⏳ **Provider D0 + safe mappings + active graph:** the encoder performs no I/O. Actual provider ownership, two buffer mappings and completion/abort fences still need hardware integration before dispatch.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Existing installed audio is retained; CPU packet comparisons do not prove DSP execution.
+
+[Measurements](docs/results/audio-mapped-asm-open-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-06 — Cycle294–299: IOMMU bus and ACPI device ID</summary>
+
+## Latest result · 6 December 2026 · Cycle294–299
+
+- ✅ **New tablet evidence:** the standard DMA bus query returned **STATUS_NOT_SUPPORTED**, but an alternative **IOMMU bus V2** query succeeds for the exact audio PDO. Windows **ACPI.sys** provides the interface; its real **54-byte device ID** matches QCRT.
+- ✅ **Local ARM64 implementation:** the targeted kernel diagnostics were built with EWDK and executed with complete query-reference/PnP retirement. Main audio sources remain at the preserved **17-object Cycle288** build. Unchanged HOST audio suites were not repeated.
+- ⏳ **Next DMA blocker:** resolve QCRT's own IORT input mapping and ownership. The firmware currently describes the parent ADCM; its stream IDs cannot be assumed to belong to our driver. Physical D0, safe mappings and APR/ASM/SSR retirement remain unqualified.
+- ❌ **MiSound DSP evidence:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound playback **0**. No DMA device/domain/map or DSP command was created; existing audio configuration was preserved.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-qcrt-iommu-bus-device-id-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle265–266: OEM GUID allocation candidate</summary>

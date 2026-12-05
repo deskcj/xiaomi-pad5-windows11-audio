@@ -12,10 +12,27 @@
 
 - ✅ **Ранее подтверждено на планшете:** PCM16, четыре динамика, L/R и поворот в проверенных положениях, оригинальная обработка Dolby.
 - ✅ **Новые изменения и сборка:** владение D0/WaveRT, удержание запросов ADM/ASM и безопаснее проверка PCM-буферов; EWDK ARM64-сборка прошла.
-- ⏳ **Native-интеграция:** точный audio PDO предоставляет IOMMU bus V2 и совпадающий ACPI device ID. Собственный DMA input mapping, физический D0 и безопасное завершение APR/ASM/SSR ещё не подтверждены.
+- ⏳ **Native DMA-интеграция:** идентичность QCRT подтверждена, но собственный IORT mapping grant отсутствует. Штатная OEM-передача mapping клиенту, физический D0 и безопасное завершение APR/ASM/SSR ещё не квалифицированы.
 - ❌ **Пока не подтверждено:** активный ADM playback graph, загрузка оригинальных ресурсов MiSound, настоящий DSP ACK, обработанные DSP PCM и звук MiSound через динамики; аппаратный PCM24, Atmos и устранение треска по акустике.
 
 <!-- audio-latest:start -->
+## Последний результат · 6 декабря 2026 · Cycle301
+
+- ✅ **DMA-блокер уточнён:** текущий IORT планшета прочитан повторно, checksum и hash проверены. В нём есть родительский **ADCM**, но **нет точной записи QCRT**. Разобранный штатный SMMUv2 resolver требует точную идентичность устройства; подставлять mapping родителя нельзя.
+- ✅ **Доказательства и локальная работа сохранены:** точные Microsoft symbols сопоставлены с установленным ядром и использованы для поиска resolver. Основной аудиокод остаётся на **Cycle288, 17 ARM64 objects**; последняя native-диагностика — **Cycle299**. Неизменённые сборки и HOST-аудиотесты не повторялись.
+- ⏳ **Следующее действие:** квалифицировать штатную OEM-передачу mapping собственному клиенту, включая физический D0, владение при частичном сбое и завершение APR/ASM/SSR. Доступные IOMMU interface и совпадающий ACPI device ID пока не дают такого контракта.
+- ❌ **Оригинальный MiSound на DSP:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound **0**. Allocator, DMA mapping и DSP-команды в этом исследовании не вызывались.
+
+[Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-qcrt-iort-association-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle294–299: IOMMU bus and ACPI device ID</summary>
+
 ## Последний результат · 6 декабря 2026 · Cycle294–299
 
 - ✅ **Новые подтверждения с планшета:** стандартный DMA bus-запрос вернул **STATUS_NOT_SUPPORTED**, но альтернативный **IOMMU bus V2** доступен для точного audio PDO. Интерфейс предоставляет Windows **ACPI.sys**; настоящий **54-байтовый device ID** совпал с QCRT.
@@ -24,11 +41,8 @@
 - ❌ **Доказательства MiSound на DSP:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound **0**. DMA device/domain/map и DSP-команды не создавались; действующая аудиоконфигурация сохранена.
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-qcrt-iommu-bus-device-id-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle293: Exact audio PDO and input query</summary>
@@ -140,17 +154,6 @@
 - ❌ **Загрузки ресурсов/ACK/обработанный PCM MiSound на DSP — 0.** Нового воспроизведения и акустики нет. Корректный HOST-ответ не является настоящим DSP ACK; установленный звук не изменён.
 
 [Измерения](results/audio-mapped-open-reply-lifetime-2026-12-05.json)
-
-</details>
-
-<details>
-<summary>05.12.2026 — Cycle267: mapped ASM playback OPEN</summary>
-
-- ✅ **Фактический mapped OPEN DEFAULT/RAW / EWDK ARM64:** оригинальная ветвь mapped ASM playback OPEN добавлена в основную DSP support-библиотеку. **6 новых пакетов побайтно совпали с QCADCM; пройдена 21 целевая проверка.** Encoder сохраняет отдельно размер PCM ring и mapped region, отвергает переполнение, alias и некорректный запрос. Все 11 объектов support-библиотеки собраны для ARM64.
-- ⏳ **D0 provider + безопасные mappings + активный граф:** encoder не выполняет I/O. Владение реальным provider, два buffer mappings и completion/abort fences ещё требуют аппаратной интеграции до отправки.
-- ❌ **Загрузки ресурсов/ACK/обработанный PCM MiSound на DSP — 0.** Нового воспроизведения и акустики нет. Установленный звук сохранён; CPU-сравнение пакетов не доказывает исполнение на DSP.
-
-[Измерения](results/audio-mapped-asm-open-2026-12-05.json)
 
 </details>
 
