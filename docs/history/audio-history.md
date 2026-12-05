@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 54 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 55 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle265–266: OEM GUID allocation candidate</summary>
+
+- ✅ **OEM GUID allocation candidate / EWDK ARM64:** implemented allocation-free formatting in a caller-owned buffer. In an isolated CPU comparison, **256 ON/OFF pairs** produced **512 original GUID allocations versus 0 in the candidate**, with matching status, counters, mutex and PoFx calls. **21 native ARM64 unwind cases / 30 checks passed**. Kernel dependencies were intercepted.
+- ⏳ **Physical D0 + owned ADM graph:** the candidate remains offline; hardware leak repair and provider integration are unconfirmed. Work continues on the actual DEFAULT/RAW graph and safe WaveRT mapping lifetime.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. The installed audio path is retained; CPU results do not prove DSP execution.
+
+[Measurements](../results/audio-oem-guid-candidate-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle260–262: provider D0 and mapping lifetime</summary>

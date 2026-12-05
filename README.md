@@ -14,18 +14,29 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle260–262 · 2026-12-05
+## Latest result · Cycle265–266 · 2026-12-05
 
-- ✅ **D0 + mapping lifetime implemented / EWDK ARM64:** the new provider-side kernel library requires a D0 ticket **before allocation** and holds it through mapping retirement. Incomplete PCM operations block cleanup; pending power requests never enter the allocator; ambiguous errors retain ownership. **10 new isolated HOST cases / 18 assertions passed**. Earlier successful tests were reused.
-- ⏳ **Actual provider + owned ADM graph:** original power callbacks and the WaveRT ACQUIRE path are identified. The current Qualcomm provider does not expose the new contract; ACQUIRE includes parallel work and an unbounded wait. Hardware integration remains unqualified.
-- ❌ **MiSound DSP loads/ACK/processed PCM: 0.** No new playback or acoustics. Dolby remains Ready/error 0; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos are unconfirmed.
+- ✅ **OEM GUID allocation candidate / EWDK ARM64:** implemented allocation-free formatting in a caller-owned buffer. In an isolated CPU comparison, **256 ON/OFF pairs** produced **512 original GUID allocations versus 0 in the candidate**, with matching status, counters, mutex and PoFx calls. **21 native ARM64 unwind cases / 30 checks passed**. Kernel dependencies were intercepted.
+- ⏳ **Physical D0 + owned ADM graph:** the candidate remains offline; hardware leak repair and provider integration are unconfirmed. Work continues on the actual DEFAULT/RAW graph and safe WaveRT mapping lifetime.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. The installed audio path is retained; CPU results do not prove DSP execution.
 
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-d0-mapping-lifetime-2026-12-05.json)
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-oem-guid-candidate-2026-12-05.json)
 <!-- audio-latest:end -->
 
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-05 — Cycle260–262: provider D0 and mapping lifetime</summary>
+
+- ✅ **D0 + mapping lifetime implemented / EWDK ARM64:** the new provider-side kernel library requires a D0 ticket **before allocation** and holds it through mapping retirement. Incomplete PCM operations block cleanup; pending power requests never enter the allocator; ambiguous errors retain ownership. **10 new isolated HOST cases / 18 assertions passed**. Earlier successful tests were reused.
+- ⏳ **Actual provider + owned ADM graph:** original power callbacks and the WaveRT ACQUIRE path are identified. The current Qualcomm provider does not expose the new contract; ACQUIRE includes parallel work and an unbounded wait. Hardware integration remains unqualified.
+- ❌ **MiSound DSP loads/ACK/processed PCM: 0.** No new playback or acoustics. Dolby remains Ready/error 0; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos are unconfirmed.
+
+[Measurements](docs/results/audio-d0-mapping-lifetime-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle256–257: backend identity and actual OEM idle policy</summary>
@@ -123,17 +134,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Next:** actual Windows registry/cache lifetime and vendor errors, then independently owned ADM/AMDB/D0/mappings and MiSound DSP PCM with Dolby. ❌ New MiSound DSP requests/ACK/resources/PCM: **0**. HOST cleanup does not fix SMMU; hardware PCM24, Atmos and crackle elimination remain unconfirmed. No new playback or acoustics.
 
 [Measurements](docs/results/audio-misound-callback-lifetime-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle218–224: owned MiSound resource transport on HOST</summary>
-
-- ✅ **MiSound resource transport / HOST:** implemented a read-only EWDK ARM64 adapter for the confirmed Windows `apps_std` open/read/close shapes: **173 native checks**, **11,312 factory bytes exact**; independent original Windows dispatcher CPU test: **87 checks**. Neither test executes MiSound on DSP.
-- ✅ **Cancellation and cleanup:** native adapter publishes open replies under the cancellation lock; **12,820 opens/closes, 0 live resources**. Separate provider test: **4,567 checks**, **1,077 lifecycles**; four repeat batches kept private memory at **19,230,720 bytes** and process handles at **164**. This does not fix the Qualcomm SMMU leak.
-- ⏳ **Next:** real Windows listener callback leases and shutdown, vendor error mapping, then owned ADM/AMDB/D0/mapping and MiSound DSP PCM with Dolby. ❌ New DSP requests/ACK/resources/PCM: **0**; hardware PCM24, Atmos and crackle elimination remain unconfirmed. No new playback or acoustic measurements.
-
-[Measurements](docs/results/audio-misound-resource-transport-2026-12-04.json)
 
 </details>
 
