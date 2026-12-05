@@ -1,0 +1,32 @@
+{
+  "Date": "2026-12-05",
+  "EngineeringProgress": true,
+  "NativeCandidateInstalled": false,
+  "Arm64Build": {
+    "Passed": true,
+    "KernelObjects": 16,
+    "WarningsAsErrors": true,
+    "GS": true,
+    "CFG": true
+  },
+  "LatestSourceFixes": [
+    "Minimum 16-byte DSP position extent",
+    "Separate significant bits and sample container; 24-in-32",
+    "Native WaveRT frame/ring extent checked before mapped ASM OPEN"
+  ],
+  "CpuChecks": "Passed focused wire/extent regressions; HOST only",
+  "NewHardwareProof": {
+    "PhysicalD0": false,
+    "OwnedDspMappings": false,
+    "ActiveAdmGraph": false,
+    "MiSoundResourceLoads": 0,
+    "GenuineDspAck": 0,
+    "ProcessedDspPcm": 0,
+    "MiSoundSpeakerPlayback": 0
+  },
+  "NativeStartSupported": false,
+  "ExistingPlayback": "Earlier PCM16/four speakers/Dolby evidence retained; no new acoustic measurement",
+  "PublicReleaseAvailable": false,
+  "GoalComplete": false
+}
+

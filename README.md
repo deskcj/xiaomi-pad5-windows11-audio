@@ -8,24 +8,39 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 ## What works and current work
 
-- ✅ **Verified:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
-- ✅ **Resolved:** repeated worker wakeups; exact two-stream recovery; quiet service restarts and ON/OFF.
-- ⏳ **In progress:** GLINK/ADM ownership and original MiSound resources, safe FastRPC/SMMU.
-- ❌ **Unconfirmed:** acoustic crackle elimination, original MiSound on DSP, hardware PCM24 and Atmos.
+**Engineering progress is real; original MiSound has not yet been demonstrated on the DSP. There is no public release.**
+
+- ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
+- ✅ **New source changes and build:** native D0/WaveRT ownership, retained ADM/ASM requests and safer PCM buffer validation; EWDK ARM64 build passed.
+- ⏳ **Current blocker:** a qualified native provider for physical D0, DMA mappings and APR callback/SSR lifetime.
+- ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
-## Latest result · Cycle272 · 2026-12-05
+## Latest result · 5 December 2026 · Cycle273–286
+
+- ✅ **Main driver improved:** D0 completion witnesses, client/MDL ownership, STOP/REMOVE retention, owned ADM matrix and factory calibration requests were added. The latest change requires a **16-byte DSP position buffer**, separates **24 significant bits from a 32-bit PCM word**, and checks mapped OPEN against the actual WaveRT frame and ring size.
+- ✅ **Full EWDK ARM64 build:** all **16 kernel objects** built with `/W4 /WX`, GS and CFG. Focused CPU wire/extent checks passed. These checks verify the changed code; they are not DSP execution.
+- ✅ **OEM investigation advanced:** exact original Nabu APR/ASM/ADM sources were found in MiCode. Windows IORT/PnP data and Qualcomm provider code were inspected. PoFx reports, shared handshake events and PIL image/protection queries do not establish our own D0/DMA lease.
+- ⏳ **Next:** implement and qualify the actual native D0/DMA/APR provider, then create the active ADM/ASM graph and load original MiSound resources.
+- ❌ **MiSound on real DSP remains unconfirmed:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, new MiSound speaker playback **0**. The native candidate still refuses unsupported START. Existing tablet audio and factory calibration/protection were retained.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-owner-and-pcm-contract-2026-12-05.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-05 — Cycle272: Native PortCls owner remove lock</summary>
 
 - ✅ **Main native lifetime / EWDK ARM64:** owner pinning now uses the adapter's actual remove-lock API and reports failure before creating a D0 ticket or taking idle/object references. Retirement retains the FDO until the remove lock is released. **Six new focused HOST cases / 1,651 checks passed**; two changed kernel components built and five unchanged kernel objects reused. The separate matching CLOSE + callback-rundown requirement is retained.
 - ⏳ **Actual owner binding:** the native source must share the real adapter's remove path, power callback, idle counter and mapping fences. A cached PortCls D0 request can return zero without a new power IRP, so it cannot prove physical D0 by itself. No kernel candidate was executed on the device.
 - ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST remove-lock/power calls were substituted. No new playback or acoustics; installed audio and factory calibration/protection retained.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-portcls-owner-remove-lock-2026-12-05.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle271: Matched ASM CLOSE and callback rundown</summary>
@@ -126,29 +141,19 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 </details>
 
-<details>
-<summary>2026-12-04 — Cycle247–249: actual KS playback format and safe admission</summary>
-
-- ✅ **Real OEM playback interface:** the native ARM64 reader found **two render pins**. Pin 0 returned the concrete **PCM16 stereo / 48 kHz format, 82 bytes** through standard KS negotiation; the whole query process took **172 ms**, not DSP/audio latency. No pin or audio mapping was created.
-- ✅ **Safer diagnostics and builds:** **3 original-code CPU allocation cases + 2 admission/cancellation checks** passed. Pin-creation code is removed; `--open-stop` now stops before any device request. Sequential EWDK compile/link passed with **77.7 / 48.6 MiB** peaks under the unchanged 96 MiB limit. Dolby remains Ready/error 0.
-- ⏳ **Next:** qualify the OEM transport lifetime and independent power ownership before opening the playback graph. ❌ **Own DSP listener, MiSound loads/ACK/processed PCM: 0**. No new playback or acoustic measurements; crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
-
-[Measurements](docs/results/audio-ks-playback-qualification-2026-12-04.json)
-
-</details>
-
 </details>
 
 [Full history](docs/history/audio-history.md)
 <!-- audio-history:end -->
 
-## Public builds
+## Public releases
 
-[Audio driver .20](https://github.com/deskcj/xiaomi-pad5-windows11-audio/releases/download/v4.17.27.20/xiaomi-pad5-audio-4.17.27.20-arm64-driver.zip) · [Experimental Dolby .22 / lab13](https://github.com/deskcj/xiaomi-pad5-windows11-audio/releases/tag/dolby-2.0.0.22-lab13) · [Instructions](driver/INSTALL.md)
+**No public release is available.** The five old experimental releases and their packages have been withdrawn. Old public driver sources and prototypes have also been removed while the current implementation is being developed.
 
 ## Disclaimer
 
 This is an independent community project. Company and product names identify the hardware and technologies involved.
 
 > Experimental kernel drivers are provided as is. Back up Windows and keep a recovery method available before installing a test build.
+
 

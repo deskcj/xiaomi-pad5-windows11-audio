@@ -2,7 +2,20 @@
 
 [← Current status](../../README.md)
 
-All 60 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 61 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle273–286: Native ownership and PCM contract</summary>
+
+- ✅ **Main driver improved:** D0 completion witnesses, client/MDL ownership, STOP/REMOVE retention, owned ADM matrix and factory calibration requests were added. The latest change requires a **16-byte DSP position buffer**, separates **24 significant bits from a 32-bit PCM word**, and checks mapped OPEN against the actual WaveRT frame and ring size.
+- ✅ **Full EWDK ARM64 build:** all **16 kernel objects** built with `/W4 /WX`, GS and CFG. Focused CPU wire/extent checks passed. These checks verify the changed code; they are not DSP execution.
+- ✅ **OEM investigation advanced:** exact original Nabu APR/ASM/ADM sources were found in MiCode. Windows IORT/PnP data and Qualcomm provider code were inspected. PoFx reports, shared handshake events and PIL image/protection queries do not establish our own D0/DMA lease.
+- ⏳ **Next:** implement and qualify the actual native D0/DMA/APR provider, then create the active ADM/ASM graph and load original MiSound resources.
+- ❌ **MiSound on real DSP remains unconfirmed:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, new MiSound speaker playback **0**. The native candidate still refuses unsupported START. Existing tablet audio and factory calibration/protection were retained.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](../results/audio-native-owner-and-pcm-contract-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle272: Native PortCls owner remove lock</summary>
@@ -681,4 +694,5 @@ All 60 entries are preserved. They describe each stage at its date; the current 
 - ✅ Original Dolby stereo processing was verified.
 
 </details>
+
 
