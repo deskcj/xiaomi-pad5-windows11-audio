@@ -16,7 +16,22 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
-## Latest result · 5 December 2026 · Cycle273–286
+## Latest result · 5 December 2026 · Cycle287
+
+- ✅ **Main PCM ownership corrected:** native stream creation now requires the actual admitted KS/WAVEFORMATEX input. The driver retains its immutable PCM identity and rejects ASM OPEN with a different rate, channel count/order, significant bits or PCM word size, even when frame sizes match.
+- ✅ **EWDK ARM64:** all **17 kernel objects** built with `/W4 /WX`, GS and CFG. The focused HOST test rejects **4 geometry collisions** and **104 truncated format extents**; valid Windows SDK PCM/PCM EXTENSIBLE inputs pass. This does not prove hardware PCM24 or DSP execution.
+- ⏳ **Native provider:** real D0, owned DMA mappings and APR/SSR rundown remain unqualified. OEM PIL D0Entry is identified, but its masked StopIdle return and WDF request forwarding are not our power or DSP fences.
+- ❌ **MiSound on DSP:** confirmed resource loads **0**, genuine ACK **0**, processed DSP PCM **0**, new MiSound speaker playback **0**. The candidate still refuses unsupported START; no new playback/acoustic test.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-wavert-pcm-identity-2026-12-05.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-05 — Cycle273–286: Native ownership and PCM contract</summary>
 
 - ✅ **Main driver improved:** D0 completion witnesses, client/MDL ownership, STOP/REMOVE retention, owned ADM matrix and factory calibration requests were added. The latest change requires a **16-byte DSP position buffer**, separates **24 significant bits from a 32-bit PCM word**, and checks mapped OPEN against the actual WaveRT frame and ring size.
 - ✅ **Full EWDK ARM64 build:** all **16 kernel objects** built with `/W4 /WX`, GS and CFG. Focused CPU wire/extent checks passed. These checks verify the changed code; they are not DSP execution.
@@ -25,11 +40,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound on real DSP remains unconfirmed:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, new MiSound speaker playback **0**. The native candidate still refuses unsupported START. Existing tablet audio and factory calibration/protection were retained.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-owner-and-pcm-contract-2026-12-05.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle272: Native PortCls owner remove lock</summary>
@@ -127,17 +139,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Cycle255:** provider D0 and mapping ownership/cleanup, then active graph, genuine DSP reply and MiSound. ❌ **MiSound loads/ACK/processed PCM: 0**. SMMU repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
 
 [Measurements](docs/results/audio-mapping-admission-2026-12-04.json)
-
-</details>
-
-<details>
-<summary>2026-12-04 — Cycle250–252: independent STOP ownership and repeated tablet lifecycle</summary>
-
-- ✅ **Independent STOP pin on the tablet:** **5 pins created and closed**, each with **0 → 1 → 0 instances**, state STOP and no API errors. The prototype owns its pin, packet and worker thread through completion. No active DSP graph, PCM mapping or manual Qualcomm command was started.
-- ✅ **Repeat lifecycle and ARM64:** four owners in one process; **90 handles after every close**. Private memory increased once by **36 KiB**, then stayed flat across the next three opens. Pin construction after warmup: **0.111–0.113 ms**, not DSP/audio latency. **5 original-code lifetime checks + 10 format admission checks** passed; EWDK ARM64 builds passed. Dolby remains Ready/error 0.
-- ⏳ **Cycle253:** D0 ownership, WaveRT buffer lifetime and active graph creation, then a genuine DSP reply and MiSound. ❌ **MiSound resource loads/ACK/processed PCM: 0**. No new playback/acoustics; SMMU leak repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
-
-[Measurements](docs/results/audio-owned-stop-lifecycle-2026-12-04.json)
 
 </details>
 

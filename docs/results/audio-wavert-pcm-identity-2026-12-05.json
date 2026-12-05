@@ -1,0 +1,31 @@
+{
+  "Date": "2026-12-05",
+  "MainSourceChanged": true,
+  "NativeStreamCreation": "Requires bounded actual admitted KS format; identity retained immutably",
+  "MappedOpen": "Must match rate, channels/order, significant bits and PCM word size",
+  "Arm64Build": {
+    "Passed": true,
+    "KernelObjects": 17,
+    "WarningsAsErrors": true,
+    "GS": true,
+    "CFG": true
+  },
+  "CpuChecks": {
+    "Passed": true,
+    "GeometryCollisionRegressions": 4,
+    "TruncatedFormatExtents": 104,
+    "WindowsSdkFormats": true,
+    "HardwareProof": false
+  },
+  "NativeCandidateInstalled": false,
+  "RealPhysicalD0": false,
+  "OwnedDspMappings": false,
+  "ActiveAdmGraph": false,
+  "MiSoundResourceLoads": 0,
+  "GenuineDspAck": 0,
+  "ProcessedDspPcm": 0,
+  "MiSoundSpeakerPlayback": 0,
+  "PublicReleaseAvailable": false,
+  "GoalComplete": false
+}
+
