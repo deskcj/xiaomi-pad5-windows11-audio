@@ -1,0 +1,23 @@
+{
+  "Date": "2026-12-05",
+  "HardwareIntegration": "blocked",
+  "GoalComplete": false,
+  "LastLocalImplementationCycle": 288,
+  "ChangedMainSourceFilesThisAudit": 0,
+  "NewArm64BuildThisAudit": false,
+  "LastVerifiedArm64Objects": 17,
+  "UnchangedHostTestsRepeated": false,
+  "NativeCandidateInstalled": false,
+  "Blocker": "No qualified native owner ABI for physical D0, owned MDL/DMA import through partial failure and independent APR/ASM/cancellation/SSR retirement",
+  "CheckedAlternatives": "Own QCRT DMA route, parent audio interface, existing OEM transport, IOMMU/PIL/FastRPC and current/older compatible OEM packages",
+  "Limit": "Static analysis and saved build verification are not native D0, DSP mapping or audio proof",
+  "MiSoundResourceLoads": 0,
+  "GenuineDspAck": 0,
+  "DspProcessedPcmFrames": 0,
+  "ActualMiSoundPathPlayback": 0,
+  "SourceUploaded": false,
+  "BinaryUploaded": false,
+  "InstalledAudioChanged": false,
+  "PublicReleases": 0,
+  "ResumePrerequisite": "A provider implementation or supported owner interface establishing the missing native ownership/power/retirement effects"
+}
