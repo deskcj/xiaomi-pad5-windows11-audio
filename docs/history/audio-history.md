@@ -2,7 +2,33 @@
 
 [← Current status](../../README.md)
 
-All 77 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 79 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle272: Native PortCls owner remove lock</summary>
+
+- ✅ **Main native lifetime / EWDK ARM64:** owner pinning now uses the adapter's actual remove-lock API and reports failure before creating a D0 ticket or taking idle/object references. Retirement retains the FDO until the remove lock is released. **Six new focused HOST cases / 1,651 checks passed**; two changed kernel components built and five unchanged kernel objects reused. The separate matching CLOSE + callback-rundown requirement is retained.
+- ⏳ **Actual owner binding:** the native source must share the real adapter's remove path, power callback, idle counter and mapping fences. A cached PortCls D0 request can return zero without a new power IRP, so it cannot prove physical D0 by itself. No kernel candidate was executed on the device.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST remove-lock/power calls were substituted. No new playback or acoustics; installed audio and factory calibration/protection retained.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-portcls-owner-remove-lock-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-06 — Cycle305: alternate OEM provider and command ownership</summary>
+
+## Latest result · 6 December 2026 · Cycle305
+
+- ✅ **Five additional OEM commands classified:** they control gain/mute and stream events. A separately checked query returns DSP path delay; these operations do not establish a PCM/DMA ownership grant.
+- ✅ **Different older 8150 provider examined:** its partial mapping failure still hides the created owner from the caller. It cannot safely resolve the native-buffer blocker; no failure was triggered on the tablet.
+- ❌ **Own WaveRT → DSP connection remains blocked:** no qualified per-client D0/DMA and callback-retirement contract. Next: examine QACT request-buffer ownership and cleanup.
+- ✅ **Local work preserved:** main code/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. This investigation added no main-driver change, new ARM64 build or repeated HOST audio test.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No native mapping or DSP command was executed.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-oem-provider-review-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle271: Matched ASM CLOSE and callback rundown</summary>

@@ -16,6 +16,24 @@
 - ❌ **Пока не подтверждено:** активный ADM playback graph, загрузка оригинальных ресурсов MiSound, настоящий DSP ACK, обработанные DSP PCM и звук MiSound через динамики; аппаратный PCM24, Atmos и устранение треска по акустике.
 
 <!-- audio-latest:start -->
+## Последний результат · 6 декабря 2026 · Cycle307
+
+- ✅ **Разобрано время жизни OEM-пути:** QACT-очередь явно использует `PowerManaged=False`; входящий запрос не подтверждает физический D0. Suspend выполняет drain очереди и завершение timer/request, но владение DSP-буфером этим не доказано.
+- ✅ **Найден конкретный блокер cleanup:** штатный код продолжает освобождение MDL после ошибки удаления mapping; проверенные вызывающие ветки затем очищают record. Это статическое доказательство; сбой на планшете не провоцировался.
+- ❌ **Собственный WaveRT → DSP не подтверждён:** PnP-уведомления и общий work-item flush не дают независимого APR/ASM/SSR rundown. Следующий шаг — настоящие receive/close callbacks и power admission.
+- ✅ **Локальная работа сохранена:** основной код/сборка — **Cycle288, 17 ARM64 objects**; последняя native-диагностика — **Cycle299**. Новых изменений основного драйвера, ARM64-сборки и повторных HOST-аудиотестов нет.
+- ❌ **Оригинальный MiSound DSP:** загрузки ресурсов **0**, настоящий ACK **0**, обработанные PCM **0**, воспроизведение MiSound **0**.
+
+[Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-oem-lifetime-review-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle305: alternate OEM provider and command ownership</summary>
+
 ## Последний результат · 6 декабря 2026 · Cycle305
 
 - ✅ **Разобраны пять дополнительных OEM-команд:** они управляют gain/mute и событиями потока. Отдельный проверенный запрос возвращает задержку DSP-пути; владение PCM/DMA эти операции не подтверждают.
@@ -25,11 +43,8 @@
 - ❌ **Оригинальный MiSound на DSP:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound **0**. Native mapping и DSP-команды не выполнялись.
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-oem-provider-review-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle304: OEM allocation rollback and native owner blocker</summary>
@@ -153,17 +168,6 @@
 - ❌ **MiSound на реальном DSP ещё не подтверждён:** загрузки ресурсов **0**, настоящие DSP ACK **0**, обработанные DSP PCM **0**, новое воспроизведение MiSound через динамики **0**. Native-кандидат по-прежнему отказывает в неподдержанном START. Установленный звук и заводская калибровка/защита сохранены.
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-native-owner-and-pcm-contract-2026-12-05.json)
-
-</details>
-
-<details>
-<summary>05.12.2026 — Cycle272: remove lock владельца PortCls</summary>
-
-- ✅ **Время жизни native owner в основном коде / EWDK ARM64:** удержание владельца теперь использует remove-lock API адаптера и сообщает об отказе до создания D0 ticket и удержания idle/object references. FDO сохраняется до освобождения remove lock. **Шесть новых целевых HOST-сценариев / 1651 проверка** прошли; собраны два изменённых kernel-компонента, пять прежних kernel-объектов переиспользованы. Требование отдельного сопоставленного CLOSE + callback rundown сохранено.
-- ⏳ **Подключение к реальному владельцу:** native source должен использовать настоящий remove path, power callback, общий idle counter и mapping fences адаптера. Cached D0-запрос PortCls может вернуть ноль без нового power IRP, поэтому сам по себе не доказывает физический D0. Kernel-кандидат на устройстве не выполнялся.
-- ❌ **Загрузки ресурсов/ACK/обработанный PCM MiSound на DSP — 0.** HOST remove-lock/power вызовы подменены. Нового воспроизведения и акустики нет; установленный звук и заводская калибровка/защита сохранены.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Измерения](results/audio-portcls-owner-remove-lock-2026-12-05.json)
 
 </details>
 
