@@ -1,0 +1,30 @@
+{
+  "Cycles": [
+    267
+  ],
+  "Evidence": "Native ARM64 mapped ASM encoder vs original QCADCM CPU instructions; all provider/token calls intercepted",
+  "EwdkArm64": true,
+  "MainSupportLibraryBuilt": true,
+  "MainSupportObjects": 11,
+  "ExactOriginalMappedPackets": 6,
+  "FocusedChecks": 21,
+  "OriginalMappedOpcode": "0x10dd9",
+  "DefaultFlags": "0x18",
+  "RawFlags": "0x90",
+  "RingAndMappedBytesIndependent": true,
+  "WatermarkProductOverflowRejected": true,
+  "ComparisonPeakCommitBytes": 60125184,
+  "MainBuildPeakCommitBytes": 52998144,
+  "CapMiB": 96,
+  "CommitFloorMiB": 512,
+  "RealProviderD0Qualified": false,
+  "ActiveGraphQualified": false,
+  "KernelLoaded": false,
+  "MiSoundResourceLoads": 0,
+  "GenuineDspAck": 0,
+  "MiSoundDspPcmFrames": 0,
+  "NewPlaybackFrames": 0,
+  "AcousticMeasurements": 0,
+  "InstalledAudioPathChanged": false,
+  "CalibrationOrProtectionChanged": false
+}

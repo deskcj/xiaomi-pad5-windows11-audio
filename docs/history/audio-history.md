@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 55 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 56 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle267: Mapped ASM playback OPEN</summary>
+
+- ✅ **Actual DEFAULT/RAW mapped OPEN / EWDK ARM64:** added the original mapped ASM playback OPEN branch to the main DSP support library. **6 new packets match original QCADCM byte for byte; 21 focused checks passed.** The encoder preserves separate PCM ring and mapped-region sizes and rejects overflow, aliasing and malformed requests. All 11 support-library objects built for ARM64.
+- ⏳ **Provider D0 + safe mappings + active graph:** the encoder performs no I/O. Actual provider ownership, two buffer mappings and completion/abort fences still need hardware integration before dispatch.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Existing installed audio is retained; CPU packet comparisons do not prove DSP execution.
+
+[Measurements](../results/audio-mapped-asm-open-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle265–266: OEM GUID allocation candidate</summary>
