@@ -1,0 +1,32 @@
+{
+  "Cycles": [
+    268
+  ],
+  "Evidence": "Native ARM64 HOST mapped OPEN lifecycle; exact original-code power API and interface audit",
+  "EwdkArm64": true,
+  "MainSupportLibraryBuilt": true,
+  "MainSupportObjects": 12,
+  "UnchangedObjectsReused": 10,
+  "FocusedCases": 12,
+  "FocusedChecks": 78,
+  "FormerLateReplyLossReproduced": true,
+  "MatchingLateOpenSuccessRetained": true,
+  "RawVendorStatusPreserved": true,
+  "NativePowerOwnerLocated": true,
+  "PowerApiHasUnboundedWait": true,
+  "PowerBindingQualified": false,
+  "BuildPeakCommitBytes": 46571520,
+  "TestPeakCommitBytes": 18128896,
+  "BuildCapMiB": 96,
+  "TestCapMiB": 32,
+  "CommitFloorMiB": 512,
+  "RealD0Requests": 0,
+  "ActualMappings": 0,
+  "MiSoundResourceLoads": 0,
+  "GenuineDspAck": 0,
+  "MiSoundDspPcmFrames": 0,
+  "NewPlaybackFrames": 0,
+  "AcousticMeasurements": 0,
+  "InstalledAudioPathChanged": false,
+  "CalibrationOrProtectionChanged": false
+}

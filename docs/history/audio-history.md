@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 56 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 57 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle268: Mapped OPEN replies and native power owner</summary>
+
+- ✅ **Mapped OPEN reply lifetime / EWDK ARM64:** integrated matching OPEN replies into the main support library. Cancel and send-error retain a late successful OPEN for owned CLOSE; vendor status is copied unchanged. The former discarded late reply was reproduced; **12 focused HOST cases / 78 checks passed**. **10 unchanged objects reused; 12-object library built.** Earlier packet/audio tests were retained.
+- ⏳ **Actual D0 integration:** identified the OEM PortCls adapter-power callback and its notification path. The installed D0-request API uses an unbounded power-IRP wait, so live invocation remains unqualified. Two mapping reservations and real CLOSE/abort fences still need provider integration.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** No new playback or acoustics. Valid HOST replies are not genuine DSP ACK; installed audio remains unchanged.
+
+[Measurements](../results/audio-mapped-open-reply-lifetime-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle267: Mapped ASM playback OPEN</summary>
