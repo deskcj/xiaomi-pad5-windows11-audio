@@ -1,0 +1,32 @@
+{
+  "Cycles": [
+    269
+  ],
+  "Evidence": "EWDK ARM64 kernel compile and substituted CPU threads/policy/mapping/drain fixture",
+  "EwdkArm64": true,
+  "MainKernelObjects": 6,
+  "FocusedHostCases": 26,
+  "FocusedHostChecks": 827,
+  "BothReservationsBeforeAllocation": true,
+  "PendingRetirementRetained": true,
+  "ActualThreadExitFenceRequired": true,
+  "MappedOpenUsesOwnedAddresses": true,
+  "LogicalRingSizePreserved": true,
+  "LateCancelledOpenRetained": true,
+  "ExposedBuffersRequireProviderDrain": true,
+  "NativeOwnerBindingQualified": false,
+  "BuildPeakCommitBytes": 46751744,
+  "FixturePeakCommitBytes": 2416640,
+  "BuildCapMiB": 96,
+  "HostCapMiB": 32,
+  "CommitFloorMiB": 512,
+  "RealD0Calls": 0,
+  "ActualMappings": 0,
+  "MiSoundResourceLoads": 0,
+  "GenuineDspAck": 0,
+  "MiSoundDspPcmFrames": 0,
+  "NewPlaybackFrames": 0,
+  "AcousticMeasurements": 0,
+  "InstalledAudioPathChanged": false,
+  "CalibrationOrProtectionChanged": false
+}
