@@ -2,7 +2,35 @@
 
 [← Current status](../../README.md)
 
-All 79 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 81 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle273–286: Native ownership and PCM contract</summary>
+
+- ✅ **Main driver improved:** D0 completion witnesses, client/MDL ownership, STOP/REMOVE retention, owned ADM matrix and factory calibration requests were added. The latest change requires a **16-byte DSP position buffer**, separates **24 significant bits from a 32-bit PCM word**, and checks mapped OPEN against the actual WaveRT frame and ring size.
+- ✅ **Full EWDK ARM64 build:** all **16 kernel objects** built with `/W4 /WX`, GS and CFG. Focused CPU wire/extent checks passed. These checks verify the changed code; they are not DSP execution.
+- ✅ **OEM investigation advanced:** exact original Nabu APR/ASM/ADM sources were found in MiCode. Windows IORT/PnP data and Qualcomm provider code were inspected. PoFx reports, shared handshake events and PIL image/protection queries do not establish our own D0/DMA lease.
+- ⏳ **Next:** implement and qualify the actual native D0/DMA/APR provider, then create the active ADM/ASM graph and load original MiSound resources.
+- ❌ **MiSound on real DSP remains unconfirmed:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, new MiSound speaker playback **0**. The native candidate still refuses unsupported START. Existing tablet audio and factory calibration/protection were retained.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-owner-and-pcm-contract-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-06 — Cycle307: OEM D0, MDL cleanup and PnP lifetime</summary>
+
+## Latest result · 6 December 2026 · Cycle307
+
+- ✅ **OEM lifetime paths examined:** the QACT queue explicitly uses `PowerManaged=False`; entering a request does not prove physical D0. Suspend drains the queue and retires a timer/request, which does not qualify DSP buffer ownership.
+- ✅ **Concrete cleanup blocker found:** original MDL cleanup continues after mapping deletion fails; selected callers then clear the record. This is static evidence; no failure was triggered on the tablet.
+- ❌ **Own WaveRT → DSP remains unconfirmed:** PnP interface notifications and a global work-item flush do not establish independent APR/ASM/SSR retirement. Next: qualify actual receive/close callbacks and power admission.
+- ✅ **Local work preserved:** main code/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. No new main-driver change, ARM64 build or repeated HOST audio test.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-oem-lifetime-review-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle272: Native PortCls owner remove lock</summary>
