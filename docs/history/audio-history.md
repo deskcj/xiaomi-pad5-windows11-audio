@@ -5,6 +5,20 @@
 All 62 entries are preserved. They describe each stage at its date; the current result is on the home page.
 
 <details>
+<summary>2026-12-05 — Cycle287: Native PCM identity</summary>
+
+## Latest result · 5 December 2026 · Cycle287
+
+- ✅ **Main PCM ownership corrected:** native stream creation now requires the actual admitted KS/WAVEFORMATEX input. The driver retains its immutable PCM identity and rejects ASM OPEN with a different rate, channel count/order, significant bits or PCM word size, even when frame sizes match.
+- ✅ **EWDK ARM64:** all **17 kernel objects** built with `/W4 /WX`, GS and CFG. The focused HOST test rejects **4 geometry collisions** and **104 truncated format extents**; valid Windows SDK PCM/PCM EXTENSIBLE inputs pass. This does not prove hardware PCM24 or DSP execution.
+- ⏳ **Native provider:** real D0, owned DMA mappings and APR/SSR rundown remain unqualified. OEM PIL D0Entry is identified, but its masked StopIdle return and WDF request forwarding are not our power or DSP fences.
+- ❌ **MiSound on DSP:** confirmed resource loads **0**, genuine ACK **0**, processed DSP PCM **0**, new MiSound speaker playback **0**. The candidate still refuses unsupported START; no new playback/acoustic test.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-wavert-pcm-identity-2026-12-05.json)
+
+</details>
+
+<details>
 <summary>2026-12-05 — Cycle287: WaveRT and ASM PCM identity</summary>
 
 - ✅ **Main PCM ownership corrected:** native stream creation now requires the actual admitted KS/WAVEFORMATEX input. The driver retains its immutable PCM identity and rejects ASM OPEN with a different rate, channel count/order, significant bits or PCM word size, even when frame sizes match.

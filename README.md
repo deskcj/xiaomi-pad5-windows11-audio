@@ -16,6 +16,23 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
+## Latest result · 5 December 2026 · Cycle288
+
+- ✅ **Local driver ownership fix:** the native adapter now retains the validated physical device object from its own audio stack and passes it separately from the PortCls and transport objects. The reference survives incomplete startup and retained shutdown.
+- ✅ **EWDK ARM64:** all **17 kernel objects** built; **4 local source files** changed. The build is verified against the saved local sources. Unchanged HOST suites were not repeated.
+- ⏳ **Actual OEM integration:** an object reference is not a D0 hold or DMA/DSP mapping. Safe power retention, partial mapping failure ownership and asynchronous callback/SSR retirement remain the blocker; native START remains unsupported.
+- ❌ **MiSound hardware evidence:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound-path playback **0**. No candidate installation or new tablet playback test.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-own-pdo-lifetime-2026-12-05.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-05 — Cycle287: Native PCM identity</summary>
+
 ## Latest result · 5 December 2026 · Cycle287
 
 - ✅ **Main PCM ownership corrected:** native stream creation now requires the actual admitted KS/WAVEFORMATEX input. The driver retains its immutable PCM identity and rejects ASM OPEN with a different rate, channel count/order, significant bits or PCM word size, even when frame sizes match.
@@ -24,11 +41,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound on DSP:** confirmed resource loads **0**, genuine ACK **0**, processed DSP PCM **0**, new MiSound speaker playback **0**. The candidate still refuses unsupported START; no new playback/acoustic test.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-wavert-pcm-identity-2026-12-05.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle273–286: Native ownership and PCM contract</summary>
@@ -131,20 +145,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 </details>
 
-<details>
-<summary>2026-12-04 — Cycle253–254: mapping request admission and original failure handling</summary>
-
-- ✅ **Safer request admission:** the ARM64 prototype now permits only proven pin metadata and STOP-state reads. WaveRT BUFFER/unknown requests are blocked **before device I/O**. **3 admission checks + 4 original-code mapping/unmap checks** passed. The OEM allocator can return a valid HOST MDL after a mapping error; HOST free can continue after an unmap error. These failures were tested in an isolated CPU guest.
-- ✅ **Tablet regression:** STOP ownership still passes **0 → 1 → 0**, state STOP, no API errors; **6 total independent pins created/closed**. No buffer mapping or audio state change was attempted. Dolby remains Ready/error 0. Existing ARM64 and same-process lifecycle evidence was reused; no playback/acoustic test was repeated.
-- ⏳ **Cycle255:** provider D0 and mapping ownership/cleanup, then active graph, genuine DSP reply and MiSound. ❌ **MiSound loads/ACK/processed PCM: 0**. SMMU repair, crackle elimination, hardware PCM24 and Atmos remain unconfirmed.
-
-[Measurements](docs/results/audio-mapping-admission-2026-12-04.json)
-
 </details>
-
-</details>
-
-[Full history](docs/history/audio-history.md)
 <!-- audio-history:end -->
 
 ## Public releases
