@@ -2,7 +2,18 @@
 
 [← Current status](../../README.md)
 
-All 59 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 60 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle272: Native PortCls owner remove lock</summary>
+
+- ✅ **Main native lifetime / EWDK ARM64:** owner pinning now uses the adapter's actual remove-lock API and reports failure before creating a D0 ticket or taking idle/object references. Retirement retains the FDO until the remove lock is released. **Six new focused HOST cases / 1,651 checks passed**; two changed kernel components built and five unchanged kernel objects reused. The separate matching CLOSE + callback-rundown requirement is retained.
+- ⏳ **Actual owner binding:** the native source must share the real adapter's remove path, power callback, idle counter and mapping fences. A cached PortCls D0 request can return zero without a new power IRP, so it cannot prove physical D0 by itself. No kernel candidate was executed on the device.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST remove-lock/power calls were substituted. No new playback or acoustics; installed audio and factory calibration/protection retained.
+
+[Measurements](../results/audio-portcls-owner-remove-lock-2026-12-05.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle271: Matched ASM CLOSE and callback rundown</summary>
