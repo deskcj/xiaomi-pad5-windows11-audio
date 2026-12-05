@@ -16,6 +16,24 @@
 - ❌ **Пока не подтверждено:** активный ADM playback graph, загрузка оригинальных ресурсов MiSound, настоящий DSP ACK, обработанные DSP PCM и звук MiSound через динамики; аппаратный PCM24, Atmos и устранение треска по акустике.
 
 <!-- audio-latest:start -->
+## Последний результат · 6 декабря 2026 · Cycle305
+
+- ✅ **Разобраны пять дополнительных OEM-команд:** они управляют gain/mute и событиями потока. Отдельный проверенный запрос возвращает задержку DSP-пути; владение PCM/DMA эти операции не подтверждают.
+- ✅ **Проверен другой старый provider 8150:** при частичном сбое mapping созданный owner по-прежнему скрыт от вызывающего кода. Этот вариант не устраняет блокер native-буфера; сбой на планшете не провоцировался.
+- ❌ **Собственный WaveRT → DSP остаётся заблокирован:** штатный контракт D0/DMA и завершения callbacks не квалифицирован. Следующий шаг — владение и очистка QACT request buffers.
+- ✅ **Локальная работа сохранена:** основной код/сборка — **Cycle288, 17 ARM64 objects**; последняя native-диагностика — **Cycle299**. Основной драйвер не менялся, новой ARM64-сборки и повторных HOST-аудиотестов нет.
+- ❌ **Оригинальный MiSound на DSP:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound **0**. Native mapping и DSP-команды не выполнялись.
+
+[Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-oem-provider-review-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle304: OEM allocation rollback and native owner blocker</summary>
+
 ## Последний результат · 6 декабря 2026 · Cycle304
 
 - ✅ **Конкретный OEM-блокер найден:** проверенный error path вложенного allocator резервирует диапазон в одном address space, а rollback выполняет через другой перед удалением allocation record. Это статическое доказательство; сбой на планшете не провоцировался.
@@ -24,11 +42,8 @@
 - ❌ **Оригинальный MiSound на DSP:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound **0**. Native allocator, DMA map, DSP-команды и тест воспроизведения не выполнялись.
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-native-owner-blocker-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle302: OEM client constructor and DMA ownership</summary>
@@ -149,17 +164,6 @@
 - ❌ **Загрузки ресурсов/ACK/обработанный PCM MiSound на DSP — 0.** HOST remove-lock/power вызовы подменены. Нового воспроизведения и акустики нет; установленный звук и заводская калибровка/защита сохранены.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Измерения](results/audio-portcls-owner-remove-lock-2026-12-05.json)
-
-</details>
-
-<details>
-<summary>05.12.2026 — Cycle271: сопоставленный ASM CLOSE и callback rundown</summary>
-
-- ✅ **Освобождение mappings в основном коде / EWDK ARM64:** нулевой возврат drain больше не освобождает раскрытые position/PCM буферы. Основной драйвер требует отдельный сопоставленный ASM CLOSE для того же OPEN и отдельный provider callback rundown. Pending rundown сохраняет подтверждённый CLOSE без повторной отправки. **19 новых целевых HOST-сценариев / 368 проверок** прошли; собраны семь kernel-объектов и support-библиотека из 13 объектов, 12 прежних main-объектов переиспользованы.
-- ⏳ **Native binding:** оригинальная цепочка close теряет статус фактического ASM CLOSE и продолжает очистку. Возвраты этих wrappers не являются DSP fences. Реальный PortCls owner, native listener, питание и mapping/abort integration ещё требуют квалификации.
-- ❌ **Загрузки ресурсов/ACK/обработанный PCM MiSound на DSP — 0.** HOST-пакеты синтетические. Нового воспроизведения и акустики нет; установленный звук и заводская калибровка/защита сохранены.
-
-[Измерения](results/audio-asm-close-rundown-2026-12-05.json)
 
 </details>
 

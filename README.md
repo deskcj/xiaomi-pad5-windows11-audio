@@ -16,6 +16,24 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
+## Latest result · 6 December 2026 · Cycle305
+
+- ✅ **Five additional OEM commands classified:** they control gain/mute and stream events. A separately checked query returns DSP path delay; these operations do not establish a PCM/DMA ownership grant.
+- ✅ **Different older 8150 provider examined:** its partial mapping failure still hides the created owner from the caller. It cannot safely resolve the native-buffer blocker; no failure was triggered on the tablet.
+- ❌ **Own WaveRT → DSP connection remains blocked:** no qualified per-client D0/DMA and callback-retirement contract. Next: examine QACT request-buffer ownership and cleanup.
+- ✅ **Local work preserved:** main code/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. This investigation added no main-driver change, new ARM64 build or repeated HOST audio test.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No native mapping or DSP command was executed.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-oem-provider-review-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle304: OEM allocation rollback and native owner blocker</summary>
+
 ## Latest result · 6 December 2026 · Cycle304
 
 - ✅ **Specific OEM blocker identified:** an inspected region-allocation error path reserves in one address space but rolls back through another before deleting the allocation record. This is static evidence; no failure was triggered on the tablet.
@@ -24,11 +42,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No native allocator, DMA map, DSP command or playback test was run.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-owner-blocker-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle302: OEM client constructor and DMA ownership</summary>
@@ -149,17 +164,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST remove-lock/power calls were substituted. No new playback or acoustics; installed audio and factory calibration/protection retained.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Measurements](docs/results/audio-portcls-owner-remove-lock-2026-12-05.json)
-
-</details>
-
-<details>
-<summary>2026-12-05 — Cycle271: Matched ASM CLOSE and callback rundown</summary>
-
-- ✅ **Main mapping retirement / EWDK ARM64:** a zero drain return can no longer release exposed position/PCM buffers. The main driver now requires a separate matching ASM CLOSE response for the same OPEN and a separate provider callback rundown. Pending rundown keeps the confirmed CLOSE without resending it. **19 new focused HOST cases / 368 checks passed**; seven kernel objects and the 13-object support library built, with 12 unchanged main objects reused.
-- ⏳ **Native binding:** the original close chain discards the actual ASM CLOSE status and continues cleanup. Those wrapper returns are not DSP fences. Actual PortCls owner, native listener, power and mapping/abort integration still require qualification.
-- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST packets are synthetic. No new playback or acoustics; installed audio and factory calibration/protection retained.
-
-[Measurements](docs/results/audio-asm-close-rundown-2026-12-05.json)
 
 </details>
 

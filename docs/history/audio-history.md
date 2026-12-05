@@ -2,7 +2,32 @@
 
 [← Current status](../../README.md)
 
-All 75 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 77 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-05 — Cycle271: Matched ASM CLOSE and callback rundown</summary>
+
+- ✅ **Main mapping retirement / EWDK ARM64:** a zero drain return can no longer release exposed position/PCM buffers. The main driver now requires a separate matching ASM CLOSE response for the same OPEN and a separate provider callback rundown. Pending rundown keeps the confirmed CLOSE without resending it. **19 new focused HOST cases / 368 checks passed**; seven kernel objects and the 13-object support library built, with 12 unchanged main objects reused.
+- ⏳ **Native binding:** the original close chain discards the actual ASM CLOSE status and continues cleanup. Those wrapper returns are not DSP fences. Actual PortCls owner, native listener, power and mapping/abort integration still require qualification.
+- ❌ **MiSound DSP resource loads/ACK/processed PCM: 0.** HOST packets are synthetic. No new playback or acoustics; installed audio and factory calibration/protection retained.
+
+[Measurements](docs/results/audio-asm-close-rundown-2026-12-05.json)
+
+</details>
+
+<details>
+<summary>2026-12-06 — Cycle304: OEM allocation rollback and native owner blocker</summary>
+
+## Latest result · 6 December 2026 · Cycle304
+
+- ✅ **Specific OEM blocker identified:** an inspected region-allocation error path reserves in one address space but rolls back through another before deleting the allocation record. This is static evidence; no failure was triggered on the tablet.
+- ❌ **Native DSP integration blocked:** the checked descriptor, notifier and address-query methods do not provide an owned PCM/DMA grant or independently prove callback retirement. A supported owner-side D0/mapping/rundown contract or compatible provider implementation is required.
+- ✅ **Local code/build preserved:** main code remains at **Cycle288, 17 ARM64 objects**; the latest native diagnostic build remains **Cycle299**. No main source change, new ARM64 build or repeated HOST audio test is claimed.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No native allocator, DMA map, DSP command or playback test was run.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-owner-blocker-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle269: PortCls D0 and both mapped OPEN buffers</summary>
