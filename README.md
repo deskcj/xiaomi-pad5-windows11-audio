@@ -12,7 +12,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
 - ✅ **New source changes and build:** native D0/WaveRT ownership, retained ADM/ASM requests and safer PCM buffer validation; EWDK ARM64 build passed.
-- ⏳ **Native integration continues:** runtime IOMMU capability is now confirmed. Exact own-device DMA association, physical D0, mapping ownership and APR/ASM/SSR retirement remain unconfirmed.
+- ⏳ **Next DMA check:** a local ARM64 standard-bus diagnostic is built, but its tablet execution has not passed resource admission. Exact QCRT identity is confirmed; the input mapping query returned STATUS_NOT_IMPLEMENTED. Actual D0, owned mappings and APR/ASM/SSR lifetime remain unconfirmed.
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
