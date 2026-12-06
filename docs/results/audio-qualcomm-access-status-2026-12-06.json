@@ -1,6 +1,6 @@
 {
   "Date": "2026-12-06",
-  "Checkpoint": 341,
+  "Checkpoint": 343,
   "ResultKind": "external-dependency-acquisition",
   "AccessRequestSent": true,
   "SentAtUTC": "2026-12-06T14:37:23Z",
@@ -8,7 +8,7 @@
   "DeliveryConfirmed": false,
   "VendorResponseReceived": false,
   "OwnerContractObtained": false,
-  "TechnicalRequestSent": false,
+  "TechnicalRequestSent": true,
   "SupportCaseCreated": false,
   "NewEngineeringResult": false,
   "MainChangedFiles": [],
@@ -29,5 +29,8 @@
   "FactoryCalibrationModified": false,
   "Blocker": "Matching supported Windows SM8150 PCM/D0/DMA and independent callback/cancel/SSR retirement owner contract remains unavailable.",
   "NextAction": "Read the vendor response, obtain the matching supported contract/source route, qualify ownership before enabling any one-buffer prototype.",
-  "OfficialContactSource": "https://docs.qualcomm.com/bundle/publicresource/80-PE732-99_REV_AA_C-V2X_IPv6_Transaction_Support_via_Global_IP_Address.pdf"
+  "OfficialContactSource": "https://docs.qualcomm.com/bundle/publicresource/80-PE732-99_REV_AA_C-V2X_IPv6_Transaction_Support_via_Global_IP_Address.pdf",
+  "TechnicalRequestSentAtUTC": "2026-12-06T15:47:36Z",
+  "TechnicalSendLabelReadbackVerified": true,
+  "RequestsInSameThread": true
 }
