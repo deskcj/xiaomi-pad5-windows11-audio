@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 92 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 93 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Checkpoint329: native-provider blocker, continued330</summary>
+
+## Latest status · 6 December 2026 · Checkpoint329
+
+- ❌ **Native integration blocked:** three consecutive goal passes confirmed the same missing owner contract. The checked OEM paths do not qualify independent physical D0, our PCM/DMA ownership, recoverable partial mapping failure and APR/ASM/cancel/SSR retirement. A supported change or contract on the actual Windows Qualcomm owner is required.
+- ✅ **What the latest research established:** original OEM power callbacks and SMEM recovery were identified statically. An OEM StopIdle attempt, transport notification or zero return does not prove our native ownership or DSP execution. No hardware failure was triggered.
+- ❌ **Original MiSound hardware:** resource loads **0**, genuine ACK **0**, DSP PCM **0**, MiSound-path playback **0**. No hardware progress is claimed.
+- ✅ **Local work preserved:** main code and the last 17-object EWDK ARM64 build remain **Cycle319**. No new main change, unchanged HOST audio suite, native driver test or build was run. Source/builds remain private; public releases **0**. The full goal has been **resumed and remains unfinished**. Native integration is still blocked. Continuation330 reused earlier AudioModule, KS-buffer and stock WASAPI evidence; no PCM/DSP experiment was repeated. [Continuation report](docs/results/audio-pcm-interface-review-2026-12-06.json).
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-provider-blocker-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle326: SMEM callback review</summary>
