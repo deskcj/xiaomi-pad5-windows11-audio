@@ -1,0 +1,30 @@
+{
+  "Passed": true,
+  "Checkpoint": 329,
+  "Date": "2026-12-06",
+  "GoalStatus": "blocked",
+  "GoalComplete": false,
+  "BlockedAuditVerified": true,
+  "ConsecutiveGoalPasses": 3,
+  "IndependentNativeOwnerQualified": false,
+  "Blocker": "No supported independent physical D0/PCM DMA grant with recoverable partial mapping failure and APR/ASM/cancel/SSR retirement.",
+  "RequiredChange": "Supported contract or change on the actual Windows Qualcomm resource owner.",
+  "MainChangedFiles": [],
+  "LastMainArm64Cycle": 319,
+  "LastMainArm64Objects": 17,
+  "NewArm64Build": false,
+  "NativeCalls": 0,
+  "DspCommands": 0,
+  "HostAudioSuiteRepeated": false,
+  "TabletAudioChanged": false,
+  "MiSoundHardwareCounters": {
+    "ResourceLoads": 0,
+    "GenuineDspAck": 0,
+    "DspPcmFrames": 0,
+    "MiSoundPathPlayback": 0
+  },
+  "Releases": 0,
+  "SourceUpload": false,
+  "BinaryUpload": false,
+  "Scope": "Current checked source/interfaces and static evidence. No native D0, DSP result, runtime fault or absence of all possible OEM interfaces is claimed."
+}

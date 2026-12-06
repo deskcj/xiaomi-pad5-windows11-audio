@@ -8,7 +8,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 ## What works and current work
 
-**Engineering progress is real; original MiSound has not yet been demonstrated on the DSP. There is no public release.**
+**Native integration is blocked. Original MiSound has not been demonstrated on the DSP. There is no public release.**
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
 - ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle319; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
@@ -16,6 +16,23 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
+## Latest status · 6 December 2026 · Checkpoint329
+
+- ❌ **Native integration blocked:** three consecutive goal passes confirmed the same missing owner contract. The checked OEM paths do not qualify independent physical D0, our PCM/DMA ownership, recoverable partial mapping failure and APR/ASM/cancel/SSR retirement. A supported change or contract on the actual Windows Qualcomm owner is required.
+- ✅ **What the latest research established:** original OEM power callbacks and SMEM recovery were identified statically. An OEM StopIdle attempt, transport notification or zero return does not prove our native ownership or DSP execution. No hardware failure was triggered.
+- ❌ **Original MiSound hardware:** resource loads **0**, genuine ACK **0**, DSP PCM **0**, MiSound-path playback **0**. No hardware progress is claimed.
+- ✅ **Local work preserved:** main code and the last 17-object EWDK ARM64 build remain **Cycle319**. No new main change, unchanged HOST audio suite, native driver test or build was run. Source/builds remain private; public releases **0**. The full goal is **blocked, not complete**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-provider-blocker-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle326: SMEM callback review</summary>
+
 ## Latest result · 6 December 2026 · Cycle326
 
 - ✅ **SMEM callback path identified:** nine additional OEM functions were reviewed against the installed ARM64 image. The actual interrupt/DPC path was qualified against the WDF SDK; transport close notification alone still does not establish independent APR/ASM callback or DMA-buffer retirement.
@@ -24,11 +41,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound hardware:** resource loads **0**, genuine ACK **0**, DSP PCM **0**, MiSound-path playback **0**. Main code and the last 17-object EWDK ARM64 build remain **Cycle319**. No new main code change, build or tablet audio test; no unchanged HOST audio suite repeated. Sources/builds remain private; releases **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-smem-callback-review-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle325: shared OEM ownership review</summary>
@@ -151,20 +165,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Owner investigation resumed:** a shared receive-worker stop was found. It does not qualify an independent WaveRT client’s D0/DMA or cancellation/SSR ownership. Native integration remains blocked by this contract.
 - ✅ **Sources and builds preserved locally:** main driver/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. No new main-driver change, ARM64 build or tablet test. Existing captures were reused; no repeated HOST audio tests.
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. Hardware progress in this step: **none**. Public releases: **0**.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-06 — Cycle308: native ownership blocker and GLINK references</summary>
-
-## Latest result · 6 December 2026 · Cycle308
-
-- ✅ **Actual GLINK channel references verified:** the original retain/release checks channel states and updates its internal refcount. These private helpers are not exposed through the checked provider interface and do not establish physical D0 or a PCM/DMA grant.
-- ❌ **Native integration blocked:** the same ownership condition persists across three actual consecutive goal turns. It requires a supported change/contract at the real D0/DMA/callback owner; further caller guards or HOST tests cannot supply it.
-- ✅ **Local sources and builds preserved:** main code/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. No new main-driver change, ARM64 build or tablet test.
-- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. The full goal is unachieved; public releases **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
 

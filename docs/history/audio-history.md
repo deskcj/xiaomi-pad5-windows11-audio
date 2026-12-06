@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 91 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 92 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle326: SMEM callback review</summary>
+
+## Latest result · 6 December 2026 · Cycle326
+
+- ✅ **SMEM callback path identified:** nine additional OEM functions were reviewed against the installed ARM64 image. The actual interrupt/DPC path was qualified against the WDF SDK; transport close notification alone still does not establish independent APR/ASM callback or DMA-buffer retirement.
+- ✅ **Transport formats distinguished:** the reviewed SMEM and SPI close notifications use different packet identifiers. No guessed packet was sent.
+- ⏳ **Own WaveRT → DSP remains blocked:** a supported per-client physical D0/DMA owner, recoverable partial mapping failure and independent cancel/SSR retirement are still required. Native backend stays disabled.
+- ❌ **Original MiSound hardware:** resource loads **0**, genuine ACK **0**, DSP PCM **0**, MiSound-path playback **0**. Main code and the last 17-object EWDK ARM64 build remain **Cycle319**. No new main code change, build or tablet audio test; no unchanged HOST audio suite repeated. Sources/builds remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-smem-callback-review-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle325: shared OEM ownership review</summary>
