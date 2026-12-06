@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 89 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 90 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle319: factory-calibration MDL coverage</summary>
+
+## Latest result · 6 December 2026 · Cycle319
+
+- ✅ **Local main code fixed:** the private factory-calibration buffer now reserves its full MDL page coverage. A 6144-byte capacity maps 8192 bytes; the actual ACDB parameter length stays separate. ADM preparation uses the retained mapping's coverage.
+- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **4 scenarios, 68 checks**. Fixture payload and zeroed padding were preserved. Sources and builds remain private; this public commit contains documentation only.
+- ⏳ **OEM integration:** reviewed the primary KMDF PDO query/power path. Child D0 normally retains the parent, but that reference does not prevent system-sleep transitions. It supplies no automatic DMA interface or APR/ASM callback retirement. Native binding stays blocked.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native backend disabled. Public releases: **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle317: MDL page-coverage fix</summary>
