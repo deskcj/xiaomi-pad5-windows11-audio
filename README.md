@@ -11,16 +11,16 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 **Engineering progress is real; original MiSound has not yet been demonstrated on the DSP. There is no public release.**
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
-- ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle315; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
+- ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle317; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
 - ❌ **Native DMA integration blocked:** no qualified OEM per-client PCM/DMA/D0 and callback-retirement contract. The checked alternatives cannot safely enable the native backend.
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
-## Latest result · 6 December 2026 · Cycle315
+## Latest result · 6 December 2026 · Cycle317
 
-- ✅ **Local main code fixed:** new or retried ASM OPEN now rejects a client buffer already returned by FreeAudioBuffer, quarantined, or detached. Existing hardware ownership remains retained for safe retirement.
-- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **9 scenarios, 75 checks**. Sources and builds remain private; this public commit contains documentation only.
-- ⏳ **OEM integration:** the new QcomAudio HEAD was reviewed. Its SM8550 GPR/AudioReach and direct SMMU path does not provide a compatible SM8150 owner contract. Native binding remains blocked by independent D0/PCM DMA ownership and callback retirement.
+- ✅ **Local main code fixed:** logical PCM ring size is now separate from MDL page coverage. A 6144-byte ring reserves/maps 8192 bytes; the complete allocation is zeroed. PCM format and logical ring length remain unchanged.
+- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **8 scenarios, 53 checks**. Sources and builds remain private; this public commit contains documentation only.
+- ⏳ **OEM integration:** reviewed the remaining 17 published QCIOMMU wrappers and their helpers. Mapping attributes do not prove physical D0 ownership, and recoverable partial-map failure and independent callback retirement remain unqualified. Native binding stays blocked.
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native backend disabled. Public releases: **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
@@ -29,6 +29,20 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle315: client-buffer OPEN admission fix</summary>
+
+## Latest result · 6 December 2026 · Cycle315
+
+- ✅ **Local main code fixed:** new or retried ASM OPEN now rejects a client buffer already returned by FreeAudioBuffer, quarantined, or detached. Existing hardware ownership remains retained for safe retirement.
+- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **9 scenarios, 75 checks**. Sources and builds remain private; this public commit contains documentation only.
+- ⏳ **OEM integration:** the new QcomAudio HEAD was reviewed. Its SM8550 GPR/AudioReach and direct SMMU path does not provide a compatible SM8150 owner contract. Native binding remains blocked by independent D0/PCM DMA ownership and callback retirement.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native backend disabled. Public releases: **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle313: direct mapping ownership blocker</summary>
@@ -155,20 +169,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No native allocator, DMA map, DSP command or playback test was run.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-owner-blocker-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-06 — Cycle302: OEM client constructor and DMA ownership</summary>
-
-## Latest result · 6 December 2026 · Cycle302
-
-- ✅ **OEM DMA ownership narrowed:** the original client constructor uses the caller's supplied range and rejects a zero span. It does not grant an independent DMA range. Its allocator cleanup does not establish DSP/APR/SSR retirement.
-- ✅ **Local work preserved:** the main driver remains at **Cycle288, 17 ARM64 objects**; the latest native diagnostic build remains **Cycle299**. No unchanged build or HOST audio suite was repeated.
-- ⏳ **Next:** qualify a distinct supported OEM buffer grant that returns its owner on partial failure and retains physical D0 and callback lifetime. The native backend remains disabled until this contract is proved.
-- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No allocator, DMA mapping or DSP command was invoked.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-oem-client-ownership-2026-12-06.json)
 
 </details>
 

@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 87 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 88 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle315: client-buffer OPEN admission fix</summary>
+
+## Latest result · 6 December 2026 · Cycle315
+
+- ✅ **Local main code fixed:** new or retried ASM OPEN now rejects a client buffer already returned by FreeAudioBuffer, quarantined, or detached. Existing hardware ownership remains retained for safe retirement.
+- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **9 scenarios, 75 checks**. Sources and builds remain private; this public commit contains documentation only.
+- ⏳ **OEM integration:** the new QcomAudio HEAD was reviewed. Its SM8550 GPR/AudioReach and direct SMMU path does not provide a compatible SM8150 owner contract. Native binding remains blocked by independent D0/PCM DMA ownership and callback retirement.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native backend disabled. Public releases: **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle313: direct mapping ownership blocker</summary>
