@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 93 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 94 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Checkpoint332: owner dependency and acquisition</summary>
+
+## Latest status · 6 December 2026 · Checkpoint332
+
+- ✅ **Concrete dependency identified:** the registered audio DMA owner is ADCM; the own PortCls endpoint is the QCRT child. The matching installed QCADCM build is **1.0.2140.0**. Exact identities of five owner/transport components are retained privately. This is file/retained-device evidence, not a new D0 or DMA grant.
+- ⏳ **Selected integration route:** a supported extension or change inside the actual Qualcomm audio owner must provide physical D0, import of our retained PCM MDL, coherency, recoverable partial failures and independent APR/ASM/cancel/SSR retirement. A conditional one-buffer scenario and a build-matched vendor request are prepared locally; no native prototype has been activated.
+- ✅ **Acquisition route verified:** current [Qualcomm content-access support](https://www.qualcomm.com/support/contact/forms/general-support) requires Qualcomm ID. [Customer Engineering](https://www.qualcomm.com/support/contact) and product/ChipCode resources are the official channels. Availability and entitlement of the required old BSP/contract are **unconfirmed**; no vendor request has been sent.
+- ❌ **MiSound hardware:** resource loads **0**, genuine ACK **0**, DSP PCM **0**, MiSound-path playback **0**. Main code and the last 17-object EWDK ARM64 build remain **Cycle319**. No new main change, build, HOST audio suite or tablet test. Sources/builds stay private; public releases **0**. Goal active and unfinished.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Report](docs/results/audio-owner-dependency-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Checkpoint329: native-provider blocker, continued330</summary>

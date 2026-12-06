@@ -1,0 +1,46 @@
+{
+  "Checkpoint": 335,
+  "IncludedCycles": [
+    334,
+    335
+  ],
+  "Date": "2026-12-06",
+  "Result": "Additional mapping-file/caller-context prerequisites checked; modern Windows import API absent from installed named exports. Independent PCM owner still unqualified.",
+  "EvidenceScope": "Static verification against installed ARM64 file bytes only. No driver/DLL loading, device request, DMA mapping, DSP packet or playback.",
+  "NewPdataRanges": 4,
+  "NewLeafRanges": 1,
+  "RawWords": 2494,
+  "NamedRpcExportsPerImage": 37,
+  "ModernImportApi": "remote_register_buf_attr2",
+  "ModernImportApiPresent": false,
+  "IndependentNativeOwnerQualified": false,
+  "NativePrototypeImplemented": false,
+  "NativeBackendEnabled": false,
+  "MainChangedFiles": [],
+  "LocalResearchHelpersChanged": true,
+  "LastMainArm64Cycle": 319,
+  "LastMainArm64Objects": 17,
+  "NewArm64Build": false,
+  "NewTabletTest": false,
+  "HostAudioSuiteRepeated": false,
+  "DspCommands": 0,
+  "MiSoundHardwareCounters": {
+    "ResourceLoads": 0,
+    "GenuineDspAck": 0,
+    "DspPcmFrames": 0,
+    "MiSoundPathPlayback": 0
+  },
+  "MissingDependencies": [
+    "Supported Nabu-compatible Windows physical D0 and independent PCM/DMA memory-owner contract, coherency and recoverable partial failures",
+    "Independent remote-access and callback cancellation/SSR retirement",
+    "Verified original-MiSound ADSP RPC IDL/skel or qualified original-CAPI entry for FastRPC"
+  ],
+  "AcquisitionUrl": "https://www.qualcomm.com/support",
+  "PackageAvailabilityConfirmed": false,
+  "VendorRequestSent": false,
+  "Releases": 0,
+  "SourceUpload": false,
+  "BinaryUpload": false,
+  "OriginalCalibrationOrProtectionChanged": false,
+  "GoalComplete": false
+}
