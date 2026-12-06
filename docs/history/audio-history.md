@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 81 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 82 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle308: native ownership blocker and GLINK references</summary>
+
+## Latest result · 6 December 2026 · Cycle308
+
+- ✅ **Actual GLINK channel references verified:** the original retain/release checks channel states and updates its internal refcount. These private helpers are not exposed through the checked provider interface and do not establish physical D0 or a PCM/DMA grant.
+- ❌ **Native integration blocked:** the same ownership condition persists across three actual consecutive goal turns. It requires a supported change/contract at the real D0/DMA/callback owner; further caller guards or HOST tests cannot supply it.
+- ✅ **Local sources and builds preserved:** main code/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. No new main-driver change, ARM64 build or tablet test.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. The full goal is unachieved; public releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-05 — Cycle273–286: Native ownership and PCM contract</summary>
