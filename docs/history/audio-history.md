@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 94 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 95 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycles334–335: mapping context and import compatibility</summary>
+
+## Latest status · 6 December 2026 · Cycles334–335
+
+- ✅ **New interface evidence:** the installed FastRPC request dispatch, caller-context callback and file-context initializer were checked against the original ARM64 bytes: four complete unwind ranges plus one leaf range, **2494 raw words**. The separate mapping-file open skips normal session initialization; it does **not** qualify an independent ADSP PCM session.
+- ✅ **Specific compatibility gap:** both installed RPC DLLs lack `remote_register_buf_attr2`, used by the [current Qualcomm Windows import example](https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/htp_backend.html). Each complete named export table was checked (**37 exports per DLL**). The older similarly named API is not assumed equivalent.
+- ⏳ **Required dependency:** a supported, Nabu-compatible Windows memory-owner contract or an extension within QCADCM must provide physical D0, owned PCM import/coherency and safe failure/cancel/SSR retirement. FastRPC additionally needs a verified original-MiSound DSP entry point. [Qualcomm BSP/source access](https://www.qualcomm.com/support) is the acquisition route; exact package availability remains unconfirmed.
+- ❌ **Hardware progress: none in these cycles.** MiSound resource loads **0**, genuine DSP ACK **0**, DSP-processed MiSound PCM frames **0**, MiSound-path playback **0**. No main-driver code change or new ARM64 build; the last main build is **Cycle319, 17 objects**. No native device request or new tablet playback test. Native backend remains disabled; sources/builds stay private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-fastrpc-import-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Checkpoint332: owner dependency and acquisition</summary>
