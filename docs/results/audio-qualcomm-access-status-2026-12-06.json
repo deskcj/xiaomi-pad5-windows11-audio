@@ -1,6 +1,6 @@
 {
   "Date": "2026-12-06",
-  "Checkpoint": 344,
+  "Checkpoint": 346,
   "ResultKind": "external-dependency-acquisition",
   "AccessRequestSent": true,
   "SentAtUTC": "2026-12-06T14:37:23Z",
@@ -28,7 +28,7 @@
   "BinariesPublished": false,
   "FactoryCalibrationModified": false,
   "Blocker": "Matching supported Windows SM8150 PCM/D0/DMA and independent callback/cancel/SSR retirement owner contract remains unavailable.",
-  "NextAction": "Establish the actual company entitlement or an approved source-access route; obtain and qualify the matching Windows owner contract before any native PCM test.",
+  "NextAction": "Resolve actual verified-company/source access or acquire a matching supported owner-side contract; qualify real D0, own retained PCM mapping and remote-access/callback retirement before native one-buffer integration.",
   "OfficialContactSource": "https://docs.qualcomm.com/bundle/publicresource/80-PE732-99_REV_AA_C-V2X_IPv6_Transaction_Support_via_Global_IP_Address.pdf",
   "TechnicalRequestSentAtUTC": "2026-12-06T15:47:36Z",
   "TechnicalSendLabelReadbackVerified": true,
@@ -36,7 +36,7 @@
   "AccessReplyReceived": true,
   "VendorReplyAtUTC": "2026-12-06T14:46:58Z",
   "VendorReplyReadAtUTC": "2026-12-06 15:55:00 UTC",
-  "FullTechnicalReplyFound": false,
+  "FullTechnicalReplyFound": true,
   "FullTechnicalRequestDeliveryConfirmed": false,
   "NonpublicInformationRequiresEstablishedRelationship": true,
   "NonpublicAccessRoute": "Sales Account Manager / verified company",
@@ -44,5 +44,32 @@
   "MatchingBspAvailabilityConfirmed": false,
   "SalesFormSubmitted": false,
   "LicenseAccepted": false,
-  "OfficialAccessSource": "https://www.qualcomm.com/support/working-with-qualcomm"
+  "OfficialAccessSource": "https://www.qualcomm.com/support/working-with-qualcomm",
+  "GoalStatus": "active",
+  "GoalComplete": false,
+  "ConsecutiveResumedGoalTurns": 1,
+  "TechnicalReplyAtUTC": "2026-12-06T15:57:53Z",
+  "VendorAccessRequirementRepeated": true,
+  "PriorBlockedAudit": {
+    "Checkpoint": 345,
+    "ConsecutiveResumedGoalTurns": 3
+  },
+  "NativeIntegrationStatus": "blocked",
+  "ReferenceReview": {
+    "Repository": "SharkyWoA/QcomAudio",
+    "Head": "98a987fc9baf51338ef40fc96546caae85d9c12b",
+    "PriorHead": "da417b121c3d581faacd46078cc011949765397b",
+    "NewCommits": 1,
+    "StaticOnly": true,
+    "NativeNabuOwnerContractProvided": false,
+    "Platform": "SM8550",
+    "InfModel": "ACPI\\SHNG0002",
+    "Amplifiers": "CS35L43",
+    "NewFeature": "Shared audio SMMU/LPASS resource masks and GPR/capture queue locking",
+    "RetirementWaitResultChecked": false,
+    "StopCloseUnmapFailurePropagated": false,
+    "PowerReleaseFailurePropagated": false,
+    "NativeExecuted": false,
+    "RuntimeFaultReproduced": false
+  }
 }
