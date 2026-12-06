@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 84 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 85 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle311: OEM memory provider identified</summary>
+
+## Latest result · 6 December 2026 · Cycle311
+
+- ✅ **Actual OEM memory provider identified:** the original QCADCM query matches the installed QCIOMMU interface registration: **400 bytes, version 0**. This opens a concrete route to review direct mapping ownership.
+- ❌ **Interface references do not qualify ownership:** the checked reference/dereference callbacks do not retain the passed context or establish D0/callback retirement. Discovery is not a native DMA grant or working DSP connection.
+- ⏳ **Next blocker:** qualify direct owner creation, our PMDL import and failure/cancel/SSR lifetime. Main code/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. No new build, repeated HOST audio tests or tablet test.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. Hardware progress: **none**. Public releases: **0**; sources/builds stay local/private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle310: OEM receive/reply ownership</summary>
