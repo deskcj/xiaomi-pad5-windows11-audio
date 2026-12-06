@@ -1,0 +1,31 @@
+{
+  "Passed": true,
+  "Cycle": 326,
+  "Date": "2026-12-06",
+  "EvidenceKind": "Static OEM image / WDF SDK review",
+  "AdditionalOemFunctions": 9,
+  "RawCodeAndTableWordsVerified": 2429,
+  "RealSmemInterruptDpcPathIdentified": true,
+  "IndependentAprAsmDmaRetirementQualified": false,
+  "TransportPacketFormatsKeptSeparate": true,
+  "MainChangedFiles": [],
+  "LastMainArm64Cycle": 319,
+  "LastMainArm64Objects": 17,
+  "NewArm64Build": false,
+  "NewTabletAudioTest": false,
+  "NativeCalls": 0,
+  "DspCommands": 0,
+  "MiSoundHardwareCounters": {
+    "ResourceLoads": 0,
+    "GenuineDspAck": 0,
+    "DspPcmFrames": 0,
+    "MiSoundPathPlayback": 0
+  },
+  "HostAudioSuiteRepeated": false,
+  "SourceUpload": false,
+  "BinaryUpload": false,
+  "Releases": 0,
+  "GoalComplete": false,
+  "Blocker": "No supported independent PCM/DMA/physical D0 grant with recoverable partial failure and APR/ASM/cancel/SSR retirement.",
+  "Scope": "Static evidence only; no runtime fault, DSP event or absence of every possible OEM interface is claimed."
+}

@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 90 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 91 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle325: shared OEM ownership review</summary>
+
+## Latest result · 6 December 2026 · Cycle325
+
+- ✅ **OEM ownership audit advanced:** four additional original functions and 638 instruction words were checked. The reviewed APR lists belong to a shared owner; their cleanup does not establish an independent client callback or DSP-access fence.
+- ✅ **Exact symbol identity checked:** the three exact Microsoft symbol-store paths returned HTTP 404. Matching trace metadata was not obtained from the checked debug repository paths. This does not prove that every other provider or metadata source is absent.
+- ⏳ **Native integration remains blocked:** our PCM buffer still needs a supported physical D0/DMA owner, recoverable partial mapping failures and independent APR/ASM/cancel/SSR retirement. The native backend stays disabled.
+- ❌ **MiSound DSP hardware:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound-path playback **0**. No hardware progress is claimed. Main code and the last 17-object EWDK ARM64 build remain **Cycle319**; no new main build or unchanged HOST audio suite was run. Sources and builds remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-oem-ownership-review-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle319: factory-calibration MDL coverage</summary>
