@@ -14,7 +14,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle319; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
 - ❌ **Native DMA integration blocked:** no qualified OEM per-client PCM/DMA/D0 and callback-retirement contract. The checked alternatives cannot safely enable the native backend.
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
-- ⏳ **Owner contract requested:** an access/routing request and the full technical owner-contract request were sent to official Qualcomm support on 6 December 2026. A response, matching Windows SM8150 BSP and supported PCM/D0/DMA/callback contract are still pending. This is an acquisition step; there is no new code or hardware result. [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
+- ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
 ## Latest status · 6 December 2026 · Cycles336–339
