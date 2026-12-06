@@ -11,16 +11,16 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 **Engineering progress is real; original MiSound has not yet been demonstrated on the DSP. There is no public release.**
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
-- ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle317; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
+- ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle319; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
 - ❌ **Native DMA integration blocked:** no qualified OEM per-client PCM/DMA/D0 and callback-retirement contract. The checked alternatives cannot safely enable the native backend.
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
-## Latest result · 6 December 2026 · Cycle317
+## Latest result · 6 December 2026 · Cycle319
 
-- ✅ **Local main code fixed:** logical PCM ring size is now separate from MDL page coverage. A 6144-byte ring reserves/maps 8192 bytes; the complete allocation is zeroed. PCM format and logical ring length remain unchanged.
-- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **8 scenarios, 53 checks**. Sources and builds remain private; this public commit contains documentation only.
-- ⏳ **OEM integration:** reviewed the remaining 17 published QCIOMMU wrappers and their helpers. Mapping attributes do not prove physical D0 ownership, and recoverable partial-map failure and independent callback retirement remain unqualified. Native binding stays blocked.
+- ✅ **Local main code fixed:** the private factory-calibration buffer now reserves its full MDL page coverage. A 6144-byte capacity maps 8192 bytes; the actual ACDB parameter length stays separate. ADM preparation uses the retained mapping's coverage.
+- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **4 scenarios, 68 checks**. Fixture payload and zeroed padding were preserved. Sources and builds remain private; this public commit contains documentation only.
+- ⏳ **OEM integration:** reviewed the primary KMDF PDO query/power path. Child D0 normally retains the parent, but that reference does not prevent system-sleep transitions. It supplies no automatic DMA interface or APR/ASM callback retirement. Native binding stays blocked.
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native backend disabled. Public releases: **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
@@ -29,6 +29,20 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 <!-- audio-history:start -->
 <details>
 <summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle317: MDL page-coverage fix</summary>
+
+## Latest result · 6 December 2026 · Cycle317
+
+- ✅ **Local main code fixed:** logical PCM ring size is now separate from MDL page coverage. A 6144-byte ring reserves/maps 8192 bytes; the complete allocation is zeroed. PCM format and logical ring length remain unchanged.
+- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **8 scenarios, 53 checks**. Sources and builds remain private; this public commit contains documentation only.
+- ⏳ **OEM integration:** reviewed the remaining 17 published QCIOMMU wrappers and their helpers. Mapping attributes do not prove physical D0 ownership, and recoverable partial-map failure and independent callback retirement remain unqualified. Native binding stays blocked.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native backend disabled. Public releases: **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle315: client-buffer OPEN admission fix</summary>
@@ -155,20 +169,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No native mapping or DSP command was executed.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-oem-provider-review-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-06 — Cycle304: OEM allocation rollback and native owner blocker</summary>
-
-## Latest result · 6 December 2026 · Cycle304
-
-- ✅ **Specific OEM blocker identified:** an inspected region-allocation error path reserves in one address space but rolls back through another before deleting the allocation record. This is static evidence; no failure was triggered on the tablet.
-- ❌ **Native DSP integration blocked:** the checked descriptor, notifier and address-query methods do not provide an owned PCM/DMA grant or independently prove callback retirement. A supported owner-side D0/mapping/rundown contract or compatible provider implementation is required.
-- ✅ **Local code/build preserved:** main code remains at **Cycle288, 17 ARM64 objects**; the latest native diagnostic build remains **Cycle299**. No main source change, new ARM64 build or repeated HOST audio test is claimed.
-- ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, DSP-processed PCM **0**, actual MiSound playback **0**. No native allocator, DMA map, DSP command or playback test was run.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-owner-blocker-2026-12-06.json)
 
 </details>
 
