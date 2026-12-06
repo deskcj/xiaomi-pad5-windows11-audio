@@ -16,6 +16,23 @@
 - ❌ **Пока не подтверждено:** активный ADM playback graph, загрузка оригинальных ресурсов MiSound, настоящий DSP ACK, обработанные DSP PCM и звук MiSound через динамики; аппаратный PCM24, Atmos и устранение треска по акустике.
 
 <!-- audio-latest:start -->
+## Последний результат · 6 декабря 2026 · Cycle311
+
+- ✅ **Установлен фактический OEM memory provider:** запрос оригинального QCADCM совпал с регистрацией интерфейса установленного QCIOMMU: **400 байт, версия 0**. Найден конкретный путь для проверки прямого владения mapping.
+- ❌ **Interface references не подтверждают владение:** проверенные reference/dereference не удерживают переданный контекст и не обеспечивают D0/rundown. Обнаружение интерфейса не означает выдачу native DMA grant или рабочее подключение DSP.
+- ⏳ **Следующий блокер:** прямое создание owner, импорт нашего PMDL и lifetime при ошибке/отмене/SSR. Основной код/сборка — **Cycle288, 17 ARM64 objects**; последняя native-диагностика — **Cycle299**. Новой сборки, повторных HOST-аудиотестов и испытания на планшете нет.
+- ❌ **Оригинальный MiSound DSP:** загрузки ресурсов **0**, настоящий ACK **0**, обработанные PCM **0**, воспроизведение MiSound **0**. Аппаратного продвижения **нет**. Публичных releases: **0**; исходники/сборки локально и приватно.
+
+[Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-native-ownership-status-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle310: OEM receive/reply ownership</summary>
+
 ## Последний результат · 6 декабря 2026 · Cycle310
 
 - ✅ **Проверен OEM unmap при ошибке:** оригинальная процедура доходит до удаления mapping после ошибки APR или неуспешного DSP-ответа. Её завершение не подтверждает прекращение доступа DSP.
@@ -24,11 +41,8 @@
 - ❌ **Оригинальный MiSound DSP:** загрузки ресурсов **0**, настоящий ACK **0**, обработанные PCM **0**, воспроизведение MiSound **0**. Аппаратного продвижения на этом шаге **нет**. Публичных releases: **0**; исходники/сборки локально и приватно.
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-native-ownership-status-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle309: OEM receive/reply ownership</summary>
@@ -155,20 +169,6 @@
 - ❌ **Доказательства MiSound на DSP:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound **0**. Конфигурация действующих аудиослужб сохранена; проверялись metadata, PCM не воспроизводился.
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-qcrt-input-query-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-06 — Cycle292: Native IOMMU capability</summary>
-
-## Последний результат · 6 декабря 2026 · Cycle292
-
-- ✅ **Новое native-подтверждение на планшете:** документированный extended IOMMU interface ядра вернул успех, корректную V1-таблицу и функцию запроса input mappings. Исходные указатели в файле ядра не определяли доступность API во время работы.
-- ✅ **Локальная реализация ARM64:** read-only kernel diagnostic собран EWDK и выполнил эту проверку. Основной аудиодрайвер остаётся на проверенной сборке Cycle288 из **17 объектов**; исходники сохранены. Неизменённые HOST-аудиотесты не повторялись.
-- ⏳ **Следующий конкретный шаг:** проверить точный audio PDO и запросить его допустимые DMA input IDs. Доступность API ещё не даёт собственных DMA mappings, физического D0 или безопасного APR/ASM/SSR lifetime; native audio START остаётся неподдерживаемым.
-- ❌ **Доказательства MiSound на DSP:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound **0**. PCM через DSP-путь кандидата не передавался. Конфигурация действующих аудиослужб сохранена.
-
-[Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-native-iommu-capability-2026-12-06.json)
 
 </details>
 
