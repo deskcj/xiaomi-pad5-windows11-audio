@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 86 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 87 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle313: direct mapping ownership blocker</summary>
+
+## Latest result · 6 December 2026 · Cycle313
+
+- ✅ **Local main code fixed:** the mapping owner now requests provider power before allocation and retains it through deletion. Uncertain cleanup stays quarantined; a successfully deleted handle is cleared before power release.
+- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **7 failure scenarios, 40 checks**. Sources and builds remain private; this public commit contains documentation only.
+- ⏳ **OEM integration:** 15 additional original functions reviewed. The checked block path subdivides IOVA ranges and does not establish independent ownership of our PCM MDL/DMA or physical D0. The native backend remains disabled.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native integration remains blocked. Public releases: **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle312: direct mapping ownership blocker</summary>
