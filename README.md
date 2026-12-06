@@ -16,6 +16,23 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
+## Latest result · 6 December 2026 · Cycle310
+
+- ✅ **OEM unmap error path verified:** the checked original routine reaches mapping deletion after an APR error or an unsuccessful DSP response. Its completion cannot establish that DSP access has ended.
+- ✅ **Cleanup scope clarified:** client cleanup resets records under a mutex; global memory-manager cleanup clears its cached interface even after an error. These paths do not supply an independent WaveRT DMA/callback retirement contract.
+- ⏳ **Native integration remains blocked:** own D0/MDL/DMA ownership, partial-failure ownership and cancellation/SSR retirement are unconfirmed. Main code/build stays at **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. No new build, repeated HOST audio tests or tablet test.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. Hardware progress in this step: **none**. Public releases: **0**; sources/builds remain local/private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle309: OEM receive/reply ownership</summary>
+
 ## Latest result · 6 December 2026 · Cycle309
 
 - ✅ **Original OEM receive/reply path located:** a response event or consumer callback occurs before transport RxDone. Callback removal unlinks/frees its record; the checked chain does not establish that an already dispatched callback has exited.
@@ -24,11 +41,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. Hardware progress in this step: **none**. Public releases: **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle308: native ownership blocker and GLINK references</summary>
@@ -155,20 +169,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound DSP proof:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound-path playback **0**. No PCM was sent through the candidate DSP path. Existing audio service configuration was preserved.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-iommu-capability-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-05 — Cycle288: Own PDO lifetime</summary>
-
-## Latest result · 5 December 2026 · Cycle288
-
-- ✅ **Local driver ownership fix:** the native adapter now retains the validated physical device object from its own audio stack and passes it separately from the PortCls and transport objects. The reference survives incomplete startup and retained shutdown.
-- ✅ **EWDK ARM64:** all **17 kernel objects** built; **4 local source files** changed. The build is verified against the saved local sources. Unchanged HOST suites were not repeated.
-- ⏳ **Actual OEM integration:** an object reference is not a D0 hold or DMA/DSP mapping. Safe power retention, partial mapping failure ownership and asynchronous callback/SSR retirement remain the blocker; native START remains unsupported.
-- ❌ **MiSound hardware evidence:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound-path playback **0**. No candidate installation or new tablet playback test.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-own-pdo-lifetime-2026-12-05.json)
 
 </details>
 

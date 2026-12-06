@@ -16,6 +16,23 @@
 - ❌ **Пока не подтверждено:** активный ADM playback graph, загрузка оригинальных ресурсов MiSound, настоящий DSP ACK, обработанные DSP PCM и звук MiSound через динамики; аппаратный PCM24, Atmos и устранение треска по акустике.
 
 <!-- audio-latest:start -->
+## Последний результат · 6 декабря 2026 · Cycle310
+
+- ✅ **Проверен OEM unmap при ошибке:** оригинальная процедура доходит до удаления mapping после ошибки APR или неуспешного DSP-ответа. Её завершение не подтверждает прекращение доступа DSP.
+- ✅ **Уточнена область cleanup:** клиентский helper обнуляет записи под mutex; общий memory manager стирает cached interface даже после ошибки. Эти пути не дают независимого контракта завершения DMA/callback для WaveRT.
+- ⏳ **Native-интеграция остаётся заблокирована:** собственный D0/MDL/DMA, owner при частичном сбое и завершение отмены/SSR не подтверждены. Основной код/сборка — **Cycle288, 17 ARM64 objects**; последняя native-диагностика — **Cycle299**. Новой сборки, повторных HOST-аудиотестов и испытания на планшете нет.
+- ❌ **Оригинальный MiSound DSP:** загрузки ресурсов **0**, настоящий ACK **0**, обработанные PCM **0**, воспроизведение MiSound **0**. Аппаратного продвижения на этом шаге **нет**. Публичных releases: **0**; исходники/сборки локально и приватно.
+
+[Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-native-ownership-status-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle309: OEM receive/reply ownership</summary>
+
 ## Последний результат · 6 декабря 2026 · Cycle309
 
 - ✅ **Найден оригинальный OEM-путь приёма и ответа:** событие ответа или consumer callback выполняется до transport RxDone. Удаление callback убирает и освобождает запись; проверенная цепочка не подтверждает выход уже вызванного callback.
@@ -24,11 +41,8 @@
 - ❌ **Оригинальный MiSound DSP:** загрузки ресурсов **0**, настоящий ACK **0**, обработанные PCM **0**, воспроизведение MiSound **0**. Аппаратного продвижения на этом шаге **нет**. Публичных releases: **0**.
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-native-ownership-status-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>История проекта · 10 предыдущих результатов</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle308: native ownership blocker and GLINK references</summary>
@@ -155,20 +169,6 @@
 - ❌ **Доказательства MiSound на DSP:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound **0**. PCM через DSP-путь кандидата не передавался. Конфигурация действующих аудиослужб сохранена.
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-native-iommu-capability-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-05 — Cycle288: Own PDO lifetime</summary>
-
-## Последний результат · 5 декабря 2026 · Cycle288
-
-- ✅ **Локальное исправление владения:** native adapter удерживает проверенный физический объект устройства из собственной аудиоцепочки и передаёт его отдельно от PortCls и transport объектов. Ссылка сохраняется при незавершённом запуске и удерживаемой остановке.
-- ✅ **EWDK ARM64:** собраны все **17 kernel objects**; изменены **4 локальных исходных файла**. Сборка сверена с сохранёнными исходниками. Неизменённые HOST-тесты не повторялись.
-- ⏳ **Настоящая OEM-интеграция:** ссылка на объект ещё не даёт D0 или DMA/DSP mapping. Блокер — удержание питания, владение при частичном сбое mapping и завершение асинхронных callbacks/SSR. Native START остаётся неподдерживаемым.
-- ❌ **Аппаратные доказательства MiSound:** загрузки ресурсов **0**, настоящий DSP ACK **0**, обработанные DSP PCM **0**, воспроизведение через MiSound DSP **0**. Кандидат не устанавливался; нового испытания звука на планшете нет.
-
-[Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Результаты](results/audio-own-pdo-lifetime-2026-12-05.json)
 
 </details>
 

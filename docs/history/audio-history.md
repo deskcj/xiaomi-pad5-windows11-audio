@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 82 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 83 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle309: OEM receive/reply ownership</summary>
+
+## Latest result · 6 December 2026 · Cycle309
+
+- ✅ **Original OEM receive/reply path located:** a response event or consumer callback occurs before transport RxDone. Callback removal unlinks/frees its record; the checked chain does not establish that an already dispatched callback has exited.
+- ⏳ **Owner investigation resumed:** a shared receive-worker stop was found. It does not qualify an independent WaveRT client’s D0/DMA or cancellation/SSR ownership. Native integration remains blocked by this contract.
+- ✅ **Sources and builds preserved locally:** main driver/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. No new main-driver change, ARM64 build or tablet test. Existing captures were reused; no repeated HOST audio tests.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. Hardware progress in this step: **none**. Public releases: **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle308: native ownership blocker and GLINK references</summary>
