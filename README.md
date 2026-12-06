@@ -11,11 +11,28 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 **Engineering progress is real; original MiSound has not yet been demonstrated on the DSP. There is no public release.**
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
-- ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle288; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
+- ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle313; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
 - ❌ **Native DMA integration blocked:** no qualified OEM per-client PCM/DMA/D0 and callback-retirement contract. The checked alternatives cannot safely enable the native backend.
 - ❌ **Still unconfirmed:** active ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 
 <!-- audio-latest:start -->
+## Latest result · 6 December 2026 · Cycle313
+
+- ✅ **Local main code fixed:** the mapping owner now requests provider power before allocation and retains it through deletion. Uncertain cleanup stays quarantined; a successfully deleted handle is cleared before power release.
+- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **7 failure scenarios, 40 checks**. Sources and builds remain private; this public commit contains documentation only.
+- ⏳ **OEM integration:** 15 additional original functions reviewed. The checked block path subdivides IOVA ranges and does not establish independent ownership of our PCM MDL/DMA or physical D0. The native backend remains disabled.
+- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native integration remains blocked. Public releases: **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — Cycle312: direct mapping ownership blocker</summary>
+
 ## Latest result · 6 December 2026 · Cycle312
 
 - ✅ **Direct OEM mapping path reviewed:** verified 31 original functions. A mapping owner is returned before MDL import, but an import error does not prove that all mapping work was undone.
@@ -24,11 +41,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound on DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **No hardware progress.** Project status: **blocked**, goal unfinished. Public releases: **0**; sources/builds stay local/private.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle311: OEM memory provider identified</summary>
@@ -155,20 +169,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound playback **0**. No allocator, DMA mapping or DSP command was invoked in this investigation.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-qcrt-iort-association-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-06 — Cycle294–299: IOMMU bus and ACPI device ID</summary>
-
-## Latest result · 6 December 2026 · Cycle294–299
-
-- ✅ **New tablet evidence:** the standard DMA bus query returned **STATUS_NOT_SUPPORTED**, but an alternative **IOMMU bus V2** query succeeds for the exact audio PDO. Windows **ACPI.sys** provides the interface; its real **54-byte device ID** matches QCRT.
-- ✅ **Local ARM64 implementation:** the targeted kernel diagnostics were built with EWDK and executed with complete query-reference/PnP retirement. Main audio sources remain at the preserved **17-object Cycle288** build. Unchanged HOST audio suites were not repeated.
-- ⏳ **Next DMA blocker:** resolve QCRT's own IORT input mapping and ownership. The firmware currently describes the parent ADCM; its stream IDs cannot be assumed to belong to our driver. Physical D0, safe mappings and APR/ASM/SSR retirement remain unqualified.
-- ❌ **MiSound DSP evidence:** resource loads **0**, genuine DSP ACK **0**, processed DSP PCM **0**, actual MiSound playback **0**. No DMA device/domain/map or DSP command was created; existing audio configuration was preserved.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-qcrt-iommu-bus-device-id-2026-12-06.json)
 
 </details>
 

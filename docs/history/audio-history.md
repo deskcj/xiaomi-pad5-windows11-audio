@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 85 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 86 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycle312: direct mapping ownership blocker</summary>
+
+## Latest result · 6 December 2026 · Cycle312
+
+- ✅ **Direct OEM mapping path reviewed:** verified 31 original functions. A mapping owner is returned before MDL import, but an import error does not prove that all mapping work was undone.
+- ❌ **Safe WaveRT → ASM integration remains blocked:** the checked lookup uses shared provider records; independent ownership of our PCM DMA, physical D0 and cancellation/SSR retirement is unconfirmed. The native backend remains disabled.
+- ⏳ **Resume prerequisite:** a supported independent Windows Qualcomm client grant. Main source/build remains **Cycle288, 17 ARM64 objects**; latest native diagnostic **Cycle299**. No new ARM64 build, repeated HOST audio suite or tablet audio test.
+- ❌ **Original MiSound on DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **No hardware progress.** Project status: **blocked**, goal unfinished. Public releases: **0**; sources/builds stay local/private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycle311: OEM memory provider identified</summary>
