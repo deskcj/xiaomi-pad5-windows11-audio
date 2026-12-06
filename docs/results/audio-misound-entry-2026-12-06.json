@@ -1,0 +1,35 @@
+{
+  "Date": "2026-12-06",
+  "Cycle": 348,
+  "FileEvidenceOnly": true,
+  "MatchedRegionBytes": 32768,
+  "OriginalResourceFilesMatched": 5,
+  "Roles": [
+    "speaker",
+    "four-channel mapping wrapper",
+    "headphone"
+  ],
+  "WholeFirmwareCodeDataIdentical": false,
+  "CompleteReachableImplementationVerified": false,
+  "WindowsCallableEndpointQualified": false,
+  "RuntimeModuleLoadConfirmed": false,
+  "PreferredConditionalRoute": "OEM per-client owner -> ASM/ADM graph -> original speaker/mapping CAPI -> original resources/device profiles",
+  "MissingComponent": "Matching Windows SM8150 owner-side API/source: independent D0/own PCM import or copy/submit, coherency, remote DMA/callback/cancel/SSR retirement and supported graph/resource-service dispatch.",
+  "NativePrototypeEnabled": false,
+  "MainChangedFiles": [],
+  "NewArm64Build": false,
+  "LastMainArm64Cycle": 319,
+  "NewTabletTest": false,
+  "LiveDspRequests": 0,
+  "MiSoundHardwareCounters": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "FirmwareModified": false,
+  "FactoryCalibrationModified": false,
+  "SourceUpload": false,
+  "BinaryUpload": false,
+  "GoalComplete": false
+}

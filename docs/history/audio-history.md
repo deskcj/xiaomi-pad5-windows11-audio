@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 95 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 96 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — Cycles336–339: legacy import and replacement limits</summary>
+
+## Latest status · 6 December 2026 · Cycles336–339
+
+- ✅ **Legacy import question resolved:** the installed buffer-registration paths require an existing allocation record. The FD registration export returns `-1`; the DMA-attribute export returns a constant zero without performing registration. Neither result is DSP completion. Four complete function ranges and two return-only exports were checked against both installed RPC DLLs: **770 raw words**.
+- ✅ **Replacement candidates checked:** **15 CAB packages across four reference releases** were downloaded, hash-verified and inspected locally. Their RPC INF models are QCOM0460, QCOM0860 or QCOM0A5C; Nabu requires QCOM0560. The 8180 candidate has different kernel code but unchanged RPC DLL code. These packages do not establish a supported Nabu replacement.
+- ⏳ **Exact dependency remains:** a matching SM8150 Windows PCM/D0/DMA owner contract or owner-side QCADCM extension, with recoverable failures and independent callback/SSR retirement. FastRPC also needs a verified original-MiSound DSP entry point. The [Qualcomm support/source route](https://www.qualcomm.com/support) remains the acquisition path; availability is unconfirmed.
+- ❌ **No new hardware progress:** MiSound loads **0**, genuine DSP ACK **0**, DSP MiSound PCM frames **0**, MiSound playback **0**. No main-driver source change, new ARM64 build, native device request or tablet playback test. Last main build: **Cycle319, 17 objects**. Native backend stays disabled; factory calibration/protection preserved. Sources/builds remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-pcm-import-eligibility-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycles334–335: mapping context and import compatibility</summary>
