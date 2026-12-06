@@ -17,6 +17,23 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
+## Latest result · 6 December 2026 · QDA copy path and Windows dependency
+
+- ✅ **New source checked:** three files from Qualcomm FastRPC `accel/staging` match their pinned Git blobs; four complete functions were reviewed. The Linux implementation copies input into a GEM buffer allocated on the invocation session and attaches the Audio protection domain using a kernel-owned remote heap. [Primary source](https://github.com/qualcomm/fastrpc/blob/95152673380eb1b162bb08d29cb96e7d07ec56f7/src/fastrpc_ioctl_drm.c)
+- ⏳ **Windows integration remains blocked:** this path requires a Linux QDA kernel owner for IOMMU/GEM/DMA and invocation retirement. It does not supply Nabu's supported Windows D0/PCM import API or an original-MiSound RPC service. The shortest conditional route remains the matching Windows OEM owner → ASM/ADM → original speaker/mapping modules and resources.
+- ✅ **Original assets retained:** the previous 32,768-byte MiSound frontend/loader comparison and five matching resource files remain file-level evidence. Live resource loading and the complete reachable firmware implementation are unproved. Factory calibration and protection remain unchanged.
+- ❌ **No driver or hardware progress:** MiSound loads **0**, genuine DSP ACK **0**, DSP PCM frames **0**, MiSound playback **0**. Main source unchanged; last EWDK ARM64 build **Cycle319, 17 objects**. No new main build, native command or tablet test. Native backend remains disabled. Sources/builds stay private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-qda-copy-path-2026-12-06.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-06 — MiSound DSP entry and resource evidence</summary>
+
 ## Latest evidence · 6 December 2026 · MiSound DSP entry and resources
 
 - ✅ **New file-level comparison:** 32,768 bytes spanning the original speaker frontend, mapping frontend and resource loader match the Android reference exactly in the installed ADSP package. All five original MiSound resource files also match. No firmware or resource was changed.
@@ -25,11 +42,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **No hardware progress:** MiSound resource loads **0**, genuine DSP ACK **0**, DSP PCM frames **0**, MiSound playback **0**. Main source unchanged; last EWDK ARM64 build **Cycle319, 17 objects**. No new main build, HOST audio suite, DSP command or tablet test. Native backend disabled; factory calibration/protection retained. Sources/builds private; releases **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-entry-2026-12-06.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-06 — Cycles336–339: legacy import and replacement limits</summary>
@@ -152,20 +166,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **9 scenarios, 75 checks**. Sources and builds remain private; this public commit contains documentation only.
 - ⏳ **OEM integration:** the new QcomAudio HEAD was reviewed. Its SM8550 GPR/AudioReach and direct SMMU path does not provide a compatible SM8150 owner contract. Native binding remains blocked by independent D0/PCM DMA ownership and callback retirement.
 - ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native backend disabled. Public releases: **0**.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-06 — Cycle313: direct mapping ownership blocker</summary>
-
-## Latest result · 6 December 2026 · Cycle313
-
-- ✅ **Local main code fixed:** the mapping owner now requests provider power before allocation and retains it through deletion. Uncertain cleanup stays quarantined; a successfully deleted handle is cleared before power release.
-- ✅ **EWDK ARM64 build passed:** 17 main-driver objects. The targeted CPU regression failed before the fix and passed afterward: **7 failure scenarios, 40 checks**. Sources and builds remain private; this public commit contains documentation only.
-- ⏳ **OEM integration:** 15 additional original functions reviewed. The checked block path subdivides IOVA ranges and does not establish independent ownership of our PCM MDL/DMA or physical D0. The native backend remains disabled.
-- ❌ **Original MiSound DSP:** resource loads **0**, genuine ACK **0**, processed PCM **0**, MiSound playback **0**. **Code progress; no hardware progress.** Native integration remains blocked. Public releases: **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-ownership-status-2026-12-06.json)
 

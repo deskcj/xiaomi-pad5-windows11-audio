@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 96 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 97 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — MiSound DSP entry and resource evidence</summary>
+
+## Latest evidence · 6 December 2026 · MiSound DSP entry and resources
+
+- ✅ **New file-level comparison:** 32,768 bytes spanning the original speaker frontend, mapping frontend and resource loader match the Android reference exactly in the installed ADSP package. All five original MiSound resource files also match. No firmware or resource was changed.
+- ✅ **Roles distinguished:** speaker processing, the four-channel mapping wrapper and headphone processing are separate static CAPI entries. Their DSP addresses are not Windows RPC entry points. Whole firmware code/data segments differ; the checked regions do not prove the complete reachable implementation or runtime loading.
+- ⏳ **Selected conditional path:** a supported Windows OEM owner must create the ASM/ADM graph, own PCM/D0/DMA and callback retirement, then instantiate the original speaker/mapping modules and provide the original resources and device-selected profiles. A matching source/API or owner-side extension remains unavailable; this is not an enabled prototype.
+- ❌ **No hardware progress:** MiSound resource loads **0**, genuine DSP ACK **0**, DSP PCM frames **0**, MiSound playback **0**. Main source unchanged; last EWDK ARM64 build **Cycle319, 17 objects**. No new main build, HOST audio suite, DSP command or tablet test. Native backend disabled; factory calibration/protection retained. Sources/builds private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-entry-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — Cycles336–339: legacy import and replacement limits</summary>
