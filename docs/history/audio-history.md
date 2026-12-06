@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 97 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 98 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-06 — QDA copy path and Windows dependency</summary>
+
+## Latest result · 6 December 2026 · QDA copy path and Windows dependency
+
+- ✅ **New source checked:** three files from Qualcomm FastRPC `accel/staging` match their pinned Git blobs; four complete functions were reviewed. The Linux implementation copies input into a GEM buffer allocated on the invocation session and attaches the Audio protection domain using a kernel-owned remote heap. [Primary source](https://github.com/qualcomm/fastrpc/blob/95152673380eb1b162bb08d29cb96e7d07ec56f7/src/fastrpc_ioctl_drm.c)
+- ⏳ **Windows integration remains blocked:** this path requires a Linux QDA kernel owner for IOMMU/GEM/DMA and invocation retirement. It does not supply Nabu's supported Windows D0/PCM import API or an original-MiSound RPC service. The shortest conditional route remains the matching Windows OEM owner → ASM/ADM → original speaker/mapping modules and resources.
+- ✅ **Original assets retained:** the previous 32,768-byte MiSound frontend/loader comparison and five matching resource files remain file-level evidence. Live resource loading and the complete reachable firmware implementation are unproved. Factory calibration and protection remain unchanged.
+- ❌ **No driver or hardware progress:** MiSound loads **0**, genuine DSP ACK **0**, DSP PCM frames **0**, MiSound playback **0**. Main source unchanged; last EWDK ARM64 build **Cycle319, 17 objects**. No new main build, native command or tablet test. Native backend remains disabled. Sources/builds stay private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-qda-copy-path-2026-12-06.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — MiSound DSP entry and resource evidence</summary>
