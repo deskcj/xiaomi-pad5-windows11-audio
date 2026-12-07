@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 104 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 105 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — New WaveRT capture candidate checked</summary>
+
+## Latest result · 7 December 2026 · New WaveRT capture candidate checked
+
+- ✅ **New source evidence:** the [Fold3 WaveRT capture implementation](https://github.com/agcarbajo/Port-Windows-11-Galaxy-Z-Fold3/commit/4914772a6bec56d7cd91a8f3cc9f946a5abab707) was verified against five exact Git blobs, including its compiled session script. It copies PCM from a separate DSP buffer into a 48 kHz / 16-bit / mono WaveRT ring. Its streaming completion queue now publishes the payload under the same lock used by the consumer. The author's SM8350 microphone result has not been reproduced by this Nabu project.
+- ⏳ **Concrete integration blocker:** the script creates ASM mappings, while memory reclamation tracks AFE mappings. An ASM unmap failure can pass the local release guard without proving remote DMA retirement. Thread-reference failure and an ignored stop-wait timeout also leave lifetime questions unresolved. No supported Nabu D0/DMA/MDL/copy-submit and callback/cancel/SSR contract has been established.
+- ❌ **No new main-driver code, ARM64 build or tablet audio test:** this candidate was not executed, compiled or imported. The last main EWDK ARM64 build remains **Cycle319, 17 objects**; the last diagnostic build is **Cycle373, 1 object**. Native backend remains disabled.
+- ❌ **MiSound hardware counters remain 0 / 0 / 0 / 0:** original resource loads, genuine DSP ACK, DSP-processed PCM frames and playback through MiSound. New code evidence has not produced hardware progress. IFR capture is still below its required C: reserve of 1 GiB; available commit headroom passed at this observation. Factory calibration/protection are preserved. Sources and builds stay private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-wavert-candidate-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — Updated external APR client checked</summary>
