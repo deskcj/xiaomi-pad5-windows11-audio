@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 121 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 122 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Component discovery candidate corrected; MiSound blocked</summary>
+
+## Latest result · 8 December 2026 · Component discovery candidate corrected; original MiSound still blocked
+
+- ✅ **Private implementation:** the OEM tool now reads processing-mode constraints from the exact endpoint and connected OEM metadata device, with owned COM memory released on errors and exceptions. Two changed EWDK ARM64 builds passed. The separate observer INF now declares the inbox UmPass service and the interface used by Windows component discovery; WDK INF and catalog checks passed. The observer DLL itself remains the412 candidate.
+- ✅ **New tablet check:** both property-store queries succeeded, but returned **empty values**. This does not prove that AudioSrv's internal mode constraints are absent. The read-only client exited normally; complete FX-tree and catalog snapshots were unchanged. No stream was initialized or PCM submitted in this check.
+- ✅ **Integration finding:** global EffectPacks and the driver's default configuration are separate paths. The stale global owner found413 is real, but is **not proved to explain the missing observer in the default graph**. Matching Windows code and an OEM package identify the discovery-interface mechanism; a declaration alone is not a working AudioDG/ADSP connection.
+- ⏳ **Next dependency:** qualify the discovery callback/index registration and preservation of the existing OEM/Dolby chains before active graph integration. The candidate interface is not a MiSound resource-loading API. Dolby, stereo, rotation and calibration regressions were **not measured**; protection/effects settings were not changed.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original modules and four-speaker MiSound also remain **0**. Native backend disabled; releases **0**. Sources, binaries and proprietary resources stay private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-effects-discovery-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Real effects query; stale EffectPack owner identified</summary>
