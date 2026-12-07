@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "checkpoint": 399,
+  "publication_scope": "Documentation/results only. Source changes and all builds remain private.",
+  "local_source_changes": [
+    "driver/apo/module-observer/NabuAudioParentInspect.cpp",
+    "driver/apo/module-observer/NabuModuleObserverParent.inf"
+  ],
+  "native_owner_metadata": {
+    "passed": true,
+    "owner_service": "QCAUD",
+    "immediate_children": 6,
+    "render_endpoint_is_direct_child": true,
+    "working_dolby_component_is_direct_child": true,
+    "complete_bounded_sibling_enumeration": true,
+    "native_inspector_elapsed_ms": 125,
+    "d0_lease_proven": false,
+    "dma_granted": false
+  },
+  "arm64_build": {
+    "passed": true,
+    "new_inspector_objects": 1,
+    "environment": "EWDK",
+    "warnings_as_errors": true,
+    "control_flow_guard": true,
+    "compile_and_link_exit_code": 0,
+    "original_build_job_elapsed_ms": 6172,
+    "original_build_peak_job_commit_bytes": 83333120,
+    "per_stage_times_retained": false,
+    "validation_correction": "The initial image checker rejected a standard CRT CreateFileW import. Corrected this criterion and validated the unchanged compiled/linked image; no redundant compilation.",
+    "executable_sha256": "c7264e04f32bfebf1992ef40646e23205340932660a4c3d838b27715f0f96dca",
+    "main_kernel_checkpoint": 392,
+    "main_kernel_objects": 17,
+    "main_kernel_rebuilt_this_step": false
+  },
+  "inf_validation": {
+    "passed": true,
+    "target": "Exact hardware ID of the verified QCAUD owner",
+    "elapsed_ms": 172,
+    "endpoint_fx_binding": false
+  },
+  "parent_scoped_catalog_test": {
+    "overall_preservation_passed": false,
+    "actual_parent_matched": true,
+    "catalog_activation_passed": true,
+    "module_client_query_passed": true,
+    "dll_identity_matched": true,
+    "catalog_revoked": true,
+    "inspector_worker_exited": true,
+    "temporary_component_removed": true,
+    "endpoint_ids_recreated": 3,
+    "old_render_endpoint_removed": true,
+    "fx_payload_preservation_passed": true,
+    "mutation_path_disabled_in_code": true,
+    "audiodg_observer_activated": false,
+    "apo_initialize_called": false,
+    "dsp_commands_sent": 0
+  },
+  "windows_recovery_check": {
+    "passed": true,
+    "reason": "New check required because endpoint identities changed during parent-scoped test.",
+    "reused_tested_client_checkpoint": 382,
+    "current_source_not_relabelled_as_retained_binary": true,
+    "elapsed_ms": 235,
+    "speakers_pnp_status": "OK",
+    "rate_hz": 48000,
+    "pcm_bits": 16,
+    "channels": 2,
+    "channel_order": "L/R",
+    "capacity_frames": 4800,
+    "windows_accepted_silent_frames": 960,
+    "padding_drained": true,
+    "close_hresult": "0x00000000",
+    "volume_unchanged": true,
+    "fx_payload_matches_before_test": true,
+    "acoustics_verified": false,
+    "live_dolby_processing_verified": false,
+    "dsp_processing_verified": false
+  },
+  "milestones": {
+    "original_misound_resource_loads": 0,
+    "genuine_adsp_ack": 0,
+    "dsp_processed_pcm_frames": 0,
+    "misound_path_playback": 0
+  },
+  "next_blocker": "System AudioDG manager delivery with stable endpoint identity, active-stream lifetime and working effects graph; stale endpoint plans must not be silently retargeted.",
+  "remaining_native_contract": [
+    "Per-client D0",
+    "OEM DMA/MDL or copy-submit ownership",
+    "Coherency",
+    "ASM/ADM callback, cancellation and SSR retirement",
+    "Original MiSound resource/command protocol and genuine complete ADSP response"
+  ],
+  "native_backend_enabled": false,
+  "public_releases": 0,
+  "references": [
+    "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/implementing-audio-processing-objects",
+    "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/inf-addcomponent-directive",
+    "https://learn.microsoft.com/en-us/windows/win32/api/swdevice/nf-swdevice-swdevicecreate"
+  ]
+}
+

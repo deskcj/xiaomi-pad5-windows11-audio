@@ -5,6 +5,20 @@
 All 107 entries are preserved. They describe each stage at its date; the current result is on the home page.
 
 <details>
+<summary>2026-12-06 — OEM AudioTest client and missing target</summary>
+
+## Latest result · 6 December 2026 · OEM AudioTest client and missing target
+
+- ✅ **New Windows candidate checked:** two ARM64 AudioTestUtilKMDF packages were downloaded and hash-verified. Ten complete functions, **2,290 instruction words**, match both versions. Their interface-query operation was checked against the matching KMDF SDK. [Reference inventory](https://github.com/WOA-Project/Qualcomm-Reference-Drivers/tree/master/8380_CRD)
+- ✅ **Present target checked:** a read-only PnP metadata query returned **zero present interfaces** for the exact interface enumerated by this client; its registry class key is absent. None of 580 installed INF files contains the test component. This is a scoped result for this route.
+- ⏳ **This route is not enabled:** the packages describe a root WinPE test client; a root hardware ID does not qualify Nabu ownership. No corresponding present provider was obtained, and independent D0, PCM/DMA and callback/SSR retirement remain unproved. A matching supported Nabu owner or owner-side extension is still needed.
+- ❌ **No main-driver or DSP progress:** MiSound loads **0**, genuine DSP ACK **0**, DSP PCM frames **0**, MiSound playback **0**. Main code unchanged; last EWDK ARM64 build **Cycle319, 17 objects**. No device handle, test START/STOP, DSP command or audio playback test. Native backend disabled; factory calibration/protection preserved. Sources/builds private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-oem-audiotest-owner-2026-12-06.json)
+
+</details>
+
+<details>
 <summary>2026-12-06 — QDA copy path and Windows dependency</summary>
 
 ## Latest result · 6 December 2026 · QDA copy path and Windows dependency
@@ -1328,6 +1342,7 @@ All 107 entries are preserved. They describe each stage at its date; the current
 - ✅ Original Dolby stereo processing was verified.
 
 </details>
+
 
 
 

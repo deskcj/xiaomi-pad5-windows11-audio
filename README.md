@@ -11,7 +11,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 **The OEM Windows PCM copy path is verified. Original MiSound has not been demonstrated on the DSP. There is no public release.**
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
-- ✅ **Independent observer activated on Nabu:** device-catalog test passed; the exact DLL and module-client registration matched. AudioDG manager delivery remains unverified.
+- ✅ **Actual QCAUD parent verified:** the independent observer's HOST catalog activation passed. Parent-scoped creation recreated endpoint IDs and is now blocked; system AudioDG manager delivery remains unverified.
 - ✅ **Locally built candidate:** WaveRT/PortCls ownership and request guards are retained at Cycle392; EWDK ARM64 build passed with 17 objects. This does not confirm physical D0 or DSP execution.
 - ✅ **OEM Windows PCM copy-submit verified:** 2,880 silent frames accepted through QCAUD; padding drained and cleanup succeeded. This does not prove DSP processing or acoustics.
 - ⏳ **Custom kernel DMA integration blocked:** no qualified independent D0/DMA/MDL/coherency and callback-retirement contract. Native backend remains disabled.
@@ -19,6 +19,24 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
+## Latest result · 7 December 2026 · QCAUD parent verified; endpoint preservation failed
+
+- ✅ **Actual Nabu ownership identified:** the render endpoint, three audio endpoints in total and the working Dolby component share the same **QCAUD PnP parent**. A new read-only inspector was built with EWDK ARM64 (**1 object**) and passed its native metadata check in **125 ms**. The minimal independent-component INF also passed InfVerif.
+- ❌ **Parent-scoped activation is not qualified as safe:** the temporary component's catalog activation, module-client interface, exact DLL identity and reference cleanup passed. However, Windows recreated all three audio endpoint IDs during the test. The temporary component was removed; this mutation path is now **blocked in code**. Finding the parent is not a D0/DMA grant.
+- ✅ **Windows render path checked afterwards:** the new Speakers endpoint has status OK and its complete FX payload matches the previous snapshot. The retained, tested OEM copy client accepted **960 silent PCM16 frames**, drained padding and closed successfully; volume was unchanged. This verifies Windows rendering after endpoint recreation, not acoustics or DSP processing.
+- ⏳ **Next blocker:** obtain system AudioDG manager delivery while preserving endpoint identity, active streams and the working effects graph. The old endpoint binding plan is stale. Main kernel remains **Cycle392, 17 ARM64 objects**; native backend stays disabled pending OEM D0/DMA/coherency/callback/cancel/SSR and original MiSound resource protocol.
+- ❌ **MiSound remains 0 / 0 / 0 / 0:** original resource loads, genuine ADSP ACK, DSP-processed PCM frames and MiSound-path playback. No new acoustic or live Dolby-processing confirmation was obtained from the silent recovery check. Sources/builds remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-parent-catalog-preservation-2026-12-07.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-07 — Isolated Windows observer activation passed</summary>
+
 ## Latest result · 7 December 2026 · Isolated Windows observer activation passed
 
 - ✅ **New Nabu result:** Windows activated the independent observer from an isolated device catalog. The loaded ARM64 DLL matched the expected hash, its module-client interface was available, and both registered interface IDs matched. All COM references retired before catalog revocation; the worker exited and the temporary device was removed. The audio-effects snapshot was unchanged.
@@ -28,11 +46,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound remains 0 / 0 / 0 / 0:** original resource loads, genuine ADSP ACK, DSP-processed PCM frames and MiSound-path playback. No DSP command, new PCM or acoustic test ran in this check. The earlier **2,880 accepted Windows frames** remain intermediate evidence. Factory calibration, amplifier protection and working Dolby settings were preserved. Sources/builds remain private; releases **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-observer-catalog-2026-12-07.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-07 — AudioDG module client integrated locally</summary>
@@ -162,20 +177,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 </details>
 
-<details>
-<summary>2026-12-06 — OEM AudioTest client and missing target</summary>
-
-## Latest result · 6 December 2026 · OEM AudioTest client and missing target
-
-- ✅ **New Windows candidate checked:** two ARM64 AudioTestUtilKMDF packages were downloaded and hash-verified. Ten complete functions, **2,290 instruction words**, match both versions. Their interface-query operation was checked against the matching KMDF SDK. [Reference inventory](https://github.com/WOA-Project/Qualcomm-Reference-Drivers/tree/master/8380_CRD)
-- ✅ **Present target checked:** a read-only PnP metadata query returned **zero present interfaces** for the exact interface enumerated by this client; its registry class key is absent. None of 580 installed INF files contains the test component. This is a scoped result for this route.
-- ⏳ **This route is not enabled:** the packages describe a root WinPE test client; a root hardware ID does not qualify Nabu ownership. No corresponding present provider was obtained, and independent D0, PCM/DMA and callback/SSR retirement remain unproved. A matching supported Nabu owner or owner-side extension is still needed.
-- ❌ **No main-driver or DSP progress:** MiSound loads **0**, genuine DSP ACK **0**, DSP PCM frames **0**, MiSound playback **0**. Main code unchanged; last EWDK ARM64 build **Cycle319, 17 objects**. No device handle, test START/STOP, DSP command or audio playback test. Native backend disabled; factory calibration/protection preserved. Sources/builds private; releases **0**.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-oem-audiotest-owner-2026-12-06.json)
-
-</details>
-
 </details>
 <!-- audio-history:end -->
 
@@ -188,6 +189,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 This is an independent community project. Company and product names identify the hardware and technologies involved.
 
 > Experimental kernel drivers are provided as is. Back up Windows and keep a recovery method available before installing a test build.
+
 
 
 
