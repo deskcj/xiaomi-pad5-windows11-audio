@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "checkpoint": 398,
+  "result": "Isolated Windows device-catalog activation passed on Nabu",
+  "publication_scope": "Documentation and test results only; implementation and builds remain private.",
+  "local_implementation": {
+    "new_source_files": [
+      "driver/apo/module-observer/NabuDeviceCatalogInspect.cpp"
+    ],
+    "behavior": "A worker registers the catalog of an owned temporary software device, activates the registered observer, checks module-client and registration identity, releases all interfaces, then revokes the catalog.",
+    "main_kernel_checkpoint": 392,
+    "native_backend_enabled": false
+  },
+  "arm64_build": {
+    "passed": true,
+    "environment": "EWDK",
+    "new_inspector_objects": 1,
+    "elapsed_ms": 1500,
+    "compile_ms": 1000,
+    "link_ms": 297,
+    "image_check_ms": 188,
+    "executable_sha256": "5fb37f9d6db1abeedf5172a1e9960aa98ae59f63db085def5a0be4fef4bd7ce3",
+    "unchanged_kernel_rebuilt": false,
+    "retained_kernel_objects": 17
+  },
+  "nabu_test": {
+    "passed": true,
+    "elapsed_ms": 15188,
+    "device_catalog_registered": true,
+    "registered_class_activated": true,
+    "module_client_query_succeeded": true,
+    "registration_interfaces": 2,
+    "interface_ids_match": true,
+    "loaded_candidate_hash_matches": true,
+    "all_interfaces_released_before_catalog_revoke": true,
+    "catalog_revoked": true,
+    "worker_exited": true,
+    "temporary_device_removed": true,
+    "global_class_registration_created": false,
+    "endpoint_effects_snapshot_unchanged": true,
+    "endpoint_bound": false,
+    "audiodg_activated": false,
+    "apo_initialize_called": false,
+    "dsp_commands_sent": 0
+  },
+  "retained_local_results": {
+    "checkpoint397_identity_reader_checks": 38,
+    "scope": "HOST fixtures; system-supplied live IO identity remains unobserved.",
+    "retained_windows_pcm_frames": 2880,
+    "pcm_scope": "Previously accepted silent Windows frames through OEM copy-submit; not DSP-processed MiSound frames."
+  },
+  "milestones": {
+    "original_misound_resource_loads": 0,
+    "genuine_adsp_ack": 0,
+    "dsp_processed_pcm_frames": 0,
+    "misound_path_playback": 0
+  },
+  "blocked_by": [
+    "System AudioDG has not delivered a manager to the independent observer.",
+    "An unrelated temporary software-device catalog does not establish audio-parent association or system AudioDG catalog inclusion.",
+    "Custom WaveRT still lacks a qualified OEM contract for D0, DMA/MDL or copy-submit, coherency and callback/cancel/SSR retirement.",
+    "Original MiSound resource/command protocol and complete genuine ADSP replies remain unqualified."
+  ],
+  "next_action": "Qualify the supported audio-parent/component association and natural AudioDG activation path; preserve the working effects graph. After system-supplied manager evidence, qualify OEM resource dispatch and independent PCM ownership.",
+  "preservation": {
+    "factory_calibration_and_amp_protection_changed": false,
+    "dolby_configuration_changed": false,
+    "volume_changed": false,
+    "reboot_requested": false,
+    "security_changed": false
+  },
+  "public_releases": 0
+}
+

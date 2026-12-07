@@ -5,6 +5,20 @@
 Все 107 записей сохранены. Они отражают состояние на дату этапа; текущий результат — на главной странице.
 
 <details>
+<summary>2026-12-06 — QDA copy path и зависимость Windows</summary>
+
+## Последний результат · 6 декабря 2026 · QDA copy path и зависимость Windows
+
+- ✅ **Проверен новый источник:** три файла Qualcomm FastRPC `accel/staging` совпали с закреплёнными Git blobs; изучены четыре полные функции. Linux-реализация копирует входные данные в GEM-буфер той же сессии и подключает Audio protection domain с remote heap владельца ядра. [Оригинальный источник](https://github.com/qualcomm/fastrpc/blob/95152673380eb1b162bb08d29cb96e7d07ec56f7/src/fastrpc_ioctl_drm.c)
+- ⏳ **Интеграция Windows заблокирована:** этому пути нужен Linux QDA owner для IOMMU/GEM/DMA и завершения вызовов. Он не предоставляет штатный Windows D0/PCM import API для Nabu или RPC-сервис оригинального MiSound. Кратчайший условный путь остаётся: соответствующий Windows OEM owner → ASM/ADM → оригинальные speaker/mapping modules и ресурсы.
+- ✅ **Оригинальные ресурсы сохранены:** прежнее сравнение 32 768 байт MiSound frontend/loader и пяти resource-файлов остаётся файловым подтверждением. Реальная загрузка и вся достижимая реализация firmware не доказаны. Заводская калибровка и защита не изменены.
+- ❌ **Продвижения в драйвере и на аппаратуре нет:** загрузки MiSound **0**, настоящий DSP ACK **0**, DSP PCM-кадры **0**, вывод MiSound **0**. Основной код не менялся; последняя EWDK ARM64-сборка — **Cycle319, 17 объектов**. Новой основной сборки, native-команд и испытаний на планшете нет. Native backend отключён. Исходники/сборки приватны; releases **0**.
+
+[Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Отчёт](../results/audio-qda-copy-path-2026-12-06.json)
+
+</details>
+
+<details>
 <summary>2026-12-07 — Подтверждён первый OEM Windows PCM copy-submit</summary>
 
 ## Последний результат · 7 декабря 2026 · Подтверждён первый OEM Windows PCM copy-submit
@@ -1314,5 +1328,6 @@
 - ✅ Оригинальная стереообработка Dolby подтверждена.
 
 </details>
+
 
 
