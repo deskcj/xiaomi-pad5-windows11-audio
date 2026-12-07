@@ -1,0 +1,39 @@
+{
+  "Checkpoint": 406,
+  "Date": "2026-12-07",
+  "MainSourceChangedPrivately": true,
+  "PublicCommitContainsSource": false,
+  "NewArm64Build": true,
+  "KernelObjects": 20,
+  "BuildElapsedSeconds": 12.688,
+  "AbiAssertionsPassed": 11,
+  "InvalidNtstatusCallbacksRejected": 4,
+  "OriginalReturnInstructionSitesChecked": 12,
+  "MainChanges": [
+    "All five OEM command results retained as raw 32-bit words",
+    "PASSIVE_LEVEL-only synchronous table acquisition",
+    "Complete native command-slot layout guards"
+  ],
+  "OwnershipFindings": [
+    "Configured frontend handles are reused through a shared record count",
+    "Record serialization is a kernel mutex, not a physical D0 lease",
+    "Internal host factory/configuration/destructor do not grant independent DMA or callback retirement",
+    "Observed post-OPEN controls belong to the stock volume-control family, not a MiSound resource loader"
+  ],
+  "MiSoundResourceLoads": 0,
+  "GenuineDspAck": 0,
+  "DspProcessedPcmFrames": 0,
+  "MiSoundPlayback": 0,
+  "NativeBackendEnabled": false,
+  "NewTabletAudioTest": false,
+  "NewHostAudioTest": false,
+  "NewWindowsAcceptedFrames": 0,
+  "FactoryCalibrationChanged": false,
+  "AmplifierProtectionChanged": false,
+  "ExistingAudioConfigurationChanged": false,
+  "Releases": 0,
+  "BlockingDependency": "A supported independently owned Windows SM8150 frontend/PCM import or OEM copy grant with physical D0/SSR admission, IOMMU/coherency and remote DMA plus callback/cancel retirement. The internal miniport host-object factory and its destructor do not provide that grant.",
+  "NextAction": "Obtain and verify a matching independent frontend/D0/PCM mapping and retirement contract before implementing native dispatch; retain existing QCAUD AFE and factory owner.",
+  "PrivateSourcesOrBinariesPublished": false,
+  "CompanyOrForumMessages": 0
+}

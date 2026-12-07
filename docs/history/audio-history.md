@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 114 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 115 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — OEM ownership checked; main interface safety corrected</summary>
+
+## Latest result · 7 December 2026 · OEM ownership checked; main interface safety corrected
+
+- ✅ **Private main-driver changes:** all five OEM command slots now retain their raw 32-bit result domain. Table acquisition rejects elevated IRQL before exposing pageable methods; native slot layout is checked. The public commit contains documentation only.
+- ✅ **Fresh EWDK ARM64 build:** **20 kernel objects**, native linking and header/import checks passed in **12.69 s**. **11 ABI assertions** passed; the compiler rejected all **4 incorrect NTSTATUS callback types**. **12 retained original instruction sites** support the added result corrections. These are build/static checks, not DSP tests.
+- ✅ **Concrete owner limitation:** configured frontend handles are shared through record counts. Their serialization is a kernel mutex, **not a D0 lease**. The checked internal host factory/configuration/destructor gives no independent DMA or DSP callback-retirement grant. Observed post-OPEN controls belong to the stock volume-control family; they do not load MiSound resources.
+- ⏳ **Next prerequisite:** a supported independent frontend plus physical D0/SSR, owned PCM/MDL or qualified OEM copy, IOMMU/coherency and remote DMA/callback/cancel retirement. The native backend remains disabled. Cycle402's original factory PP preparation is retained.
+- ❌ **MiSound hardware: 0 / 0 / 0 / 0** — original resource loads / genuine ADSP ACK / DSP-processed PCM frames / MiSound-path playback. No new tablet audio test or unchanged HOST audio suite was run. Existing audio configuration, Dolby, factory calibration and amplifier protection were not changed. Sources/builds remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-oem-frontend-ownership-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — Qualcomm forum read; native Nabu owner still missing</summary>
