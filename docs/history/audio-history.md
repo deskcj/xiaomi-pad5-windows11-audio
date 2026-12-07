@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 116 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 117 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Private ARM64 manager-session prototype tested; live ADSP path unconfirmed</summary>
+
+## Latest result · 8 December 2026 · Private ARM64 manager-session prototype tested; live ADSP path unconfirmed
+
+- ✅ **Code implemented privately:** the isolated observer now retains the supplied audio-module manager through a Windows agile reference. A generation change cancels stale reads; COM references are released outside the state lock. The existing PCM processing body is byte-identical to its prior source. Five project files changed locally; this public commit contains documentation only.
+- ✅ **New verification:** observer EWDK ARM64 build passed in **10.812 s**. **56 new HOST checks** passed for manager/module lifetime, cross-apartment reads, replacement, cancellation, errors and the actual candidate DLL callback. **35 new HOST checks** passed for endpoint-generation validation and guarded rollback. These use fixture managers and do not prove AudioDG delivery or DSP execution.
+- ✅ **Current endpoint metadata:** a fresh read-only check confirmed the existing render endpoint remains a direct QCAUD child and its FX payload matches the saved baseline. No live audio graph change was performed. Production audio regressions were **not measured** in this step.
+- ⏳ **Selected path / blocker:** prioritize the existing AudioDG graph. Real system manager delivery, a stable component association/refresh, and the original MiSound module-command/resource-load protocol remain unconfirmed. The independent kernel path still lacks a qualified D0/SSR, DMA/import and remote callback-retirement contract; native backend remains disabled. Main kernel baseline stays **Cycle406**; no new kernel build was needed.
+- ❌ **MiSound hardware: 0 / 0 / 0 / 0** — original resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound-path playback. Original module instances and four-speaker MiSound playback also remain **0**. Sources, builds and proprietary resources remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-manager-session-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — OEM teardown scope established; native PCM grant still missing</summary>

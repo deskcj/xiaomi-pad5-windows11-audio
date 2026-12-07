@@ -1,0 +1,40 @@
+{
+  "Checkpoint": 408,
+  "Date": "2026-12-08",
+  "SelectedPath": "A: supplied-manager observation in the existing AudioDG graph",
+  "PrivateProjectFilesChanged": 5,
+  "PublicCommitContainsSource": false,
+  "MainKernelBaseline": 406,
+  "NewKernelBuild": false,
+  "NewObserverArm64Build": {
+    "Passed": true,
+    "Objects": 1,
+    "ElapsedSeconds": 10.812
+  },
+  "NewHostChecks": {
+    "Session": 56,
+    "EndpointPlan": 35,
+    "Failures": 0,
+    "FakeManager": true,
+    "ActualWindowsAgileRuntime": true
+  },
+  "RtPcmBodyUnchanged": true,
+  "CurrentEndpointAncestryConfirmed": true,
+  "CurrentFxBaselinePreserved": true,
+  "AudioDGManagerDelivered": false,
+  "MiSoundResourceLoads": 0,
+  "OriginalMiSoundModuleInstances": 0,
+  "GenuineAdspAcks": 0,
+  "DspProcessedPcmFrames": 0,
+  "MiSoundPathPlayback": 0,
+  "FourSpeakerMiSoundPlayback": 0,
+  "ProductionRegressionFailures": null,
+  "ProductionRegressionStatus": "not measured408",
+  "NewWindowsAcceptedFrames": 0,
+  "LiveGraphChanged": false,
+  "NativeBackendEnabled": false,
+  "SourcesBinariesResourcesPublished": false,
+  "Releases": 0,
+  "ExternalContactsOrMessages": 0,
+  "NextDependency": "Actual system manager delivery without changing the QCAUD parent or working Dolby; then original per-module command schema and correlated ADSP/load evidence"
+}
