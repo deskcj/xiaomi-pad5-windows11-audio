@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 101 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 102 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — OEM reply payload recovered</summary>
+
+## Latest result · 7 December 2026 · OEM reply payload recovered
+
+- ✅ **New local code and ARM64 build:** an offline ETW reader was implemented and built with EWDK (**1 diagnostic object**, Control Flow Guard). It reads a retained trace file and creates no trace session or DSP request. Main-driver code is unchanged; its last ARM64 build remains **Cycle319, 17 objects**.
+- ✅ **New evidence from the retained Nabu OEM trace:** **1,699 keyed reply-word records** were recovered through a separate manifest ETW provider and matched to the saved request/reply witnesses. **33 basic-response records contain status word 0**. There were no trace losses, format rejections or correlation conflicts.
+- ⏳ **ACK qualification still incomplete:** these records omit the returned command-echo field and complete reply body. The 33 zero status words are evidence about the historical OEM path; they are **not counted as a verified ACK for our driver or MiSound**. The identified log branch uses ordinary ETW, so IFR replay is not needed to recover these particular records. No new live capture or tablet audio test was performed.
+- ❌ **MiSound hardware milestones remain 0 / 0 / 0 / 0:** original resource loads, genuine DSP ACK, DSP PCM frames and MiSound-path playback. The next integration dependency remains a supported per-client OEM contract for D0, our PCM DMA/MDL or copy-submit, coherency, callback/cancel/SSR retirement and ASM/ADM/resource dispatch. Native backend stays disabled; factory calibration/protection is retained. Sources and builds remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-oem-reply-payload-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — Windows IFR diagnostic</summary>

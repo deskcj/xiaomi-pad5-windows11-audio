@@ -17,6 +17,23 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
+## Latest result · 7 December 2026 · Full-response logging prerequisite
+
+- ✅ **Local code and ARM64 build:** the IFR observer now has a read-only recorder-policy inspection mode. EWDK ARM64 build passed (**1 diagnostic object**, Control Flow Guard). This mode queries Windows registry metadata and creates no trace session or DSP request. Main-driver code is unchanged; its last ARM64 build remains **Cycle319, 17 objects**.
+- ✅ **New native configuration evidence:** the installed QCADCM service and Parameters key were accessible; **VerboseOn is absent** (Windows query status **2**). Microsoft documents a [startup default of 0](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/using-wpp-recorder). This is configuration evidence; the live recorder flag was not read.
+- ⏳ **Full-response capture needs additional proof:** the identified full basic-response log is guarded by recorder verbosity. IFR replay exports retained records and cannot recreate replies that were not recorded. Neither a live verbose setting nor an actual full-response record has been established. The C: reserve is also below the required **1 GiB**. No capture, registry write, service restart or unchanged audio test was performed.
+- ❌ **MiSound hardware milestones remain 0 / 0 / 0 / 0:** original resource loads, genuine DSP ACK, DSP PCM frames and MiSound-path playback. The 33 historical zero-status words reported previously remain incomplete ACK evidence. Own PCM still requires a supported OEM D0/DMA/MDL/coherency/callback/cancel/SSR contract. Native backend disabled; calibration/protection retained. Sources/builds private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-recorder-policy-2026-12-07.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-07 — OEM reply payload recovered</summary>
+
 ## Latest result · 7 December 2026 · OEM reply payload recovered
 
 - ✅ **New local code and ARM64 build:** an offline ETW reader was implemented and built with EWDK (**1 diagnostic object**, Control Flow Guard). It reads a retained trace file and creates no trace session or DSP request. Main-driver code is unchanged; its last ARM64 build remains **Cycle319, 17 objects**.
@@ -25,11 +42,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **MiSound hardware milestones remain 0 / 0 / 0 / 0:** original resource loads, genuine DSP ACK, DSP PCM frames and MiSound-path playback. The next integration dependency remains a supported per-client OEM contract for D0, our PCM DMA/MDL or copy-submit, coherency, callback/cancel/SSR retirement and ASM/ADM/resource dispatch. Native backend stays disabled; factory calibration/protection is retained. Sources and builds remain private; releases **0**.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-oem-reply-payload-2026-12-07.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-07 — Windows IFR diagnostic</summary>
@@ -154,20 +168,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ✅ **Local work preserved:** main code and the last 17-object EWDK ARM64 build remain **Cycle319**. No new main change, unchanged HOST audio suite, native driver test or build was run. Source/builds remain private; public releases **0**. The full goal has been **resumed and remains unfinished**. Native integration is still blocked. Continuation330 reused earlier AudioModule, KS-buffer and stock WASAPI evidence; no PCM/DSP experiment was repeated. [Continuation report](docs/results/audio-pcm-interface-review-2026-12-06.json).
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-native-provider-blocker-2026-12-06.json)
-
-</details>
-
-<details>
-<summary>2026-12-06 — Cycle326: SMEM callback review</summary>
-
-## Latest result · 6 December 2026 · Cycle326
-
-- ✅ **SMEM callback path identified:** nine additional OEM functions were reviewed against the installed ARM64 image. The actual interrupt/DPC path was qualified against the WDF SDK; transport close notification alone still does not establish independent APR/ASM callback or DMA-buffer retirement.
-- ✅ **Transport formats distinguished:** the reviewed SMEM and SPI close notifications use different packet identifiers. No guessed packet was sent.
-- ⏳ **Own WaveRT → DSP remains blocked:** a supported per-client physical D0/DMA owner, recoverable partial mapping failure and independent cancel/SSR retirement are still required. Native backend stays disabled.
-- ❌ **Original MiSound hardware:** resource loads **0**, genuine ACK **0**, DSP PCM **0**, MiSound-path playback **0**. Main code and the last 17-object EWDK ARM64 build remain **Cycle319**. No new main code change, build or tablet audio test; no unchanged HOST audio suite repeated. Sources/builds remain private; releases **0**.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1#issuecomment-7322955022) · [Evidence](docs/results/audio-smem-callback-review-2026-12-06.json)
 
 </details>
 
