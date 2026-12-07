@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 118 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 119 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Tablet catalog activation verified; observer binding corrected</summary>
+
+## Latest result · 8 December 2026 · Tablet catalog activation verified; observer binding corrected
+
+- ✅ **Real tablet result:** the isolated observer was activated through the existing project APO component catalog. Windows catalog registration, class creation, module-client interface and the exact retained DLL identity passed. References retired naturally; the complete catalog and endpoint FX baseline were restored. This is **HOST activation on the tablet**, with no AudioDG manager callback or DSP command.
+- ✅ **Concrete private code progress:** four project files now implement the observer's separate component association, atomic three-property SFX binding and guarded inverse, immutable file admission, and a one-stream observation probe. A measured filesystem API incompatibility was corrected. New EWDK ARM64 tools were built; **27 actual registry-transaction fixture checks and 6 binding-admission checks passed**. Main kernel406 and observer DLL408 remain the retained baselines.
+- ⏳ **Current integration blocker:** the live probe stopped before catalog/FX changes or PCM submission because an existing Windows audio session is active. It was left running. AudioSrv also caches effect-chain descriptors; a raw FX write does not establish selection of a new observer. Safe selection/refresh and actual AudioDG manager delivery remain unqualified. No reboot or forced process stop was used; production audio regressions were **not measured**.
+- ❌ **Original MiSound hardware: 0 / 0 / 0 / 0** — original resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound-path playback. Original module instances and four-speaker MiSound playback also remain **0**. Native backend stays disabled; releases **0**. All sources, binaries, symbols and proprietary resources remain private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-observer-binding-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Windows manager producer identified; existing APO catalog prototype built</summary>
