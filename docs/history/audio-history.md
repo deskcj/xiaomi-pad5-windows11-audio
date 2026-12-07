@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 103 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 104 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — Updated external APR client checked</summary>
+
+## Latest result · 7 December 2026 · Updated external APR candidate checked
+
+- ✅ **New source evidence:** [Fold3 APR changes](https://github.com/agcarbajo/Port-Windows-11-Galaxy-Z-Fold3/compare/6a5beaa032e2fef9c5db3442ae09a9025686157f...9aef493901e9d607c5e09e7a22c94f3d2977542e) were checked against four exact Git blobs. The previous 64-entry journal no longer blocks ASM read completions; its capacity is now 4,096 and READ_DONE dispatch is independent. The author reports DMIC data on SM8350 after a platform-specific power vote. This project has not reproduced that result.
+- ⏳ **Nabu ownership remains unqualified:** the candidate still uses physical-address/SID encoding and does not establish our Windows DMA/MDL import or independent D0. Completion publication and retirement of all ASM mappings remain unresolved. Its PMIC/GPIO settings are specific to Fold3 and were not applied to Nabu.
+- ❌ **No new main-driver code, ARM64 build or tablet test:** the foreign sender was not executed, compiled or integrated. Last main EWDK ARM64 build **Cycle319, 17 objects**; last diagnostic build **Cycle373, 1 object**. Native backend remains disabled. New Linux Audio PD allocation evidence also supplies no matching Windows owner ABI.
+- ❌ **MiSound hardware remains 0 / 0 / 0 / 0:** original resource loads, genuine DSP ACK, DSP PCM frames and MiSound-path playback. IFR capture still requires the 1 GiB C: reserve and actual full-response records; the reserve is below the gate. Owned runtime archives are too small to resolve it, and no files were moved/deleted. Factory calibration/protection retained; sources/builds private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-updated-apr-candidate-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — Full-response logging prerequisite</summary>
