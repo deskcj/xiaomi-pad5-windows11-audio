@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 117 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 118 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Windows manager producer identified; existing APO catalog prototype built</summary>
+
+## Latest result · 8 December 2026 · Windows manager producer identified; existing APO catalog prototype built
+
+- ✅ **New matching Windows source evidence:** the installed AudioDG code creates a module manager through its broker and delivers it to APOs through `IAudioDeviceModulesClient`. Ten routine spans were checked against matching public Microsoft symbols and original ARM64 bytes. This identifies the mechanism; no callback to our observer has been observed.
+- ✅ **Concrete integration candidate:** a fresh read-only tablet check found an existing project-owned APO component under QCAUD. Its catalog contains the working Dolby class and lacks the isolated observer registration. A prototype now targets only the observer's separate registration in this existing catalog, with atomic creation/cancellation and guarded removal. It creates no new PnP child.
+- ✅ **Code/build/tests:** six project files changed privately. New EWDK ARM64 catalog inspection, fixed registration and catalog-client tools were built, alongside symbol/fixture tools. **59 new HOST checks passed**, including **20 parser checks** and **23 tests of actual Windows registry transactions in isolated HKCU fixtures**. Invalid/stale targets are rejected. No new kernel or observer DLL build; main406 and observer408 are preserved.
+- ⏳ **Remaining integration step:** class resolution in the existing catalog is still untested. Actual AudioDG delivery, runtime trust/refresh and the original MiSound command/resource protocol remain unconfirmed. The working catalog and endpoint FX were not changed; this is a prepared candidate. Production audio regressions were **not measured**.
+- ❌ **MiSound hardware: 0 / 0 / 0 / 0** — original resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound-path playback. Original runtime module instances and four-speaker MiSound playback also remain **0**. Sources, binaries, symbols and proprietary resources remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-existing-apo-catalog-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Private ARM64 manager-session prototype tested; live ADSP path unconfirmed</summary>
