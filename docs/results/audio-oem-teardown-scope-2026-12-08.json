@@ -1,0 +1,34 @@
+{
+  "Checkpoint": 407,
+  "Date": "2026-12-08",
+  "MainBaseline": 406,
+  "MainSourceChanged": false,
+  "NewArm64Build": false,
+  "HistoricalMainBuild": {
+    "Checkpoint": 406,
+    "KernelObjects": 20,
+    "ElapsedSeconds": 12.688
+  },
+  "NewFindings": [
+    "OEM miniport HOST destruction and the per-device PnP removal path identified",
+    "Native remove locks, notification unregister and WDF work-item flush have distinct scopes; none establishes our independent remote DMA/APR retirement",
+    "The examined work item calls shared loader setup; no correlated per-request DSP reply or PCM completion is established",
+    "Two candidate special controls alter shared setup/cleanup; excluded from independent D0 testing",
+    "Primary Microsoft documentation confirms modern PoRequestPowerIrp accepts PDO or FDO; no unsupported PDO-only patch was made"
+  ],
+  "MiSoundResourceLoads": 0,
+  "GenuineDspAck": 0,
+  "DspProcessedPcmFrames": 0,
+  "MiSoundPlayback": 0,
+  "NativeBackendEnabled": false,
+  "NewTabletAudioTest": false,
+  "NewHostAudioTest": false,
+  "NewWindowsAcceptedFrames": 0,
+  "FactoryCalibrationChanged": false,
+  "AmplifierProtectionChanged": false,
+  "AudioConfigurationChanged": false,
+  "PrivateSourcesOrBinariesPublished": false,
+  "CompanyOrForumMessages": 0,
+  "BlockingDependency": "The reviewed OEM interfaces still do not supply an independent Windows SM8150 frontend with a physical D0/SSR lease, owned PCM/MDL or qualified copy import, IOMMU/coherency and remote DMA plus APR/ASM callback retirement.",
+  "NextAction": "Qualify a matching independent native frontend/PCM import and APR/ASM retirement interface; do not invoke the shared OEM reset or borrow its WDF/AudioEngine state."
+}

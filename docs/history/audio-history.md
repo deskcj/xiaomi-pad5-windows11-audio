@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 115 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 116 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — OEM teardown scope established; native PCM grant still missing</summary>
+
+## Latest result · 8 December 2026 · OEM teardown scope established; native PCM grant still missing
+
+- ✅ **New original-source findings:** the miniport's HOST destruction and per-device PnP removal path are now identified. Native remove locks, notification removal and WDF work-item flush protect different scopes. The examined work item enters shared loader setup; its completion is not a correlated DSP PCM/ACK event.
+- ✅ **Unsafe candidate excluded:** the two examined special controls perform shared setup/cleanup. They provide no independent D0 hold/release contract and were not invoked. Primary Microsoft documentation confirms that modern PoRequestPowerIrp accepts either PDO or FDO; an unnecessary PDO-only change was rejected.
+- ⏳ **Code/build:** new local read-only analysers and evidence were saved. **No main-driver source change or new ARM64 build in this step.** The retained main baseline remains **Cycle406: 20 EWDK ARM64 objects, 12.69 s**, with the previous ABI/IRQL fixes. Unchanged audio tests were not repeated.
+- ⏳ **Exact missing dependency:** an independently owned native frontend and physical D0/SSR, PCM/MDL or qualified OEM copy, IOMMU/coherency, and remote DMA plus APR/ASM callback retirement. The internal OEM shutdown machinery does not grant those resources to our driver. Native backend remains disabled.
+- ❌ **MiSound hardware: 0 / 0 / 0 / 0** — original resource loads / genuine ADSP ACK / DSP-processed PCM frames / MiSound-path playback. No new tablet audio test, installation, endpoint recreation or audio/calibration/protection change. Sources/builds/raw disassembly remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-oem-teardown-scope-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — OEM ownership checked; main interface safety corrected</summary>
