@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 119 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 120 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Reversible Windows stream probes passed; AudioDG observer still unconfirmed</summary>
+
+## Latest result · 8 December 2026 · Reversible Windows stream probes passed; AudioDG observer still unconfirmed
+
+- ✅ **Practical tablet result:** two short silent streams each submitted **960 PCM frames** through the existing Windows/QCAUD path. Both drained and closed successfully. The separate observer registration and temporary FX additions were rolled back; the complete **12-key FX tree**, including three existing effect-settings contexts, matched its original baseline. This confirms **Windows stream submission**, not original MiSound DSP execution or acoustic playback.
+- ✅ **Concrete private code/build progress:** seven project files changed. The binding transaction now checks and preserves the complete existing FX tree. A separate observer candidate logs construction, initialization entry/rejection and destruction; a HOST control distinguishes capture failure from missing AudioDG events. New EWDK ARM64 observer and probe builds passed, alongside **28 new HOST checks and 27 regression checks**. Main kernel baseline remains406; no new kernel build.
+- ✅ **Trace evidence with clear limits:** the capture recorded the exact candidate's construction and destruction in the HOST control process, with no lost events. During the real Windows streams it recorded **0 observer constructions in AudioDG and 0 manager callbacks**. The HOST control is not a DSP ACK. Runtime AudioDG trust and effective SFX selection remain unconfirmed.
+- ⏳ **Next integration dependency:** qualify the active effect configuration source and its supported update path. AudioSrv reads registered effect chains separately from raw endpoint FX writes; repeating the same raw SFX experiment will not establish a working observer. Working Dolby was not replaced. Acoustic, stereo/rotation and calibration regressions were **not measured**.
+- ❌ **Original MiSound hardware: 0 / 0 / 0 / 0** — original resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound-path playback. Original module instances and four-speaker MiSound also remain **0**. Native backend disabled; releases **0**. Sources, builds and proprietary resources remain private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-observer-stream-probes-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Tablet catalog activation verified; observer binding corrected</summary>
