@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 102 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 103 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — Full-response logging prerequisite</summary>
+
+## Latest result · 7 December 2026 · Full-response logging prerequisite
+
+- ✅ **Local code and ARM64 build:** the IFR observer now has a read-only recorder-policy inspection mode. EWDK ARM64 build passed (**1 diagnostic object**, Control Flow Guard). This mode queries Windows registry metadata and creates no trace session or DSP request. Main-driver code is unchanged; its last ARM64 build remains **Cycle319, 17 objects**.
+- ✅ **New native configuration evidence:** the installed QCADCM service and Parameters key were accessible; **VerboseOn is absent** (Windows query status **2**). Microsoft documents a [startup default of 0](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/using-wpp-recorder). This is configuration evidence; the live recorder flag was not read.
+- ⏳ **Full-response capture needs additional proof:** the identified full basic-response log is guarded by recorder verbosity. IFR replay exports retained records and cannot recreate replies that were not recorded. Neither a live verbose setting nor an actual full-response record has been established. The C: reserve is also below the required **1 GiB**. No capture, registry write, service restart or unchanged audio test was performed.
+- ❌ **MiSound hardware milestones remain 0 / 0 / 0 / 0:** original resource loads, genuine DSP ACK, DSP PCM frames and MiSound-path playback. The 33 historical zero-status words reported previously remain incomplete ACK evidence. Own PCM still requires a supported OEM D0/DMA/MDL/coherency/callback/cancel/SSR contract. Native backend disabled; calibration/protection retained. Sources/builds private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-recorder-policy-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — OEM reply payload recovered</summary>
