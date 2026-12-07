@@ -1,0 +1,77 @@
+{
+  "ReportType": "Public documentation only; private source implementation and builds are not uploaded",
+  "Checkpoint": 404,
+  "MainKernelBaseline": 404,
+  "PreviousMainKernelBaseline": 402,
+  "LocalMainSourceFilesChanged": 2,
+  "MainSourcePublished": false,
+  "BuildArtifactsPublished": false,
+  "FactoryProfile402": {
+    "Parameters": 17,
+    "ParameterBytes": 364,
+    "InBandRequestBytes": 400,
+    "Transmitted": false,
+    "HostCodecChecks": 59,
+    "HostMainMethodChecks": 17,
+    "UnchangedTestsReplayed": false
+  },
+  "MainArm64Build404": {
+    "Passed": true,
+    "KernelObjects": 20,
+    "Linked": true,
+    "HeaderImportChecksPassed": true,
+    "ElapsedMs": 16455,
+    "NativeAudioExecuted": false,
+    "Installed": false
+  },
+  "OriginalAbiChecks404": {
+    "InstructionSites": 9,
+    "ReturnBits": 32,
+    "ResultSemantics": "Untagged word; it is not NTSTATUS or graph readiness",
+    "CompileTimeWidthAndSignednessChecksPassed": true
+  },
+  "OriginalGetter403": {
+    "InstructionWords": 129,
+    "InstructionGaps": 0,
+    "ReadinessPredicateQualified": false,
+    "CoreExecutionObserved": false
+  },
+  "Forum": {
+    "PublicQuestionLinks": 3408,
+    "PublicTopicLinks": 288,
+    "SelectedPublicPages": 3,
+    "AnswerBodiesRead": 0,
+    "AuthenticatedTopicsRead": 0,
+    "OwnerContractVerified": false,
+    "SelectedQuestionUrls": [
+      "https://mysupport.qualcomm.com/supportforums/s/question/0D5dK00000XdeIjSAJ/i-previously-raised-a-support-request-regarding-the-possibility-of-developing-an-elite-capi-v2-module-with-two-input-ports-and-one-output-port-however-the-request-was-closed-before-i-could-get-further-clarification",
+      "https://mysupport.qualcomm.com/supportforums/s/question/0D5dK00000C3hd1SAB/no-reserved-dma-memory-for-fastrpc",
+      "https://mysupport.qualcomm.com/supportforums/s/question/0D5dK000006W2blSAC/are-there-any-guide-documents-or-learning-example-for-porting-third-algorithm-library-on-adsp-through-audioreach-"
+    ],
+    "AuthorAndDate": "Not retrieved; sitemap URLs are discovery only",
+    "TechnicalSolution": "Not read or verified"
+  },
+  "ExternalComparison": {
+    "Fold3Head": "8e086be7148a27dd10243db445df6d1aae5c292e",
+    "NewAudioFiles": 0,
+    "X1EAudioReachOwnerContractApplicableToNabu": false
+  },
+  "BlockingDependency": "Supported independently owned Windows Qualcomm frontend acquisition, physical D0/SSR, PCM/DMA ownership and complete remote reply/callback/cancel retirement; original resource-load proof remains required",
+  "NativeBackendEnabled": false,
+  "NewAudioDeviceTests": 0,
+  "NewWindowsAcceptedPcmFrames": 0,
+  "MiSoundResourceLoads": 0,
+  "GenuineAdspAck": 0,
+  "DspProcessedPcmFrames": 0,
+  "MiSoundPathPlayback": 0,
+  "HistoricalWindowsAcceptance": {
+    "Frames2880AndRecovery960": "Windows only; not DSP or acoustic proof"
+  },
+  "AudioConfigurationChanged": false,
+  "FactoryCalibrationChanged": false,
+  "AmplifierProtectionChanged": false,
+  "EndpointRecreated": false,
+  "Rebooted": false,
+  "ExternalContactsOrMessages": 0,
+  "PublicReleases": 0
+}
