@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 105 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 106 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — Native IFR replay completed on Nabu</summary>
+
+## Latest result · 7 December 2026 · Native IFR replay completed on Nabu
+
+- ✅ **The native capture barrier was removed:** the required C: reserve was restored through verified compression of bundled runtime files, preserving contents and paths. One IFR replay then completed through standard Windows elevation, with no UAC/group/ACL changes. The observer exited successfully and its owned trace session closed; the saved ETL is **32 KiB**.
+- ✅ **ARM64 code and real trace data:** a new offline raw ETW reader was built with EWDK ARM64 (**1 diagnostic object**, Control Flow Guard). It exported all **188 records with no loss**. There are 174 records with message GUIDs present in the pinned QCADCM image, 9 with a GUID present in WppRecorder, and 5 trace metadata records. These are Windows driver logs; they are not proof of DSP processing.
+- ⏳ **The next blocker is now concrete:** this snapshot contains **0 APR message-GUID records and 0 full basic-response candidates**. New captured QCADCM status records need source/schema qualification. The supported per-client D0, own DMA/MDL or copy-submit, and callback/remote-DMA/cancel/SSR contract is still missing. Native DSP backend remains disabled.
+- ❌ **MiSound hardware counters remain 0 / 0 / 0 / 0:** original resource loads, genuine DSP ACK, DSP-processed PCM frames and playback through MiSound. No PCM/resource/DSP command was sent and no new playback/acoustic test ran. The main driver is unchanged; its last ARM64 build remains **Cycle319, 17 objects**. Factory calibration/protection are preserved; source/builds stay private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-ifr-replay-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — New WaveRT capture candidate checked</summary>
