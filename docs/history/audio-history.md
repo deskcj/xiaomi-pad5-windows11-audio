@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 120 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 121 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Real effects query; stale EffectPack owner identified</summary>
+
+## Latest result · 8 December 2026 · Real Windows effects query passed; stale EffectPack owner identified
+
+- ✅ **New code and ARM64:** two private project files changed. A new read-only probe inspects endpoint properties and component ownership; the existing OEM tool now queries the published `IAudioEffectsManager` on its own shared stream. Three new EWDK ARM64 objects built successfully. No new kernel or observer-DLL build; no unchanged HOST suites replayed.
+- ✅ **Checked on the tablet:** the effects-manager service and enumeration returned success and one enabled **speaker-protection** effect, identified against the Windows SDK. The stream was initialized and closed normally, without starting playback or submitting PCM. Complete FX-tree and catalog snapshots matched before/after. This is a Windows interface result, not MiSound execution or an acoustic test.
+- ✅ **Specific registration blocker found:** the EffectPack index points to a root component that ConfigMgr cannot locate. A different, live QCAUD sibling exists, so a matching catalog declaration alone does not prove that the effective configuration uses it. Settings shows **Device Default Effects**; last-selection metadata is not a current-pack getter.
+- ⏳ **Next:** qualify the supported component/index registration and configuration update path, preserving Dolby and speaker protection. Current observer delivery to AudioDG and the original MiSound module/resource command path remain unconfirmed. No effects toggles, endpoint recreation, driver replacement or reboot were used. Dolby/stereo/rotation/calibration regressions were **not measured**.
+- ❌ **Original MiSound hardware remains 0 / 0 / 0 / 0:** resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound-path playback. Original module instances and four-speaker MiSound also remain **0**. Native backend disabled; releases **0**. Sources, builds and proprietary resources remain private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-effects-owner-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Reversible Windows stream probes passed; AudioDG observer still unconfirmed</summary>
