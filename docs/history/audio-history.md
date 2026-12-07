@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 99 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 100 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — APR prototype and memory ownership</summary>
+
+## Latest result · 7 December 2026 · APR prototype and memory ownership
+
+- ✅ **New alternative reviewed:** five files from a Windows APR/ASM capture prototype for Galaxy Z Fold3 match pinned Git blobs. [Source and its reported limits](https://github.com/agcarbajo/Port-Windows-11-Galaxy-Z-Fold3/blob/6a5beaa032e2fef9c5db3442ae09a9025686157f/research/audio.md)
+- ✅ **A concrete completion limit found:** the source stops publishing ASM read completions when its 64-record receive journal fills. This software boundary means the reported capture stall does not by itself prove that the DSP stopped replying. This is source analysis of another project, with no Nabu hardware result.
+- ⏳ **Own WaveRT → ADSP remains blocked:** the candidate uses a physical buffer address with platform-specific SMMU encoding. It does not establish Nabu's supported independent D0, DMA import, partial-error recovery or remote-DMA/callback/cancel/SSR retirement. GLINK channel closure supplies no independent memory fence. The matching Windows OEM owner contract is still needed.
+- ❌ **No main-driver or hardware progress:** MiSound resource loads **0**, genuine DSP ACK **0**, DSP PCM frames **0**, MiSound playback **0**. Main code unchanged; last EWDK ARM64 build **Cycle319, 17 objects**. No new build, DSP command, driver installation or tablet audio test. Native backend disabled; four-CS35L41 factory calibration/protection retained. Source/builds private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-apr-candidate-ownership-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-06 — OEM AudioTest client and missing target</summary>
