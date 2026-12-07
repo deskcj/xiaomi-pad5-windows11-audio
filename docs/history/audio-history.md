@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 106 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 107 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — First OEM Windows PCM copy-submit verified</summary>
+
+## Latest result · 7 December 2026 · First OEM Windows PCM copy-submit verified
+
+- ✅ **Real Nabu test:** the standard Windows render path through QCAUD accepted three silent packets, **2,880 Windows PCM frames** in total (48 kHz, 16-bit, stereo L/R). Padding drained and cleanup succeeded; volume was unchanged. The observed device power snapshot changed to D0 during the stream. This establishes an OEM copy boundary, not an independent physical D0/DMA lease.
+- ✅ **Live transport evidence:** a bounded capture exported **467 records, including 179 APR records, with no loss**. There are 35 correlated request/header/Windows-completion pairs. GLINK and packet-log snapshots were also decoded; none supplied the full APR reply needed to qualify a DSP ACK.
+- ✅ **Local code and ARM64:** the OEM copy client and read-only module diagnostics were built with EWDK ARM64 (**1 tool object**); **33 HOST checks passed**. The endpoint module query succeeded with **0 modules**; the initialized pin's module service returned **E_NOINTERFACE**. No module commands were sent.
+- ⏳ **Next dependency:** obtain a supported OEM control path for original MiSound resources and complete ADSP replies, with D0/DMA/coherency and callback/cancel/SSR ownership. The custom kernel backend remains disabled. Main-driver code is unchanged; its last ARM64 build is **Cycle319, 17 objects**.
+- ❌ **MiSound hardware counters remain 0 / 0 / 0 / 0:** original resource loads, genuine DSP ACK, DSP-processed PCM and MiSound-path playback. Accepted Windows frames are not counted as DSP frames. The silent tests provide no acoustic confirmation. Factory calibration/protection and Dolby configuration were not changed; source/builds remain private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-oem-copy-submit-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — Native IFR replay completed on Nabu</summary>
