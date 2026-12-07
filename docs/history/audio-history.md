@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 100 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 101 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-07 — Windows IFR diagnostic</summary>
+
+## Latest result · 7 December 2026 · Windows IFR diagnostic
+
+- ✅ **Local code and ARM64 build:** a separate user-mode IFR observer was implemented using Microsoft's [GetIfr method](https://github.com/microsoft/Windows-Driver-Frameworks/blob/b6191d9543441329154da32f7ab9bdd97228dd3c/Tools/GetIfr.ps1). EWDK ARM64 build passed: **1 diagnostic object**, with Control Flow Guard. It creates an isolated, bounded trace and retains its process if its own session cannot be closed.
+- ✅ **Native Windows metadata checked:** the correct QCADCM ETW controller was queried on Nabu and returned **status 0**. WPP message GUID and controller GUID are now distinguished. This confirms telemetry metadata access; it grants no D0/DMA ownership and proves no DSP ACK.
+- ⏳ **IFR collection blocked by its safety gate:** the capture preflight stopped before creating a trace because C: had less than the required **1 GiB** reserve; the last snapshot showed about **889 MiB**. Capture was not retried with lowered limits. The new string-only decoder also found no usable formatted text in the retained Nabu event arguments. No DSP status was recovered.
+- ❌ **Original MiSound hardware unchanged:** resource loads **0**, genuine DSP ACK **0**, DSP PCM frames **0**, MiSound playback **0**. Main-driver code unchanged; last main EWDK build **Cycle319, 17 objects**. No PCM transmission, driver install or new audio test. Native backend disabled; four-CS35L41 factory calibration/protection retained. Sources/builds private; releases **0**.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-ifr-diagnostic-2026-12-07.json)
+
+</details>
 
 <details>
 <summary>2026-12-07 — APR prototype and memory ownership</summary>
