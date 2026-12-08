@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 126 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 127 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Speaker pull owner correlated</summary>
+
+## Latest result · 8 December 2026 · Actual speaker pull path identified; ADSP execution still unconfirmed
+
+- ✅ **New practical result on Nabu:** the updated ARM64 inspector reads the device parameter key of the verified QCAUD owner. DEFAULT uses **LowLatencyPullMode**, RAW uses **UltraLowLatencyWithDevicePPPullMode**; both profiles match **48 kHz, two channels, 16 significant/word bits and L/R**. The new inventory passed in63ms; no stream or buffer was created.
+- ✅ **Private implementation/build:** two tool files changed locally; one EWDK ARM64 build and18 new parser/profile checks passed. OEM file analysis correlates those installed profiles with the same speaker stream class and its retained PortCls memory owner. Its buffer descriptor setup/clear are local MDL operations; **they are not ASM OPEN/CLOSE or DSP ACK**. Kernel406 and observer DLL412 were not rebuilt.
+- ⏳ **Current blocker:** follow the actual stream state transition to the first remote PCM/position-buffer handoff, physical D0, ASM results and callback/DMA retirement. Actual buffer GET and state SET remain blocked, native backend disabled. FX/catalog and Dolby service state/configuration matched; Dolby was already stopped before this inspection. Active Dolby, acoustic playback, rotation and calibration regression were not tested.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound also remain0. Source, builds, firmware, raw analysis and factory resources stay private; releases0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-speaker-pull-owner-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Owned STOP-pin WaveRT support verified</summary>
