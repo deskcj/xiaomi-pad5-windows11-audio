@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 137 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 138 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Independent APR route and private source preparation</summary>
+
+## Latest result · 8 December 2026 · Independent APR route found; no original MiSound hardware execution yet
+
+- ✅ **New firmware evidence (439):** the original ADSP firmware contains a separate `apr_apps2` reply route. This gives a concrete candidate for an independent client without borrowing the working OEM audio channel. Firmware routing does not prove Windows channel admission or an allocated client identity.
+- ✅ **Private main-driver change (441):** added preparation of the original in-band topology packet for the alternate reply domain; existing OEM packet bytes are preserved. A full **EWDK ARM64 build (20 kernel objects)** and **49 new HOST packet assertions** passed. No native sender was enabled and no packet was sent to ADSP.
+- ⏳ **Current blocker:** the real Windows transport owner must provide a client power hold and complete TX/RX/cancel/SSR callback retirement. Investigation (440) found transport delegates but has not qualified this contract. The next hardware step is a verified no-DMA core readiness query, before topology/resource changes or PCM.
+- ❌ **Original MiSound remains 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM frames / MiSound playback. Module instances and four-speaker MiSound playback also remain 0. **No new tablet playback test or installation occurred in 439–441.** Existing Dolby and factory calibration were not changed. Sources/builds remain private; public releases 0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-misound-topology-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — MiSound topology payload and actual HOST catalog</summary>
