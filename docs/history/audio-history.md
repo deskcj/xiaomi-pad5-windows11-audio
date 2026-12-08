@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 131 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 132 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Media offload PCM format and duration limits</summary>
+
+## Latest result · 8 December 2026 · Media Offload accepts stereo PCM16 and a 5ms–2s buffer range
+
+- ✅ **Measured on Nabu:** the new ARM64 UWP probe successfully set Media offload properties, confirmed exact **48kHz / stereo L/R /16 significant and word bits**, and queried event-driven buffer limits of **5ms minimum,2s maximum**. All three Windows API results were success. These are supported format and duration limits, not allocated DMA buffers or processed DSP frames.
+- ✅ **Actual code and build:** extended the existing private UWP prototype; two project tool sources and two local runners changed. One changed EWDK ARM64 UWP package build passed. The previous capability query was not replayed. No audio initialization, PCM buffer acquisition, stream start or private OEM command occurred.
+- ✅ **Result retained despite a reporting error:** the app saved a successful receipt. Its Python runner misdeclared the void COM cleanup function as returning HRESULT; the declaration was corrected and the existing receipt recovered without relaunching. Current FX/catalog hashes match the last saved428 snapshot; a direct429 before/after snapshot was not retained. Active Dolby/acoustics/LR/rotation/calibration regressions were not retested.
+- ⏳ **Concrete next memory blocker:** matching OEM file analysis identifies an offload allocation call into private provider memory binding, followed by a success return that does not propagate the binding result. Complete ownership, allocation-error cleanup, physical D0 and callback/DMA retirement remain unproved. Next: trace that exact provider command and establish its supported owner contract before Initialize or the first silent PCM buffer.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resources loaded / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. A Windows activation callback is not DSP ACK. Main kernel406 and observer412 unchanged; native backend disabled; releases0. Sources and binaries remain private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-offload-format-limits-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — UWP offload admitted for Media and Movie</summary>
