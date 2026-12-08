@@ -2,7 +2,23 @@
 
 [← Current status](../../README.md)
 
-All 128 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 129 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Real AudioEngine and unavailable Windows offload</summary>
+
+## Latest result · 8 December 2026 · Hardware-engine flag confirmed; offload resource eligibility unresolved
+
+- ✅ **Measured on Nabu:** the real OEM AudioEngine exposes Host0/Offload1/Loopback2. A new supported property-store read confirms **hardware-engine capability enabled, with no explicit local endpoint veto** (78ms). Nevertheless the earlier Windows offload query returned false for Media/Movie/Other.
+- ✅ **Concrete implementation:** extended the existing private inspector with documented offload, AudioEngine-descriptor and endpoint-property reads. Across424/425, two tool source files changed; **four EWDK ARM64 tool builds and29 unique new HOST checks** passed. The latest step adds one build and9 checks. Main kernel406 and observer DLL412 remain unchanged; source and binaries remain private.
+- ⏳ **Denial narrowed:** matching Windows file analysis locates AudioSrv's process/resource/category eligibility checks before hardware offload is accepted. The exact rule denying this client remains unconfirmed. A capability failure is not an ADSP rejection or DSP ACK. Next: identify the rejecting resource permission through a supported diagnostic path, then qualify PCM ownership and lifetime.
+- ⏳ **Memory safety still blocks the independent buffer:** complete OEM allocation-error cleanup, physical D0, DMA mapping and callback retirement are not proved. No buffer GET, ACQUIRE/RUN, PCM submission, MiSound upload or DSP command was attempted.
+- ✅ **Configuration preserved:** complete FX/catalog trees and Dolby service configuration/state matched. Dolby was already stopped; active Dolby, acoustic playback, stereo/rotation and calibration regressions were not measured. No installation, restart or policy change occurred.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resources loaded / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0; native backend disabled; releases0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-offload-policy-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Real AudioEngine and unavailable Windows offload</summary>
