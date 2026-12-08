@@ -1,14 +1,25 @@
 {
-  "Checkpoint": 441,
+  "OriginalReadinessRequestImplemented": true,
+  "ReadinessHasNoPayload": true,
+  "OriginalWindowsRequestAndStateReplyHandlerProven": true,
+  "OriginalStateHandlerUsesSharedEvents": true,
+  "OwnCorrelatedCoreResponseProven": false,
+  "CoreReadinessQueried": false,
+  "ActualLpassQosBindingProven": true,
+  "LpassQosSlots18_20_28AreNoop": true,
+  "LpassQosProvidesD0Hold": false,
+  "Checkpoint": 443,
   "IncludedPrivateCheckpoints": [
     439,
     440,
-    441
+    441,
+    442,
+    443
   ],
   "Date": "2026-12-08",
   "KernelObjects": 20,
-  "MainBuildElapsedMs": 10267.99999998184,
-  "NewHostAssertions": 49,
+  "MainBuildElapsedMs": 9515.999999974156,
+  "NewHostAssertions": 80,
   "NewArm64CodecTestObjects": 5,
   "OriginalFirmwareRoutingProved": true,
   "AlternateSourcePreparationImplemented": true,
@@ -17,7 +28,7 @@
   "NativeChannelAdmissionProven": false,
   "IndependentD0Proven": false,
   "CompleteCallbackRetirementProven": false,
-  "CorePacketBytes": 80,
+  "CorePacketBytes": 20,
   "CorePacketDmaAddresses": 0,
   "NativeBackendEnabled": false,
   "NewKernelInstalled": false,
@@ -48,5 +59,5 @@
   "Releases": 0,
   "SourcesPublished": false,
   "BinariesPublished": false,
-  "NextStep": "Qualify the real Windows SMEM/GLINK transport-specific power and TX/RX/final callback retirement owner for a separate apps2/domain7 client, then the smallest original no-DMA CORE request. Do not infer ownership from source-address preparation or QoS status."
+  "NextStep": "Qualify the independent Windows SMEM/lpass client power and complete TX/RX/local-close/SSR retirement owner for apr_apps2/domain7; QoS delegates are proven no-op and cannot supply that dependency. Trace independent readiness reply header and token echo in original firmware before implementing a receiver. No native channel open/send or backend enable before the contract is proved."
 }

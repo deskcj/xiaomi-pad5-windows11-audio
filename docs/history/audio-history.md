@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 138 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 139 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Original core readiness packet and actual SMEM limitation</summary>
+
+## Latest result · 8 December 2026 · Original 20-byte ADSP readiness request implemented; hardware exchange still blocked
+
+- ✅ **Private main-driver change (443):** implemented the original Windows **20-byte core readiness request**, without a payload or DMA mapping, for a caller-owned source/token. The previously found separate `apr_apps2` firmware route remains the candidate. **EWDK ARM64: 20 kernel objects built; 80 new HOST packet/bounds checks passed.** No response or DSP ACK was simulated.
+- ✅ **Concrete blocker identified (442):** the actual SMEM/lpass QoS delegates are empty operations; successful QoS does not hold D0. The original Windows readiness handler uses shared OEM events, which cannot qualify our client's correlated response or callback retirement.
+- ⏳ **Next:** qualify an independent transport owner's power and full TX/RX/cancel/SSR lifetime, and verify the independent core reply header/token. Then send this minimal read-only request before topology/resource loading or PCM. Firmware routing and packet compilation alone do not establish Windows admission.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM frames / MiSound playback. Module instances and four-speaker MiSound playback also 0. **No new tablet exchange, playback test or installation in 439–443.** Native backend disabled; existing Dolby and factory calibration unchanged. Source/builds private; public releases 0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-misound-topology-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Independent APR route and private source preparation</summary>
