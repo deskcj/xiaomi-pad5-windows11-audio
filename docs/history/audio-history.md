@@ -2,7 +2,36 @@
 
 [← Current status](../../README.md)
 
-All 135 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 137 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — MiSound topology payload and actual HOST catalog</summary>
+
+## Latest result · 8 December 2026 · MiSound topology payload implemented; ADSP loading remains blocked
+
+- ✅ **New tablet findings retained (435–436):** the actual Windows profile selects a stock topology. Its loaded HOST ACDB catalog contains **49 topologies /3300 bytes**, without the original MiSound topology or its module records. Both read-only helpers completed and retired; FX/catalog and audio service state were preserved. This was not a DSP registration query.
+- ✅ **Private main-driver code changed (437):** implemented an **80-byte in-band registration packet** containing the exact original factory topology. It carries no DMA address or mapping handle. A full EWDK ARM64 kernel build (**20 objects**) and new file/packet checks passed; original factory files were unchanged. These are HOST results, with no hardware registration attempt.
+- ⏳ **Next dependency:** a supported Windows AVCS/core client with real D0, request ownership, complete correlated DSP replies and safe callback/cancel/SSR retirement. The original Android header permits in-band registration; its execution through the Windows provider is unconfirmed. An internal OEM sender is not an independent client contract.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine successful MiSound DSP ACK / DSP-processed PCM / MiSound playback. Original module instances and four-speaker MiSound remain0. No new437 tablet audio or acoustic test; native backend disabled. Source/builds remain private; public releases0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-misound-topology-status-2026-12-08.json)
+
+</details>
+
+<details>
+<summary>2026-12-08 — Latest result · 8 December 2026 · Actual speaker pull path identified; ADSP execution still unconfirmed · retained displayed version</summary>
+
+## Latest result · 8 December 2026 · Actual speaker pull path identified; ADSP execution still unconfirmed
+
+- ✅ **New practical result on Nabu:** the updated ARM64 inspector reads the device parameter key of the verified QCAUD owner. DEFAULT uses **LowLatencyPullMode**, RAW uses **UltraLowLatencyWithDevicePPPullMode**; both profiles match **48 kHz, two channels, 16 significant/word bits and L/R**. The new inventory passed in63ms; no stream or buffer was created.
+- ✅ **Private implementation/build:** two tool files changed locally; one EWDK ARM64 build and18 new parser/profile checks passed. OEM file analysis correlates those installed profiles with the same speaker stream class and its retained PortCls memory owner. Its buffer descriptor setup/clear are local MDL operations; **they are not ASM OPEN/CLOSE or DSP ACK**. Kernel406 and observer DLL412 were not rebuilt.
+- ⏳ **Current blocker:** prove physical D0, the actual provider mapping/completion contract, genuine ASM results and callback/DMA retirement through the now-located stream handoff. Actual buffer GET and state SET remain blocked, native backend disabled. FX/catalog and Dolby service state/configuration matched; Dolby was already stopped before this inspection. Active Dolby, acoustic playback, rotation and calibration regression were not tested.
+- ✅ **Further file qualification423:** located the actual ACQUIRE worker and first provider handoff of both PCM and position descriptors. The outer STOP/CLOSE path can discard an internal close error. Therefore a successful KS STOP is **not an independent DMA/callback retirement fence**. This finding is file analysis only; no new state transition, device command, build or hardware test was performed423.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound also remain0. Source, builds, firmware, raw analysis and factory resources stay private; releases0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-speaker-pull-owner-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — OEM Offload graph and original MiSound control dependency</summary>
