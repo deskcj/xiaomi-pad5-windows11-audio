@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 132 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 133 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Offload mapping ownership and retirement boundary</summary>
+
+## Latest result · 8 December 2026 · Offload reaches ASM memory binding; safe ownership is still unresolved
+
+- ✅ **Concrete route established:** the admitted OEM Offload stream uses the existing QCADCM/ASM shared-memory mapping path. Its expected map response and returned memory handle are identified in the matching OEM files. This is verified file analysis; no request or DSP response was obtained on hardware.
+- ✅ **Retirement blocker narrowed:** the actual Offload CLOSE drops internal provider errors. Its final cleanup frees notification-list nodes under a spinlock; that function supplies no independent callback/DMA retirement wait. It cannot qualify buffer reclamation. The finding does not prove a runtime crash or rule out external serialization.
+- ✅ **New alternative checked:** reviewed 10 newer [QcomAudio commits](https://github.com/SharkyWoA/QcomAudio/compare/da417b121c3d581faacd46078cc011949765397b...7057c8fbf509ecee7ebf5c68aa9eae362eea5c66) and verified two exact source blobs locally. The updated SM8550/AudioReach path still uses manual SMMU identity bypass and ignores selected shutdown failures/timeouts. It supplies no supported Nabu D0/MDL ownership grant and was not integrated or executed.
+- ⏳ **Next dependency:** a supported owner-side D0/PMDL contract that retains partial-failure mappings and independently confirms ASM CLOSE plus callback/DMA retirement. The previously measured **48kHz stereo PCM16, 5ms–2s Offload limits** remain valid; they were not repeated and do not authorize PCM submission.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain 0. This step changed four local analysis tools, with **no main-driver change, new ARM64 build or hardware/audio test**. Kernel406/observer412 retained; native backend disabled; releases0; code/binaries private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-offload-ownership-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Media offload PCM format and duration limits</summary>
