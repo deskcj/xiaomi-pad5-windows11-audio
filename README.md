@@ -19,6 +19,24 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
+## Latest result · 8 December 2026 · Actual Windows GLINK owner verified; independent MiSound exchange still blocked
+
+- ✅ **New tablet evidence (447):** the actual transport owner is the **Qualcomm Shared Memory Port Device / QCOM058D**, served by running **qcGLINK**. Its standard Windows power data reports **most recent state D0**. This is a read-only owner/state snapshot, not a D0 reference held by our client or an ADSP ACK.
+- ✅ **New code finding:** the provider has a real conditional startup `WdfDeviceStopIdle` call on its own device. Its return is not checked at that call site, and no client-owned power grant is returned. This is distinct from the previously confirmed no-op QoS delegates.
+- ✅ **Private code baseline 446 retained:** bounded copying of the original internal 36-byte readiness event; **20 EWDK ARM64 kernel objects and 177 new HOST checks passed**. No unchanged build/audio test was repeated in 447. Internal framing does not qualify the final Windows wire view.
+- ⏳ **Exact blocker:** a supported client power reference and complete TX/RX/local-close/SSR retirement contract for this actual provider, plus its native packet view. The prepared 20-byte query remains unsent; native backend disabled.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP PCM / MiSound playback. Module instances and four-speaker MiSound also 0. No DSP/audio request or new playback test. Existing Dolby, calibration and amplifier protection preserved; source/builds private; public releases 0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-topology-status-2026-12-08.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-08 — Original internal reply layout and bounded private decoder</summary>
+
 ## Latest result · 8 December 2026 · Original internal core reply decoded; native ADSP exchange remains blocked
 
 - ✅ **New original-firmware evidence (445):** the readiness reply is internally a **36-byte APR event with a 32-byte header and 4-byte state**. It preserves the request token and client address. This is a decoded internal layout; its final Windows GLINK wire view is not yet qualified.
@@ -27,11 +45,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM / MiSound playback. Module instances and four-speaker MiSound playback also 0. No new tablet exchange or playback test; native backend disabled. Existing Dolby, factory resources and amplifier protection unchanged. Source/builds private; public releases 0.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-topology-status-2026-12-08.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-08 — Original core readiness request and actual SMEM limitation</summary>
@@ -165,22 +180,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. Native backend disabled; releases0. Source, binaries and the test package stay private.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-uwp-offload-status-2026-12-08.json)
-
-</details>
-
-<details>
-<summary>2026-12-08 — Hardware-engine flag and resource eligibility</summary>
-
-## Latest result · 8 December 2026 · Hardware-engine flag confirmed; offload resource eligibility unresolved
-
-- ✅ **Measured on Nabu:** the real OEM AudioEngine exposes Host0/Offload1/Loopback2. A new supported property-store read confirms **hardware-engine capability enabled, with no explicit local endpoint veto** (78ms). Nevertheless the earlier Windows offload query returned false for Media/Movie/Other.
-- ✅ **Concrete implementation:** extended the existing private inspector with documented offload, AudioEngine-descriptor and endpoint-property reads. Across424/425, two tool source files changed; **four EWDK ARM64 tool builds and29 unique new HOST checks** passed. The latest step adds one build and9 checks. Main kernel406 and observer DLL412 remain unchanged; source and binaries remain private.
-- ⏳ **Denial narrowed:** matching Windows file analysis locates AudioSrv's process/resource/category eligibility checks before hardware offload is accepted. The exact rule denying this client remains unconfirmed. A capability failure is not an ADSP rejection or DSP ACK. Next: identify the rejecting resource permission through a supported diagnostic path, then qualify PCM ownership and lifetime.
-- ⏳ **Memory safety still blocks the independent buffer:** complete OEM allocation-error cleanup, physical D0, DMA mapping and callback retirement are not proved. No buffer GET, ACQUIRE/RUN, PCM submission, MiSound upload or DSP command was attempted.
-- ✅ **Configuration preserved:** complete FX/catalog trees and Dolby service configuration/state matched. Dolby was already stopped; active Dolby, acoustic playback, stereo/rotation and calibration regressions were not measured. No installation, restart or policy change occurred.
-- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resources loaded / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0; native backend disabled; releases0.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-offload-policy-status-2026-12-08.json)
 
 </details>
 

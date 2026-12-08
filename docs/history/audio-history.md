@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 140 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 141 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Actual Windows GLINK owner and startup power scope</summary>
+
+## Latest result · 8 December 2026 · Actual Windows GLINK owner verified; independent MiSound exchange still blocked
+
+- ✅ **New tablet evidence (447):** the actual transport owner is the **Qualcomm Shared Memory Port Device / QCOM058D**, served by running **qcGLINK**. Its standard Windows power data reports **most recent state D0**. This is a read-only owner/state snapshot, not a D0 reference held by our client or an ADSP ACK.
+- ✅ **New code finding:** the provider has a real conditional startup `WdfDeviceStopIdle` call on its own device. Its return is not checked at that call site, and no client-owned power grant is returned. This is distinct from the previously confirmed no-op QoS delegates.
+- ✅ **Private code baseline 446 retained:** bounded copying of the original internal 36-byte readiness event; **20 EWDK ARM64 kernel objects and 177 new HOST checks passed**. No unchanged build/audio test was repeated in 447. Internal framing does not qualify the final Windows wire view.
+- ⏳ **Exact blocker:** a supported client power reference and complete TX/RX/local-close/SSR retirement contract for this actual provider, plus its native packet view. The prepared 20-byte query remains unsent; native backend disabled.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP PCM / MiSound playback. Module instances and four-speaker MiSound also 0. No DSP/audio request or new playback test. Existing Dolby, calibration and amplifier protection preserved; source/builds private; public releases 0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-misound-topology-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Original internal reply layout and bounded private decoder</summary>
