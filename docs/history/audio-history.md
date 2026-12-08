@@ -2,7 +2,23 @@
 
 [← Current status](../../README.md)
 
-All 129 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 130 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — UWP offload prototype and Windows deployment blocker</summary>
+
+## Latest result · 8 December 2026 · ARM64 UWP offload probe built; Windows deployment blocks the hardware check
+
+- ✅ **Concrete code:** four private source files changed. Two EWDK ARM64 inspector builds and one fully validated ARM64 UWP probe package passed. The UWP probe uses the supported audio-client activation callback and asks about offload capabilities; it contains no audio initialization, buffer acquisition, playback or DSP command.
+- ✅ **New measurements on Nabu:** the desktop token check reports `backgroundMediaPlayback` present (125ms); documented `AppCapability.CheckAccess` returns Allowed (156ms). FX/catalog trees matched after both measurements. These are Windows permission results, not ADSP evidence.
+- ✅ **Useful path correction:** [Microsoft's offload architecture documentation](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/hardware-offloaded-audio-processing#application-impact) says desktop applications use the Host pin and cannot use hardware offload; UWP applications can opt in through WASAPI. A desktop Allowed capability therefore does not establish offload admission. The earlier Media/Movie/Other offload results remain false; they were not remeasured.
+- ⏳ **Current executable blocker:** the isolated UWP package validates and its signature verifies using an already trusted local signer. Windows rejects deployment with **0x80070005 before application startup**, from both local storage locations and through native Windows PowerShell. The UWP query has not run. Next: determine the AppX staging authorization failure without changing security policy, then execute the activation-only probe.
+- ⏳ **DSP integration still pending:** the independent physical D0, complete allocation-error cleanup, DMA ownership and callback retirement contract remains unqualified. Main kernel406 and observer DLL412 were not changed or rebuilt. No driver installation, endpoint change, trust-store change or reboot occurred. Active Dolby, acoustics, stereo/rotation and calibration were not retested.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. Native backend disabled; releases0. Source, binaries and the test package stay private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-uwp-offload-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Real AudioEngine and unavailable Windows offload</summary>

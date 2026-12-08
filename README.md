@@ -19,6 +19,25 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
+## Latest result · 8 December 2026 · ARM64 UWP offload probe built; Windows deployment blocks the hardware check
+
+- ✅ **Concrete code:** four private source files changed. Two EWDK ARM64 inspector builds and one fully validated ARM64 UWP probe package passed. The UWP probe uses the supported audio-client activation callback and asks about offload capabilities; it contains no audio initialization, buffer acquisition, playback or DSP command.
+- ✅ **New measurements on Nabu:** the desktop token check reports `backgroundMediaPlayback` present (125ms); documented `AppCapability.CheckAccess` returns Allowed (156ms). FX/catalog trees matched after both measurements. These are Windows permission results, not ADSP evidence.
+- ✅ **Useful path correction:** [Microsoft's offload architecture documentation](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/hardware-offloaded-audio-processing#application-impact) says desktop applications use the Host pin and cannot use hardware offload; UWP applications can opt in through WASAPI. A desktop Allowed capability therefore does not establish offload admission. The earlier Media/Movie/Other offload results remain false; they were not remeasured.
+- ⏳ **Current executable blocker:** the isolated UWP package validates and its signature verifies using an already trusted local signer. Windows rejects deployment with **0x80070005 before application startup**, from both local storage locations and through native Windows PowerShell. The UWP query has not run. Next: determine the AppX staging authorization failure without changing security policy, then execute the activation-only probe.
+- ⏳ **DSP integration still pending:** the independent physical D0, complete allocation-error cleanup, DMA ownership and callback retirement contract remains unqualified. Main kernel406 and observer DLL412 were not changed or rebuilt. No driver installation, endpoint change, trust-store change or reboot occurred. Active Dolby, acoustics, stereo/rotation and calibration were not retested.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. Native backend disabled; releases0. Source, binaries and the test package stay private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-uwp-offload-status-2026-12-08.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-08 — Hardware-engine flag and resource eligibility</summary>
+
 ## Latest result · 8 December 2026 · Hardware-engine flag confirmed; offload resource eligibility unresolved
 
 - ✅ **Measured on Nabu:** the real OEM AudioEngine exposes Host0/Offload1/Loopback2. A new supported property-store read confirms **hardware-engine capability enabled, with no explicit local endpoint veto** (78ms). Nevertheless the earlier Windows offload query returned false for Media/Movie/Other.
@@ -29,11 +48,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound: 0 / 0 / 0 / 0** — resources loaded / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0; native backend disabled; releases0.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-offload-policy-status-2026-12-08.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-08 — Speaker pull owner and actual provider handoff</summary>
@@ -168,20 +184,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound hardware: 0 / 0 / 0 / 0** — original resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound-path playback. Original module instances and four-speaker MiSound also remain **0**. Native backend disabled; releases **0**. Sources, builds and proprietary resources remain private.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-observer-stream-probes-2026-12-08.json)
-
-</details>
-
-<details>
-<summary>2026-12-08 — Tablet catalog activation verified; observer binding corrected</summary>
-
-## Latest result · 8 December 2026 · Tablet catalog activation verified; observer binding corrected
-
-- ✅ **Real tablet result:** the isolated observer was activated through the existing project APO component catalog. Windows catalog registration, class creation, module-client interface and the exact retained DLL identity passed. References retired naturally; the complete catalog and endpoint FX baseline were restored. This is **HOST activation on the tablet**, with no AudioDG manager callback or DSP command.
-- ✅ **Concrete private code progress:** four project files now implement the observer's separate component association, atomic three-property SFX binding and guarded inverse, immutable file admission, and a one-stream observation probe. A measured filesystem API incompatibility was corrected. New EWDK ARM64 tools were built; **27 actual registry-transaction fixture checks and 6 binding-admission checks passed**. Main kernel406 and observer DLL408 remain the retained baselines.
-- ⏳ **Current integration blocker:** the live probe stopped before catalog/FX changes or PCM submission because an existing Windows audio session is active. It was left running. AudioSrv also caches effect-chain descriptors; a raw FX write does not establish selection of a new observer. Safe selection/refresh and actual AudioDG manager delivery remain unqualified. No reboot or forced process stop was used; production audio regressions were **not measured**.
-- ❌ **Original MiSound hardware: 0 / 0 / 0 / 0** — original resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound-path playback. Original module instances and four-speaker MiSound playback also remain **0**. Native backend stays disabled; releases **0**. All sources, binaries, symbols and proprietary resources remain private.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-observer-binding-2026-12-08.json)
 
 </details>
 
