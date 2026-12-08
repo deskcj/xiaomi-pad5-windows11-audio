@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 142 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 143 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Original APR QDI copy and raw wire route</summary>
+
+## Latest result · 8 December 2026 · Original APR wire route qualified; Windows client ownership remains blocked
+
+- ✅ **New original-code result (449):** identified the real ADSP-side `qc_apr` bridge and followed its complete packet copy into the GLINK route. The readiness reply keeps its **36-byte packet / 32-byte header** on that path. The shorter OEM callback view is produced later by Windows copying. This is source evidence; no new live DSP reply was obtained.
+- ✅ **Concrete private code retained (448):** separate bounded decoding for raw and OEM compact reply views, with request/address/token checks and owned state copying. **20 EWDK ARM64 kernel objects and 101 new HOST checks passed**, including guard-page boundaries. No unchanged build or test repeated in449. Sources and builds remain private.
+- ⏳ **Exact remaining blocker:** a supported independent Windows client must hold actual D0 and guarantee TX/RX/close/SSR callback retirement. QCADCM's control queue is not power managed; the ADSP-internal QDI bridge is not a Windows ownership API. The read-only query remains unsent and the native backend disabled.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM / MiSound playback. Module instances and four-speaker MiSound also0. Earlier Windows Offload acceptance of2,880 PCM frames remains Windows-only evidence. No new tablet audio test or changes to Dolby, calibration or amplifier protection. Public releases:0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-misound-topology-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — OEM response copy and bounded private decoder</summary>

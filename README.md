@@ -19,6 +19,23 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
+## Latest result · 8 December 2026 · Original APR wire route qualified; Windows client ownership remains blocked
+
+- ✅ **New original-code result (449):** identified the real ADSP-side `qc_apr` bridge and followed its complete packet copy into the GLINK route. The readiness reply keeps its **36-byte packet / 32-byte header** on that path. The shorter OEM callback view is produced later by Windows copying. This is source evidence; no new live DSP reply was obtained.
+- ✅ **Concrete private code retained (448):** separate bounded decoding for raw and OEM compact reply views, with request/address/token checks and owned state copying. **20 EWDK ARM64 kernel objects and 101 new HOST checks passed**, including guard-page boundaries. No unchanged build or test repeated in449. Sources and builds remain private.
+- ⏳ **Exact remaining blocker:** a supported independent Windows client must hold actual D0 and guarantee TX/RX/close/SSR callback retirement. QCADCM's control queue is not power managed; the ADSP-internal QDI bridge is not a Windows ownership API. The read-only query remains unsent and the native backend disabled.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM / MiSound playback. Module instances and four-speaker MiSound also0. Earlier Windows Offload acceptance of2,880 PCM frames remains Windows-only evidence. No new tablet audio test or changes to Dolby, calibration or amplifier protection. Public releases:0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-topology-status-2026-12-08.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-08 — OEM response copy and bounded private decoder</summary>
+
 ## Latest result · 8 December 2026 · OEM response copy explained and private ARM64 parser built
 
 - ✅ **Concrete private driver change (448):** the original OEM callback copies a shorter payload view while retaining the original packet length. Added a separate bounded decoder that distinguishes accessible storage from reported length and copies only the correlated raw state. **20 EWDK ARM64 kernel objects built; 101 new HOST checks passed**, including inaccessible-page boundaries. Source and build remain private.
@@ -27,11 +44,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM / MiSound playback. Module instances and four-speaker MiSound also 0. No new tablet audio test, driver installation or resource mutation in448; Dolby, factory calibration and amplifier protection were not changed. Public releases: 0.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-topology-status-2026-12-08.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-08 — Actual Windows GLINK owner and startup power scope</summary>
@@ -162,22 +176,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound: 0 / 0 / 0 / 0** — resources loaded / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. A Windows activation callback is not DSP ACK. Main kernel406 and observer412 unchanged; native backend disabled; releases0. Sources and binaries remain private.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-offload-format-limits-status-2026-12-08.json)
-
-</details>
-
-<details>
-<summary>2026-12-08 — UWP Media/Movie offload admission</summary>
-
-## Latest result · 8 December 2026 · UWP Offload admitted on Nabu for Media and Movie
-
-- ✅ **New tablet result:** the isolated ARM64 UWP prototype activated the real speaker audio client. `IsOffloadCapable` returned **true for Media and Movie, false for Other**. One genuine Windows activation callback arrived; the app exited naturally in938ms. FX/catalog trees matched before and after.
-- ✅ **The previous access barrier is removed:** the earlier desktop query returned false. The supported UWP context now admits offload capability. This proves Windows eligibility; an active ASM/ADM graph, DMA transfer and DSP execution have not yet been demonstrated.
-- ✅ **Concrete private work:** added package-reader and effective Temp-access diagnostics; three changed EWDK ARM64 inspector builds passed. The final file/token diagnostic and access probe passed. The existing427 UWP build was used without an unchanged rebuild. Its installed executable matched the qualified build. The local activation runner now checks installed bytes before launch.
-- ✅ **Preservation:** ordinary Windows administrative deployment resolved the package-access refusal while system Temp ACL, security policy, trust store and audio endpoint remained unchanged. No driver install, reboot, buffer request, stream start, private OEM call or DSP command occurred. Active Dolby, acoustics, L/R/rotation and calibration were not retested.
-- ⏳ **Next concrete step:** qualify Media offload properties and buffer geometry, then the actual OEM offload allocation/retirement path. Matching OEM file analysis shows LowLatencyRender uses a different native class from the previously blocked Host pull buffer. Ownership, physical D0, partial-allocation cleanup and callback retirement must be established before PCM.
-- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. The Windows activation callback is not a DSP ACK. Native backend disabled; releases0; source and binaries stay private.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-uwp-offload-admission-status-2026-12-08.json)
 
 </details>
 
