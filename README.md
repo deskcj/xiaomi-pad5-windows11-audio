@@ -12,13 +12,30 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
 - ✅ **Actual QCAUD parent verified:** the independent observer's HOST catalog activation passed. Parent-scoped creation recreated endpoint IDs and is now blocked; system AudioDG manager delivery remains unverified.
-- ✅ **Locally built candidate:** current private baseline Cycle446 includes the original no-DMA core readiness request and 20 EWDK ARM64 kernel objects. Real D0 and ADSP exchange remain unconfirmed.
+- ✅ **Locally built candidate:** current private baseline Cycle448 includes the original no-DMA core readiness request and 20 EWDK ARM64 kernel objects. Real D0 and ADSP exchange remain unconfirmed.
 - ✅ **OEM Windows PCM copy-submit verified:** 2,880 silent frames accepted through QCAUD; padding drained and cleanup succeeded. This does not prove DSP processing or acoustics.
 - ⏳ **Custom kernel DMA integration blocked:** no qualified independent D0/DMA/MDL/coherency and callback-retirement contract. Native backend remains disabled.
 - ❌ **Still unconfirmed:** original MiSound ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
+## Latest result · 8 December 2026 · OEM response copy explained and private ARM64 parser built
+
+- ✅ **Concrete private driver change (448):** the original OEM callback copies a shorter payload view while retaining the original packet length. Added a separate bounded decoder that distinguishes accessible storage from reported length and copies only the correlated raw state. **20 EWDK ARM64 kernel objects built; 101 new HOST checks passed**, including inaccessible-page boundaries. Source and build remain private.
+- ✅ **Power blocker narrowed:** the installed QCADCM control queue is explicitly **not power managed**. Sending an IOCTL there does not provide a client D0 reference. Official WDF rules also prohibit obtaining a framework handle from another driver's device object.
+- ⏳ **Where we are:** earlier managed Windows Offload tests accepted **2,880 PCM frames** and captured matching OEM/ADSP response headers. Full successful DSP status and original MiSound execution remain unconfirmed. The new decoder has not received a live OEM callback; the independent native backend remains disabled pending power/admission and full callback retirement.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM / MiSound playback. Module instances and four-speaker MiSound also 0. No new tablet audio test, driver installation or resource mutation in448; Dolby, factory calibration and amplifier protection were not changed. Public releases: 0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-topology-status-2026-12-08.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-08 — Actual Windows GLINK owner and startup power scope</summary>
+
 ## Latest result · 8 December 2026 · Actual Windows GLINK owner verified; independent MiSound exchange still blocked
 
 - ✅ **New tablet evidence (447):** the actual transport owner is the **Qualcomm Shared Memory Port Device / QCOM058D**, served by running **qcGLINK**. Its standard Windows power data reports **most recent state D0**. This is a read-only owner/state snapshot, not a D0 reference held by our client or an ADSP ACK.
@@ -28,11 +45,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP PCM / MiSound playback. Module instances and four-speaker MiSound also 0. No DSP/audio request or new playback test. Existing Dolby, calibration and amplifier protection preserved; source/builds private; public releases 0.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-topology-status-2026-12-08.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-08 — Original internal reply layout and bounded private decoder</summary>
@@ -164,22 +178,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. The Windows activation callback is not a DSP ACK. Native backend disabled; releases0; source and binaries stay private.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-uwp-offload-admission-status-2026-12-08.json)
-
-</details>
-
-<details>
-<summary>2026-12-08 — UWP prototype and deployment barrier</summary>
-
-## Latest result · 8 December 2026 · ARM64 UWP offload probe built; Windows deployment blocks the hardware check
-
-- ✅ **Concrete code:** four private source files changed. Two EWDK ARM64 inspector builds and one fully validated ARM64 UWP probe package passed. The UWP probe uses the supported audio-client activation callback and asks about offload capabilities; it contains no audio initialization, buffer acquisition, playback or DSP command.
-- ✅ **New measurements on Nabu:** the desktop token check reports `backgroundMediaPlayback` present (125ms); documented `AppCapability.CheckAccess` returns Allowed (156ms). FX/catalog trees matched after both measurements. These are Windows permission results, not ADSP evidence.
-- ✅ **Useful path correction:** [Microsoft's offload architecture documentation](https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/hardware-offloaded-audio-processing#application-impact) says desktop applications use the Host pin and cannot use hardware offload; UWP applications can opt in through WASAPI. A desktop Allowed capability therefore does not establish offload admission. The earlier Media/Movie/Other offload results remain false; they were not remeasured.
-- ⏳ **Current executable blocker:** the isolated UWP package validates and its signature verifies using an already trusted local signer. Windows rejects deployment with **0x80070005 before application startup**, from both local storage locations and through native Windows PowerShell. The UWP query has not run. Next: determine the AppX staging authorization failure without changing security policy, then execute the activation-only probe.
-- ⏳ **DSP integration still pending:** the independent physical D0, complete allocation-error cleanup, DMA ownership and callback retirement contract remains unqualified. Main kernel406 and observer DLL412 were not changed or rebuilt. No driver installation, endpoint change, trust-store change or reboot occurred. Active Dolby, acoustics, stereo/rotation and calibration were not retested.
-- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. Native backend disabled; releases0. Source, binaries and the test package stay private.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-uwp-offload-status-2026-12-08.json)
 
 </details>
 

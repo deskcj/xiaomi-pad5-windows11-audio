@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 141 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 142 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — OEM response copy and bounded private decoder</summary>
+
+## Latest result · 8 December 2026 · OEM response copy explained and private ARM64 parser built
+
+- ✅ **Concrete private driver change (448):** the original OEM callback copies a shorter payload view while retaining the original packet length. Added a separate bounded decoder that distinguishes accessible storage from reported length and copies only the correlated raw state. **20 EWDK ARM64 kernel objects built; 101 new HOST checks passed**, including inaccessible-page boundaries. Source and build remain private.
+- ✅ **Power blocker narrowed:** the installed QCADCM control queue is explicitly **not power managed**. Sending an IOCTL there does not provide a client D0 reference. Official WDF rules also prohibit obtaining a framework handle from another driver's device object.
+- ⏳ **Where we are:** earlier managed Windows Offload tests accepted **2,880 PCM frames** and captured matching OEM/ADSP response headers. Full successful DSP status and original MiSound execution remain unconfirmed. The new decoder has not received a live OEM callback; the independent native backend remains disabled pending power/admission and full callback retirement.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM / MiSound playback. Module instances and four-speaker MiSound also 0. No new tablet audio test, driver installation or resource mutation in448; Dolby, factory calibration and amplifier protection were not changed. Public releases: 0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-misound-topology-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Actual Windows GLINK owner and startup power scope</summary>
