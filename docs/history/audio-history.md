@@ -2,7 +2,23 @@
 
 [← Current status](../../README.md)
 
-All 127 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 128 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Real AudioEngine and unavailable Windows offload</summary>
+
+## Latest result · 8 December 2026 · Real AudioEngine confirmed; Windows offload unavailable
+
+- ✅ **New tablet evidence:** the actual OEM AudioEngine descriptor exposes **Host pin0, Offload pin1 and Loopback pin2**. The documented descriptor query passed in78ms. The installed offload profile includes stereo PCM48kHz/16bit/L/R.
+- ❌ **Windows offload currently unavailable:** `IAudioClient2::IsOffloadCapable` returned success with **false** for Media, Movie and Other (109ms). An OEM offload pin is present, but that does not establish an available Windows offload stream or a working DSP graph.
+- ✅ **Private implementation and ARM64:** added two documented discovery modes to the existing inspector. Two tool source files changed locally; three changed EWDK ARM64 tool builds and **20 unique new HOST checks** passed. Main kernel406 and observer DLL412 were not changed or rebuilt. No source or binary was published.
+- ⏳ **Concrete memory blocker:** matching Microsoft PortCls analysis shows that a failed buffer allocation receives no FreeAudioBuffer callback; complete OEM partial-allocation cleanup is not proven. The STOP-only buffer experiment remains blocked. Next: identify the Windows offload eligibility check that fails despite the real offload pin, then qualify a supported PCM route and its D0/memory/callback lifetime.
+- ✅ **Preservation measured:** complete FX/catalog trees and Dolby service configuration/state matched. Dolby was already stopped; active Dolby, acoustics, stereo/rotation and calibration regressions were not measured. No audio stream was initialized, PCM submitted, buffer obtained or state changed.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resources loaded / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0; native backend disabled; releases0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-engine-offload-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Speaker pull owner correlated</summary>

@@ -1,0 +1,64 @@
+{
+  "Checkpoint": 424,
+  "Date": "2026-12-08",
+  "Scope": "documented Windows/OEM metadata and matching file analysis only",
+  "RealAudioEngineDescriptor": {
+    "NodeId": 0,
+    "HostPin": 0,
+    "OffloadPin": 1,
+    "LoopbackPin": 2,
+    "TotalPins": 3,
+    "ElapsedMs": 78
+  },
+  "WindowsOffloadCategories": [
+    {
+      "Category": "Media",
+      "Status": 0,
+      "Capable": false
+    },
+    {
+      "Category": "Movie",
+      "Status": 0,
+      "Capable": false
+    },
+    {
+      "Category": "Other",
+      "Status": 0,
+      "Capable": false
+    }
+  ],
+  "WindowsOffloadQueryElapsedMs": 109,
+  "PrivateToolFilesChanged": 2,
+  "SuccessfulChangedArm64ToolBuilds": 3,
+  "UniqueNewHostChecks": 20,
+  "MainKernelBaseline": 406,
+  "ObserverDllBaseline": 412,
+  "MainKernelChanged": false,
+  "MainKernelRebuilt": false,
+  "FailedAllocationFreeCallbackPresent": false,
+  "CompletePartialAllocationCleanupProven": false,
+  "AudioClientInitializations": 0,
+  "AudioClientStarts": 0,
+  "BufferGets": 0,
+  "StateSetCalls": 0,
+  "ExplicitDspCommands": 0,
+  "PhysicalD0LeaseProven": false,
+  "IndependentDmaRetirementProven": false,
+  "NativeBackendEnabled": false,
+  "FxAndCatalogPreserved": true,
+  "DolbyServiceConfigAndStatePreserved": true,
+  "DolbyServiceStateBefore": "stopped",
+  "ActiveAudioRegressionMeasured": false,
+  "MiSoundResourcesLoaded": 0,
+  "MiSoundModuleInstances": 0,
+  "GenuineAdspAcks": 0,
+  "DspProcessedPcmFrames": 0,
+  "MiSoundPlayback": 0,
+  "FourSpeakerMiSoundPlayback": 0,
+  "Releases": 0,
+  "SourcesPublished": false,
+  "BinariesPublished": false,
+  "DeviceInstalled": false,
+  "Rebooted": false,
+  "NextStep": "Identify the Windows offload eligibility check that fails despite the actual offload pin. Qualify a supported PCM route with complete physical D0, allocation-error cleanup and remote DMA/callback lifetime before any buffer submission."
+}
