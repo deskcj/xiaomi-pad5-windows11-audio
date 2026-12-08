@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 123 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 124 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — No registered MEP owner; APO ownership identified</summary>
+
+## Latest result · 8 December 2026 · No registered MEP owner; existing APO ownership identified
+
+- ✅ **Private code and ARM64:** extended the discovery client to read all MEP records, including disabled ones, and present APO device/parent/service/package metadata. Fixed handling of the Windows empty-property type. Two changed ARM64 reader builds and one ARM64 HOST-fixture build passed; **19 checks** of the actual property parser passed. Main kernel406 and observer DLL412 were not rebuilt.
+- ✅ **Measured on Nabu:** **2 present APO devices**, **0 enabled MEP interfaces and 0 registered MEP interfaces**. The final reader exited normally in **156 ms**; complete FX-tree and catalog snapshots matched. No audio stream, PCM submission or effect-state write occurred.
+- ✅ **Owner limitation identified:** the installed Voice Clarity root component and the Dolby component under QCAUD both declare a null function driver. There is no disabled MEP record available to enable. This identifies the discovery gap; it does not prove a native ADSP command interface.
+- ⏳ **Next technical dependency:** qualify Windows chain composition and retain the actual OEM MFX/EFX and Dolby descriptors before adding observer SFX. The examined chain resolver invokes a function object; automatic preservation and a usable original MiSound module/resource command provider are still unproved. The non-applying registration candidate remains inactive. Production audio and acoustic regressions were **not measured**.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain **0**. Native backend disabled; releases **0**. Sources, builds, raw analysis and proprietary resources remain private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-effects-owner-inventory-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Discovery gap measured; registration candidate guarded</summary>
