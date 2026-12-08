@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 124 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 125 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Original Windows module-command route identified</summary>
+
+## Latest result · 8 December 2026 · Original Windows module-command route identified
+
+- ✅ **New interface evidence:** the registered module manager is supplied by Windows.Media.Devices.dll. Matching public Microsoft symbols and the original image confirm the route: module manager → broker → **IKsControl / IOCTL_KS_PROPERTY**. Commands target an existing module's class and instance; this is not a raw APR or PCM/DMA import interface.
+- ✅ **Critical success distinction:** Windows constructs a successful ModuleCommandResult after the broker operation succeeds. That status is **not a genuine ADSP ACK** and does not prove MiSound processing. This conclusion comes from original code, without sending a command.
+- ✅ **Verification:** **10 original methods / 1,602 instruction words** checked. Three new EWDK ARM64 **HOST file readers** built. No main-driver or observer-DLL source change/build in this step; baselines remain406 and412. Unchanged audio/HOST suites were not replayed.
+- ⏳ **Actual missing dependency:** identify the broker's exact OEM target and a supported original module descriptor/command provider there, plus MiSound resource/reply protocol. Installing an observer alone cannot create a DSP MiSound module. The earlier missing-module results remain scoped to their tested targets. No new audio-device, PCM or acoustic test occurred in this step; the preserved tablet discovery result remains417.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original modules and four-speaker MiSound remain **0**. Native backend disabled; releases **0**. Sources, binaries, raw analysis and resources remain private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-module-command-route-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — No registered MEP owner; APO ownership identified</summary>
