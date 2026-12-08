@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 122 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 123 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Discovery gap measured; registration candidate guarded</summary>
+
+## Latest result · 8 December 2026 · Discovery gap measured; isolated registration candidate guarded
+
+- ✅ **Private code:** added a read-only Windows discovery client and a separate EffectPack registration candidate. The candidate applies to neither render nor capture and does not request default selection. Fixed its INF validator and made it reject unreviewed registry writes, services, DLL paths and install sections.
+- ✅ **ARM64 and targeted checks:** one new EWDK ARM64 client build passed; WDK INF/catalog checks passed. The admitted baseline and **26 rejection checks** passed on HOST. No new main-kernel or observer-DLL build; those baselines remain406 and412.
+- ✅ **Measured on Nabu:** published Windows queries found **1 Computer root, 1 root APO and 0 enabled MEP interfaces**. The native reader exited normally in **157 ms**. Complete endpoint FX-tree and catalog snapshots were unchanged. This test opened no audio stream and submitted no PCM.
+- ⏳ **Next blocker:** determine whether a disabled MEP interface exists and identify its actual device/parent/service/package; then qualify preservation of existing OEM MFX/EFX and Dolby before active AudioDG binding. The prepared registration is not installed and does not provide a MiSound resource command. Acoustic and production processing regressions were **not measured**.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound also remain0. Native backend disabled; releases0. Only documentation/results are published.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-effects-registration-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Component discovery candidate corrected; MiSound blocked</summary>
