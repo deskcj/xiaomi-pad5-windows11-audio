@@ -16,6 +16,8 @@
 
 [Подробности](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Отчёт](../results/audio-speaker-pull-owner-2026-12-08.json)
 
+- ✅ **Дополнительный разбор файла423:** найдены реальный ACQUIRE worker и первая передача PCM- и position-дескрипторов OEM provider. Внешний STOP/CLOSE может потерять внутреннюю ошибку закрытия. Поэтому успешный KS STOP **не доказывает независимое завершение DMA/callbacks**. Это анализ файла; новых переходов состояния, команд устройству, сборок и аппаратных тестов в423 не было.
+
 </details>
 
 <details>

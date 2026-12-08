@@ -16,6 +16,8 @@ All 127 entries are preserved. They describe each stage at its date; the current
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-speaker-pull-owner-2026-12-08.json)
 
+- ✅ **Further file qualification423:** located the actual ACQUIRE worker and first provider handoff of both PCM and position descriptors. The outer STOP/CLOSE path can discard an internal close error. Therefore a successful KS STOP is **not an independent DMA/callback retirement fence**. This finding is file analysis only; no new state transition, device command, build or hardware test was performed423.
+
 </details>
 
 <details>

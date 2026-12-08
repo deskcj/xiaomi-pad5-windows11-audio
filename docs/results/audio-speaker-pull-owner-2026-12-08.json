@@ -1,5 +1,5 @@
 {
-  "Checkpoint": 422,
+  "Checkpoint": 423,
   "Date": "2026-12-08",
   "PrivateProjectFilesChanged": 2,
   "NewArm64ToolBuilds": 1,
@@ -51,5 +51,16 @@
   "ExternalContactsOrMessages": 0,
   "Releases": 0,
   "PrivateSourcesOrBinariesPublished": false,
-  "NextStep": "Trace the actual speaker stream state transition to remote buffer handoff, physical D0, genuine ASM replies and callback/DMA retirement before buffer release."
+  "NextStep": "Qualify the actual provider dispatch producer and per-stream mapping/completion contract. Preserve genuine CLOSE status and prove callback/remote DMA retirement plus physical D0 before admitting PCM.",
+  "IncludedPrivateCheckpoints": [
+    422,
+    423
+  ],
+  "LastArm64BuildCheckpoint": 422,
+  "LastHardwareTestCheckpoint": 422,
+  "New423ProjectSourceChanges": 0,
+  "New423Arm64Builds": 0,
+  "New423HardwareTests": 0,
+  "FirstSpeakerBufferProviderHandoffQualifiedInOriginalFile": true,
+  "OuterKsStopPreservesInternalCloseStatus": false
 }
