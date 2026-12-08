@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 134 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 135 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — OEM Offload graph and original MiSound control dependency</summary>
+
+## Latest result · 8 December 2026 · OEM Offload graph identified; original MiSound control still missing
+
+- ✅ **Real transport progress retained:** three ARM64 UWP probes previously submitted one silent 960-frame 48kHz stereo PCM16 packet each. Windows accepted 2880 frames, and the OEM traces contained token-matched ASM map, WRITE_DONE and ADM OPEN reply headers. These remain header observations; complete successful DSP replies and DSP-processed frames are unconfirmed.
+- ✅ **New code and ARM64 build:** added a source-qualified OEM graph decoder to the private offline trace reader. The EWDK ARM64 build passed; it decoded the retained hardware trace and preserved the complete raw export byte for byte. No unchanged audio test or new PCM launch was run.
+- ✅ **Concrete graph finding:** all three retained captures show the same owner-selected topology, different from the original factory MiSound route. The decoded zero is an OEM HOST helper result, not a DSP status. The trace does not enumerate the topology's modules, so this difference alone does not prove MiSound module absence.
+- ⏳ **Current dependency:** a supported owner-side way to select the original MiSound topology and load its modules/resources in the existing graph. The documented PCM client does not grant that control. Prior device-module manager and WPP startup-gate evidence was reused; repeating those queries or increasing ordinary trace verbosity would not resolve the dependency.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / successful genuine MiSound DSP ACK / DSP-processed MiSound PCM / MiSound playback. Original module instances and four-speaker MiSound remain0. Main kernel406/observer412 unchanged; custom native backend disabled; no new tablet audio or acoustic test. Sources, builds and raw traces remain private; releases0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-offload-graph-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — UWP Offload PCM and OEM ADSP response headers</summary>
