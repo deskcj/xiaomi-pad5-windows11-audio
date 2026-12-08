@@ -12,7 +12,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 
 - ✅ **Previously verified on the tablet:** PCM16, four speakers, L/R and rotation in the tested positions, original Dolby processing.
 - ✅ **Actual QCAUD parent verified:** the independent observer's HOST catalog activation passed. Parent-scoped creation recreated endpoint IDs and is now blocked; system AudioDG manager delivery remains unverified.
-- ✅ **Locally built candidate:** The latest private main baseline is Cycle406: OEM ABI/IRQL corrections, WaveRT/PortCls request guards and 20 EWDK ARM64 objects. This does not confirm physical D0 or DSP execution.
+- ✅ **Locally built candidate:** current private baseline Cycle443 includes the original no-DMA core readiness request and 20 EWDK ARM64 kernel objects. Real D0 and ADSP exchange remain unconfirmed.
 - ✅ **OEM Windows PCM copy-submit verified:** 2,880 silent frames accepted through QCAUD; padding drained and cleanup succeeded. This does not prove DSP processing or acoustics.
 - ⏳ **Custom kernel DMA integration blocked:** no qualified independent D0/DMA/MDL/coherency and callback-retirement contract. Native backend remains disabled.
 - ❌ **Still unconfirmed:** original MiSound ADM playback graph, original MiSound resource loading, genuine DSP ACK, processed DSP PCM and MiSound speaker output; hardware PCM24, Atmos and acoustic crackle elimination.
@@ -34,7 +34,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 <summary><strong>Project history · 10 previous results</strong></summary>
 
 <details>
-<summary>2026-12-08 — MiSound topology payload and actual HOST catalog</summary>
+<summary>2026-12-08 — Independent APR route and private source preparation</summary>
 
 ## Latest result · 8 December 2026 · Independent APR route found; no original MiSound hardware execution yet
 
