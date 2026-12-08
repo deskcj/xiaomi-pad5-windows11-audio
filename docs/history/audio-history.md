@@ -2,7 +2,23 @@
 
 [← Current status](../../README.md)
 
-All 130 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 131 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — UWP offload admitted for Media and Movie</summary>
+
+## Latest result · 8 December 2026 · UWP Offload admitted on Nabu for Media and Movie
+
+- ✅ **New tablet result:** the isolated ARM64 UWP prototype activated the real speaker audio client. `IsOffloadCapable` returned **true for Media and Movie, false for Other**. One genuine Windows activation callback arrived; the app exited naturally in938ms. FX/catalog trees matched before and after.
+- ✅ **The previous access barrier is removed:** the earlier desktop query returned false. The supported UWP context now admits offload capability. This proves Windows eligibility; an active ASM/ADM graph, DMA transfer and DSP execution have not yet been demonstrated.
+- ✅ **Concrete private work:** added package-reader and effective Temp-access diagnostics; three changed EWDK ARM64 inspector builds passed. The final file/token diagnostic and access probe passed. The existing427 UWP build was used without an unchanged rebuild. Its installed executable matched the qualified build. The local activation runner now checks installed bytes before launch.
+- ✅ **Preservation:** ordinary Windows administrative deployment resolved the package-access refusal while system Temp ACL, security policy, trust store and audio endpoint remained unchanged. No driver install, reboot, buffer request, stream start, private OEM call or DSP command occurred. Active Dolby, acoustics, L/R/rotation and calibration were not retested.
+- ⏳ **Next concrete step:** qualify Media offload properties and buffer geometry, then the actual OEM offload allocation/retirement path. Matching OEM file analysis shows LowLatencyRender uses a different native class from the previously blocked Host pull buffer. Ownership, physical D0, partial-allocation cleanup and callback retirement must be established before PCM.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original module instances and four-speaker MiSound remain0. The Windows activation callback is not a DSP ACK. Native backend disabled; releases0; source and binaries stay private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-uwp-offload-admission-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — UWP offload prototype and Windows deployment blocker</summary>
