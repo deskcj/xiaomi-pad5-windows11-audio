@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 125 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 126 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Owned STOP-pin WaveRT support verified</summary>
+
+## Latest result · 8 December 2026 · OEM STOP-pin WaveRT support verified; actual buffers still blocked
+
+- ✅ **Private code/build:** added the real broker-target selection to the existing OEM tool and exact WaveRT BASICSUPPORT to the owned-pin inspector. Three project files changed locally across419/420; four changed ARM64 tool builds passed. **23 new HOST admission checks** passed. Main kernel406 and observer DLL412 were not rebuilt.
+- ✅ **Checked on Nabu:** broker selection reaches the previously tested **TopologySpeaker under QCAUD**; its unchanged module query was not repeated. A separate owned STOP pin then advertised GET support for **buffer, buffer with notifications and position register**. The pin opened and closed normally; instance count restored **0 → 1 → 0**. Complete FX-tree and catalog snapshots matched; no PCM, buffer GET or state SET was used.
+- ✅ **Scope distinction:** original AudioDG has a separate module-manager path that duplicates its handle. This source result does not prove a supplied live manager, physical D0 or remote DMA/callback retirement. GET advertisement does not admit allocation; the tool still rejects actual WaveRT buffer GET and all DSP/module commands.
+- ⏳ **Next blocker / current audio status:** qualify the actual OEM allocator/free callbacks, D0 and remote DMA/SSR retirement before taking one buffer. **NabuDolbyRuntime was already stopped before this metadata probe; its state/configuration were preserved.** No acoustic or active Dolby/stereo/calibration regression check was performed.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine ADSP ACKs / DSP-processed PCM frames / MiSound playback. Original instances and four-speaker MiSound also remain0. Native backend disabled; releases0. Source, builds, raw analysis and factory resources remain private.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-owned-wavert-support-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Original Windows module-command route identified</summary>
