@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 139 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 140 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-08 — Original internal reply layout and bounded private decoder</summary>
+
+## Latest result · 8 December 2026 · Original internal core reply decoded; native ADSP exchange remains blocked
+
+- ✅ **New original-firmware evidence (445):** the readiness reply is internally a **36-byte APR event with a 32-byte header and 4-byte state**. It preserves the request token and client address. This is a decoded internal layout; its final Windows GLINK wire view is not yet qualified.
+- ✅ **Private main-driver change (446):** added bounded request/reply correlation and an owned copy of the raw state from the correct payload offset. It rejects wrong addresses, token, opcode, lengths, output aliases and the unqualified short view. **20 EWDK ARM64 kernel objects built; 177 new HOST checks passed.** Parsing a fixture does not create an ACK or readiness grant.
+- ⏳ **Current blocker:** an independently owned Windows SMEM/lpass client must qualify power, final packet view and full TX/RX/cancel/SSR retirement before native binding. Actual QoS delegates are no-ops; shared OEM events cannot supply that contract. The 20-byte read-only request remains prepared and unsent.
+- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine MiSound DSP ACK / DSP-processed PCM / MiSound playback. Module instances and four-speaker MiSound playback also 0. No new tablet exchange or playback test; native backend disabled. Existing Dolby, factory resources and amplifier protection unchanged. Source/builds private; public releases 0.
+
+[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](../results/audio-misound-topology-status-2026-12-08.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Original core readiness packet and actual SMEM limitation</summary>
