@@ -1,0 +1,68 @@
+{
+  "Date": "2026-12-26",
+  "GoalAchieved": false,
+  "MainKernelBaseline": 448,
+  "NativeCheckpoint": 449,
+  "NativeBackendEnabled": false,
+  "Compiler": {
+    "Clang": "22.1.0",
+    "Lld": "22.1.0",
+    "Host": "Windows ARM64",
+    "HexagonBackendConfirmed": true,
+    "SystemWideInstall": false
+  },
+  "Component": {
+    "Purpose": "Query-only resident CAPI factory binding",
+    "Target": "Hexagon v66 DSP32",
+    "SourceChanged": true,
+    "NewObjectCompilations": 1,
+    "ObjectBytes": 1648,
+    "ObjectSHA256": "80c3376609acd9297f32956979d0a9ab782ec81262d6a769daa4364b79bc892f",
+    "ObjectFormat": "ELF32 EM_HEXAGON ET_REL",
+    "LinkedBytes": 2184,
+    "LinkedSHA256": "cf4cf06b17fb2c9b9c5ec1e7b5cbdc5e2c6c525df6f15e3453f82fc386b9517e",
+    "LinkedFormat": "ELF32 EM_HEXAGON ET_DYN",
+    "ObjectAndFunctionPointerBytes": 4,
+    "EventBytes": 20,
+    "EventPayloadOffset": 8,
+    "PropertyBytes": 24,
+    "LibraryTableBytes": 24,
+    "Exports": [
+      "open",
+      "describe",
+      "close"
+    ],
+    "UndefinedImports": 0,
+    "LinkedDynamicRelocations": 0,
+    "OwnStackFramesBytes": [
+      40,
+      72,
+      8
+    ],
+    "StackIncludesCallees": false,
+    "CallbackRetained": false,
+    "UsesAbsoluteFirmwareAddresses": false,
+    "HeapAllocatorImported": false,
+    "ModuleInitImplemented": false,
+    "StandaloneCapiPlugin": false,
+    "AmdbLoadablePlugin": false,
+    "ExecutedOnDsp": false
+  },
+  "ActualFrameworkCallbackObtained": false,
+  "NewMainDriverBuilds": 0,
+  "NewDspModuleLoads": 0,
+  "NewHardwareTests": 0,
+  "DspCommands": 0,
+  "PublicReleases": 0,
+  "MiSound": {
+    "ModuleInstances": 0,
+    "ResourceLoads": 0,
+    "GenuineDspReplies": 0,
+    "DspProcessedPcmFrames": 0,
+    "Playback": 0,
+    "FourSpeakerPlayback": 0
+  },
+  "NewAcousticEvidence": false,
+  "SourceOrBinariesPublished": false,
+  "NextStep": "Qualify original partial-init failure cleanup, real OEM AudioPD admission/callback, resource service and Windows lifetime ownership before native initialization or hardware requests."
+}

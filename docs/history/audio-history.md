@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 145 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 146 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-26 — DSP32 factory-query binding compiled</summary>
+
+## Latest result · 26 December 2026 · DSP32 factory-query binding compiled and linked
+
+- ✅ **Concrete DSP source:** compiled the CAPI factory-query binding for **Hexagon v66**, with DSP32 structure/offset checks and rejection of HOST/Windows targets. The component obtains the framework library, queries original MiSound properties and releases its handle through the qualified function table. No hard-coded firmware calls or retained callback.
+- ✅ **Build evidence:** Clang/LLD **22.1.0** ran on the ARM64 tablet. Output: **1,648-byte ELF32 Hexagon object** and a **2,184-byte ELF link-check artifact**; three functions, **0 unresolved imports**, **0 dynamic relocations** after linking. This is compiler/linker evidence only; the component has not run on ADSP and is not a standalone loadable CAPI plugin.
+- ⏳ **Next:** qualify original partial-init cleanup, legitimate AudioPD admission/callback, resource service and Windows D0/mapping/TX-RX/close/SSR ownership. Module init and PCM remain unimplemented in this component. Main baseline **448**, checkpoint **449**, native backend disabled.
+- ❌ **Original MiSound runtime:** all six module/resource/reply/PCM/playback/four-speaker counters remain **0 confirmed**. No new hardware audio test, driver installation or public release. Dolby, calibration and amplifier configuration were not changed by this work.
+
+[Build, scope and remaining work](../results/misound-dsp32-binding-2026-12-26.md) · [Structured status](../results/misound-dsp32-binding-2026-12-26.json)
+
+</details>
 
 <details>
 <summary>2026-12-26 — Original CAPI factory and module admission</summary>
