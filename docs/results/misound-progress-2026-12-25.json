@@ -1,0 +1,103 @@
+{
+  "Date": "2026-12-25",
+  "GoalAchieved": false,
+  "MainKernelBaseline": 448,
+  "NativeCheckpoint": 449,
+  "WindowsContexts": [
+    {
+      "Context": "Shared Movie",
+      "ModuleListHresult": "S_OK",
+      "Reported": 0,
+      "Read": 0,
+      "Phase": "APO initialization before LockForProcess"
+    },
+    {
+      "Context": "Shared Communications",
+      "ModuleListHresult": "S_OK",
+      "Reported": 0,
+      "Read": 0,
+      "Phase": "APO initialization before LockForProcess"
+    },
+    {
+      "Context": "Shared Default / Other",
+      "ModuleListHresult": "S_OK",
+      "Reported": 0,
+      "Read": 0,
+      "Phase": "APO initialization before LockForProcess"
+    },
+    {
+      "Context": "Shared Notification / Alerts",
+      "ModuleListHresult": "S_OK",
+      "Reported": 0,
+      "Read": 0,
+      "Phase": "APO initialization before LockForProcess"
+    },
+    {
+      "Context": "UWP Movie Offload",
+      "ModuleListHresult": "S_OK",
+      "Reported": 0,
+      "Read": 0,
+      "Phase": "APO initialization before LockForProcess"
+    }
+  ],
+  "EtwEvents": [
+    110,
+    134,
+    125
+  ],
+  "EtwLostEvents": 0,
+  "ExactRollbackAuditsPassed": 3,
+  "RestoredDolbyDigital": {
+    "Frames": 296640,
+    "Dry": 0,
+    "Drops": 0,
+    "AcousticProof": false
+  },
+  "FindAll": {
+    "ImplementationsChecked": [
+      "Windows.Media.Devices.dll",
+      "audiodg.exe"
+    ],
+    "NativeAndArm64EcChecked": true,
+    "ReturnsCachedVector": true,
+    "ModuleChangedRefreshesList": false,
+    "EmptySuccessCanMaskSizingFailure": true,
+    "OldInternalSizingHresultCaptured": false,
+    "LiveCallbackVtableCapturedInOfflineAnalysis": false
+  },
+  "OriginalFirmwareSha256": "7f803ec3c56a2ad43c414b587d68d5b0681fb7dd379b90ee4f82fcbf7f8ae764",
+  "CapiAmdb": {
+    "Evidence": "static matching original binary, not runtime execution",
+    "RawCapiInitMemoryBytes": 196,
+    "ModuleStackRequirementBytes": 10240,
+    "AmdbWrapperPrefixBytes": 16,
+    "AmdbWrapperArenaAlignment": 8,
+    "AmdbWrappedCapiArenaBytes": 216,
+    "SeparateInnerCoreAllocationBytes": 188,
+    "FullMiSoundMemoryFootprintQualified": false,
+    "NativeModuleRecordBytes": 24,
+    "LoaderCompletionQualified": true,
+    "WrapperReferenceLifetimeQualified": true,
+    "WindowsBindingQualified": false,
+    "PcmDmaSsrRetirementQualified": false
+  },
+  "MiSound": {
+    "ModuleInstances": 0,
+    "ResourceLoads": 0,
+    "GenuineDspAcks": 0,
+    "DspProcessedPcmFrames": 0,
+    "Playback": 0,
+    "FourSpeakerPlayback": 0
+  },
+  "OfflineAmdbWork": {
+    "DriverBuilds": 0,
+    "DspBuilds": 0,
+    "HardwareTests": 0,
+    "DspCommands": 0
+  },
+  "NativeBackendEnabled": false,
+  "PublicReleases": 0,
+  "SourcesPublished": false,
+  "BinariesPublished": false,
+  "NextStep": "Qualify supported resident AudioPD/AMDB and original resource ABI or OEM load/control provider, with checked Windows D0, mapping and TX/RX/close/SSR ownership before hardware work."
+}

@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 143 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 144 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-25 — AudioDG contexts, cached modules and resident CAPI/AMDB</summary>
+
+## Latest result · 25 December 2026 · AudioDG contexts tested; FindAll cache and resident AMDB qualified
+
+- ✅ **Tablet measurements:** five additional real Windows audio contexts delivered the module manager: Shared Movie, Communications, Default/Other, Notification/Alerts and UWP Movie Offload. All five returned an empty initialization-time list. Three ETW captures lost **0 events**; all three configuration/calibration rollback audits passed. The restored Dolby digital check passed **296,640 frames, 0 dry frames, 0 drops**. These are Windows/digital results; no new four-speaker acoustic MiSound result.
+- ✅ **Original-code findings:** both current Windows manager implementations return a cached list from `FindAll`; rereading the same manager after Start cannot refresh it. Empty `S_OK` can also hide a failed initial sizing request. In the installed firmware, the original MiSound CAPI requires **196 bytes raw / 216 bytes with this AMDB wrapper**, plus a **10 KiB module stack** and separate allocations/resources. The resident loader's completion and handle-release paths are now traced. This is static evidence, not DSP execution.
+- ⏳ **Next implementation gate:** qualify a supported binding to the resident AudioPD/AMDB and resource ABI, or an OEM MiSound load/control provider; retain checked Windows D0, mapping and TX/RX/close/SSR lifetimes. Native backend remains disabled. Main kernel baseline **448**, native checkpoint **449**; no new main-driver build from the offline analysis.
+- ❌ **Original MiSound still unconfirmed:** module instances, resource loads, genuine MiSound DSP ACK, DSP-processed PCM, MiSound playback and four-speaker MiSound are all **0**. Existing Dolby, factory calibration and amplifier protection are preserved. Public releases: **0**.
+
+[Process, measurements and next steps](../results/misound-progress-2026-12-25.md) · [Structured report](../results/misound-progress-2026-12-25.json)
+
+</details>
 
 <details>
 <summary>2026-12-08 — Original APR QDI copy and raw wire route</summary>
