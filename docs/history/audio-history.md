@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 144 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 145 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-26 — Original CAPI factory and module admission</summary>
+
+## Latest result · 26 December 2026 · Original CAPI factory found; module-admission rules traced
+
+- ✅ **Original firmware:** found the framework's CAPI Module Creation library and traced its real function table to resident AMDB. It provides a concrete route for an admitted DSP module to create original MiSound. A valid AudioPD callback is still required; none has been obtained on the device.
+- ✅ **Loader contract:** verified shared API **1.1**, QuRT API **11**, and build tools **8.2.05** in the installed image. The checked loader warns and continues on a tools-version mismatch; it rejects an API-major mismatch and, when QuRT use is declared, a QuRT-version mismatch. Legacy AMDB registration has an in-band branch; the newer checked branch rejects in-band requests. These are static findings, not successful registration or DSP execution.
+- ⏳ **Next implementation gate:** qualify legitimate AudioPD module admission and the real callback, then the original resource path and Windows D0/mapping/TX-RX/close/SSR ownership. An official Windows ARM64-hosted Hexagon compiler archive was downloaded and its publisher SHA-256 matched; it has not been executed or used to build a DSP module.
+- ❌ **MiSound remains unconfirmed:** module instances, resource loads, genuine MiSound DSP replies, DSP-processed PCM, MiSound playback and four-speaker MiSound are all **0 confirmed**. No new driver/DSP build or hardware experiment in this offline follow-up. Baseline **448**, checkpoint **449**, native backend disabled; public releases **0**.
+
+[Evidence, process and next steps](../results/misound-adsp-admission-2026-12-26.md) · [Structured status](../results/misound-adsp-admission-2026-12-26.json)
+
+</details>
 
 <details>
 <summary>2026-12-25 — AudioDG contexts, cached modules and resident CAPI/AMDB</summary>

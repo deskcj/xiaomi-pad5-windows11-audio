@@ -1,0 +1,83 @@
+{
+  "Date": "2026-12-26",
+  "GoalAchieved": false,
+  "Evidence": "static matching installed binary; no runtime MiSound proof",
+  "FirmwareSHA256": "7f803ec3c56a2ad43c414b587d68d5b0681fb7dd379b90ee4f82fcbf7f8ae764",
+  "MainKernelBaseline": 448,
+  "NativeCheckpoint": 449,
+  "NativeBackendEnabled": false,
+  "Framework": {
+    "Event": 11,
+    "LibraryId": "0x10914",
+    "StaticFunctionTableQualified": true,
+    "ActualCallbackObtained": false,
+    "LegitimateModuleAdmissionQualified": false,
+    "StandaloneRpcAutomaticallySuppliesCapiContext": false
+  },
+  "InitialEmbeddedExportRecords": 3421,
+  "BootstrapRpcSites": 11,
+  "RemotectlMethods": 4,
+  "CapturedLibraryInventory": {
+    "Total": 550,
+    "Arm32": 175,
+    "Aarch64": 315,
+    "Hexagon": 60,
+    "DspLiteralMarkerCandidates": 0,
+    "UniversalAbsenceProven": false
+  },
+  "BuildProperty": {
+    "StructureVersion": 1,
+    "ApiMajor": 1,
+    "ApiMinor": 1,
+    "QurtApi": 11,
+    "HexagonToolsEncoded": "0x80205",
+    "HexagonTools": [
+      8,
+      2,
+      5
+    ]
+  },
+  "CheckedVersionPolicy": {
+    "ApiMajorMismatchRejected": true,
+    "QurtMismatchRejectedWhenUsed": true,
+    "ToolsMismatchWarnsAndContinues": true,
+    "AnotherCompilerAbiCompatibilityProven": false
+  },
+  "Admission": {
+    "LegacyInBandBranchPresent": true,
+    "InspectedNewerBranchRejectsInBand": true,
+    "CompleteNewerAbiQualified": false,
+    "AnyRequestSent": false,
+    "LogicalClientIdGrantsWindowsOwnership": false
+  },
+  "Compiler": {
+    "Publisher": "Qualcomm toolchain_for_hexagon",
+    "Release": "v22.1.0_",
+    "ArchiveBytes": 522519927,
+    "SHA256": "2407e2b3d88f7280b1e291ed95066665860bd00bfe7b1a7437e986463e0569f7",
+    "PublisherChecksumMatched": true,
+    "Executed": false,
+    "DspModuleCompiled": false,
+    "MatchingQuRTBspProvided": false
+  },
+  "MiSound": {
+    "ModuleInstances": 0,
+    "ResourceLoads": 0,
+    "GenuineDspReplies": 0,
+    "DspProcessedPcmFrames": 0,
+    "Playback": 0,
+    "FourSpeakerPlayback": 0
+  },
+  "OfflineFollowUp": {
+    "DriverBuilds": 0,
+    "DspBuilds": 0,
+    "HardwareTests": 0,
+    "DspCommands": 0,
+    "NativeLoads": 0
+  },
+  "NewAcousticEvidence": false,
+  "PublicReleases": 0,
+  "SourcesPublished": false,
+  "BinariesPublished": false,
+  "NextStep": "Verify compiler and DSP32 ABI offline; qualify legitimate AudioPD admission/callback and original resource/Windows ownership before hardware use."
+}
