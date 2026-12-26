@@ -1,0 +1,47 @@
+{
+  "Date": "2026-12-26",
+  "GoalAchieved": false,
+  "MainKernelBaseline": 448,
+  "NativeCheckpoint": 449,
+  "NativeBackendEnabled": false,
+  "DspCandidateBytes": 4036,
+  "DspCandidateSHA256": "765188752dad75dbe8748ed62678348981fa53489bd94b42ccdae8f9764de0b8",
+  "Architecture": "Hexagon v66 ELF32 ET_DYN",
+  "Exports": 3,
+  "UndefinedImports": 0,
+  "RelativeRelocations": 6,
+  "CpuOnlyTests": {
+    "Cases": 25,
+    "Checks": 312,
+    "Failures": 0,
+    "Steps": 8659,
+    "SyntheticCallback": true,
+    "UnchangedDspObject": true
+  },
+  "ExistingAudioPdCallbackObtained": false,
+  "NativeAdmissionQualified": false,
+  "LoaderAcceptanceProven": false,
+  "NativeLoads": 0,
+  "HardwareAudioTests": 0,
+  "DspCommands": 0,
+  "Installs": 0,
+  "Reboots": 0,
+  "OriginalMiSoundCounters": {
+    "Instances": 0,
+    "Resources": 0,
+    "Replies": 0,
+    "DspPcmFrames": 0,
+    "Playback": 0,
+    "FourSpeakerPlayback": 0
+  },
+  "BspComparison": {
+    "NabuRevision": "4d7a65280f798bc225dab719e4c48c1d1c49cbb9",
+    "SurfaceDuoRevision": "8c9d7ba68f3d1858e23c87b56ab4d9c7a2423a7b",
+    "AudioBinaryMappedSectionsIdentical": true,
+    "NabuResourceXmlIdentical": true,
+    "NabuInfFunctionalSectionsIdentical": true
+  },
+  "PrivateSourcesPublished": false,
+  "BinariesPublished": false,
+  "ExternalContacts": 0
+}

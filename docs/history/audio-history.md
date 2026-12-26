@@ -2,7 +2,22 @@
 
 [← Current status](../../README.md)
 
-All 147 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 148 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-26 — CAPI framework probe built and CPU-tested</summary>
+
+### CAPI framework probe built and CPU-tested · 26 December 2026
+
+- ✅ Implemented standard CAPI entry points and build metadata in a **4036-byte Hexagon v66 ELF32** probe. Three exports, no undefined imports, six relative relocations. Its synchronous initialization query checks the Module Creation library base interface and ends that reference; it retains no callback/context/library pointer.
+- ✅ The unchanged DSP object passed **25 CPU-emulator cases /312 assertions**, including callback failures, malformed returns, short buffers, canaries and instance cleanup. Synthetic callbacks are test inputs, not AudioPD responses.
+- ✅ Pinned Nabu and Surface Duo comparisons found identical mapped code/data in the three checked audio binaries; Nabu resource-constraint XML is identical and INF differences are naming/catalogue fields.
+- ⏳ Native admission and a genuine AudioPD initialization callback remain unqualified. The probe has **not run on ADSP** and does not initialize MiSound or process PCM.
+- ❌ Original MiSound instances/resources/replies/DSP PCM/playback/four-speaker playback: **0/0/0/0/0/0**. Baseline448/checkpoint449 unchanged; no installation, hardware audio test or reboot in this cycle.
+
+[Evidence and limits](../results/misound-capi-framework-probe-2026-12-26.md)
+
+</details>
 
 <details>
 <summary>2026-12-26 — OEM provider and resource lifecycle audit</summary>
