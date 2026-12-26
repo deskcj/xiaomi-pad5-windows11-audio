@@ -43,5 +43,33 @@
   },
   "PrivateSourcesPublished": false,
   "BinariesPublished": false,
-  "ExternalContacts": 0
+  "ExternalContacts": 0,
+  "PreferredDspCandidateSHA256": "9aa5e58a9f2453de51e3856469a69ef608f4acf0e3ef28901d9568546a7758c8",
+  "PreferredElfLayout": {
+    "PTLoadAlignment": 4096,
+    "ImageSpan": 12288,
+    "InitialAlignment": 65536,
+    "InitialImageSpan": 135168,
+    "LoadBytes": 4096,
+    "FileBytes": 4036,
+    "ActualDspAllocationMeasured": false
+  },
+  "WindowsDsoAudit": {
+    "Files": 57,
+    "NewlyParsed": 29,
+    "ReusedAndroid": 28,
+    "SymbolRecords": 14400,
+    "NamedProviderDefinitions": 0,
+    "NamedProviderImports": 0,
+    "AllPinnedGitBlobsMatch": true,
+    "UniversalAbsenceProven": false
+  },
+  "LayoutCpuTest": {
+    "Cases": 25,
+    "Checks": 312,
+    "Failures": 0,
+    "Steps": 8659,
+    "ReusedFixtureAndJava": true,
+    "NativeExecution": false
+  }
 }

@@ -21,3 +21,11 @@ The immediate requirement is a qualified existing-AudioPD admission owner that c
 All six original MiSound runtime counters remain0: instances, resources, successful replies, DSP PCM frames, playback and four-speaker playback. No hardware audio test, native load, DSP command, installation or reboot occurred in this cycle. Read-only device checks found the same boot, critical files and factory calibration; audio/Dolby/orientation services were running. Four-speaker L/R and Dolby during original MiSound execution remain unverified. Baseline448/checkpoint449 are unchanged.
 
 This is documentation-only progress. Private source, binaries, firmware, calibration and raw traces are not published. No stable driver release is announced.
+
+## Follow-up: OEM ELF alignment and installed Windows DSP libraries
+
+All 57 installed Windows ADSP DSOs, including 29 versioned `.so.1` files, match the pinned Nabu Git blobs. 28 are byte-identical to already audited Android DSOs, so their named-API results were reused; 29 received a new dynamic-symbol parse. The combined 14,400 symbol records contain no definitions/imports matching the checked named CAPI/AMDB/APR-provider pattern. This is a bounded symbol-name audit, not a live loaded-object census or universal proprietary-interface absence proof. Additional entry-point classification covers only the 29 newly parsed files.
+
+All 57 OEM DSOs use 4096-byte PT_LOAD alignment. The initial prototype inherited LLD's 65536-byte default and spanned 135,168 virtual bytes. Relinking the same unchanged object with explicit 4096-byte maximum/common page sizes reduced the ELF image span to 12,288 bytes; summed PT_LOAD p_memsz remains 4096 bytes and the file remains 4036 bytes. The build script now requests this layout. The preferred artifact SHA256 is `9aa5e58a9f2453de51e3856469a69ef608f4acf0e3ef28901d9568546a7758c8`. This is file geometry, not a measured DSP allocation or proof of loader acceptance.
+
+The relocated 4KiB CPU fixture passed 25 cases / 312 assertions / 0 failures in 8659 steps. Fixture object and Java emulator classes were reused with hash checks. This repeat tests the changed addresses/layout; it does not add original MiSound runtime evidence. No DSP load, hardware audio test or DSP command occurred. The genuine AudioPD admission/callback requirement remains open.

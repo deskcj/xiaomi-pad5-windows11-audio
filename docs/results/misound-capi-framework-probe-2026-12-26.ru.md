@@ -21,3 +21,11 @@ Callback принимается только в init properties. Внутри с
 Все шесть runtime-счётчиков оригинального MiSound равны0: instances/resources/replies/DSP PCM/playback/four-speaker playback. В этом цикле не было аппаратного аудиотеста, native load, DSP-команд, установки или перезагрузки. Read-only проверка подтвердила прежние boot, critical files и заводскую калибровку; audio/Dolby/orientation services работали. Четыре динамика с L/R и Dolby во время оригинального MiSound пока не проверены. Baseline448/checkpoint449 прежние.
 
 Публикуется только документация. Приватные исходники, бинарники, firmware, калибровка и сырые трассы не публикуются. Стабильный релиз драйвера не объявляется.
+
+## Дополнение: ELF alignment OEM и установленные Windows DSP-библиотеки
+
+Все 57 установленных Windows ADSP DSO, включая 29 файлов `.so.1`, совпали с закреплёнными Nabu Git blob. 28 побайтно идентичны уже разобранным Android DSO, поэтому их named-API результаты переиспользованы; 29 получили новый разбор dynamic symbols. В суммарных 14 400 symbol records нет экспортов/импортов по проверенному named CAPI/AMDB/APR-provider pattern. Это ограниченный аудит имён, не live census и не доказательство отсутствия любого proprietary интерфейса. Дополнительная классификация entrypoints покрывает только 29 новых файлов.
+
+Все 57 OEM DSO используют PT_LOAD alignment 4096 байт. Первый прототип получил LLD default 65536 байт и диапазон 135 168 virtual bytes. Перелинковка того же неизменённого объекта с явными maximum/common page sizes 4096 сократила диапазон ELF до 12 288 байт; сумма PT_LOAD p_memsz осталась 4096 байт, файл — 4036 байт. Build script теперь задаёт этот layout. Предпочтительный SHA256: `9aa5e58a9f2453de51e3856469a69ef608f4acf0e3ef28901d9568546a7758c8`. Это геометрия файла, не замер DSP allocation и не доказательство принятия загрузчиком.
+
+Relocated CPU-fixture с 4К layout прошёл 25 сценариев / 312 проверок / 0 ошибок за 8659 шагов. Fixture object и Java classes переиспользованы с hash checks. Повтор проверяет изменённые адреса/layout; новых подтверждений оригинального MiSound он не добавляет. Загрузки на DSP, аппаратного аудиотеста и DSP-команд не было. Настоящий AudioPD admission/callback остаётся открытым требованием.
