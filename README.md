@@ -19,7 +19,7 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
-## Latest result · 26 December 2026 · OEM providers and resource lifetime qualified
+## Latest result · 26 December 2026 · Static audit of OEM providers and resource constraints
 
 - ✅ **New source evidence:** qualified installed orientation, proxy APO, effect-list and configuration paths. The current upstream ProxyAPO has the same nine mapped PE sections as the installed image. The effect list comes from configured GUIDs; its full GET also replaces a notification object, so it cannot be treated as a harmless diagnostic read.
 - ✅ **Additional gates identified:** original resource/init failures can leave shared state, and a second DSP-side APR bridge does not provide an isolated service identity in the inspected firmware. The existing Hexagon DSP32 query build remains available.

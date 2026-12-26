@@ -7,7 +7,7 @@ All 147 entries are preserved. They describe each stage at its date; the current
 <details>
 <summary>2026-12-26 — OEM provider and resource lifecycle audit</summary>
 
-## Latest result · 26 December 2026 · OEM providers and resource lifetime qualified
+## Latest result · 26 December 2026 · Static audit of OEM providers and resource constraints
 
 - ✅ **New source evidence:** qualified installed orientation, proxy APO, effect-list and configuration paths. The current upstream ProxyAPO has the same nine mapped PE sections as the installed image. The effect list comes from configured GUIDs; its full GET also replaces a notification object, so it cannot be treated as a harmless diagnostic read.
 - ✅ **Additional gates identified:** original resource/init failures can leave shared state, and a second DSP-side APR bridge does not provide an isolated service identity in the inspected firmware. The existing Hexagon DSP32 query build remains available.
