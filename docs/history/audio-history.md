@@ -2,7 +2,21 @@
 
 [← Current status](../../README.md)
 
-All 146 entries are preserved. They describe each stage at its date; the current result is on the home page.
+All 147 entries are preserved. They describe each stage at its date; the current result is on the home page.
+
+<details>
+<summary>2026-12-26 — OEM provider and resource lifecycle audit</summary>
+
+## Latest result · 26 December 2026 · OEM providers and resource lifetime qualified
+
+- ✅ **New source evidence:** qualified installed orientation, proxy APO, effect-list and configuration paths. The current upstream ProxyAPO has the same nine mapped PE sections as the installed image. The effect list comes from configured GUIDs; its full GET also replaces a notification object, so it cannot be treated as a harmless diagnostic read.
+- ✅ **Additional gates identified:** original resource/init failures can leave shared state, and a second DSP-side APR bridge does not provide an isolated service identity in the inspected firmware. The existing Hexagon DSP32 query build remains available.
+- ⏳ **Remaining execution gate:** a supported existing-AudioPD CAPI/AMDB admission interface with genuine context and complete resource, power and callback ownership, or a qualified independently owned equivalent.
+- ❌ **MiSound runtime remains unconfirmed:** zero confirmed original module/resource executions, matched DSP replies, ADSP PCM, playback and four-speaker playback. No new hardware test, driver build or audio feature is claimed. Baseline **448**, checkpoint **449** remain unchanged.
+
+[Evidence and limits](../results/misound-oem-provider-audit-2026-12-26.md) · [Structured status](../results/misound-oem-provider-audit-2026-12-26.json)
+
+</details>
 
 <details>
 <summary>2026-12-26 — DSP32 factory-query binding compiled</summary>

@@ -19,6 +19,23 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ⏳ **Qualcomm access response received:** support directs information beyond public resources to a Sales Account Manager and an established business relationship. The matching Windows SM8150 PCM/D0/DMA/callback owner contract has not been supplied; company entitlement and BSP availability remain unconfirmed. [Access process](https://www.qualcomm.com/support/working-with-qualcomm) · [Status report](docs/results/audio-qualcomm-access-status-2026-12-06.json).
 
 <!-- audio-latest:start -->
+## Latest result · 26 December 2026 · OEM providers and resource lifetime qualified
+
+- ✅ **New source evidence:** qualified installed orientation, proxy APO, effect-list and configuration paths. The current upstream ProxyAPO has the same nine mapped PE sections as the installed image. The effect list comes from configured GUIDs; its full GET also replaces a notification object, so it cannot be treated as a harmless diagnostic read.
+- ✅ **Additional gates identified:** original resource/init failures can leave shared state, and a second DSP-side APR bridge does not provide an isolated service identity in the inspected firmware. The existing Hexagon DSP32 query build remains available.
+- ⏳ **Remaining execution gate:** a supported existing-AudioPD CAPI/AMDB admission interface with genuine context and complete resource, power and callback ownership, or a qualified independently owned equivalent.
+- ❌ **MiSound runtime remains unconfirmed:** zero confirmed original module/resource executions, matched DSP replies, ADSP PCM, playback and four-speaker playback. No new hardware test, driver build or audio feature is claimed. Baseline **448**, checkpoint **449** remain unchanged.
+
+[Evidence and limits](docs/results/misound-oem-provider-audit-2026-12-26.md) · [Structured status](docs/results/misound-oem-provider-audit-2026-12-26.json)
+<!-- audio-latest:end -->
+
+<!-- audio-history:start -->
+<details>
+<summary><strong>Project history · 10 previous results</strong></summary>
+
+<details>
+<summary>2026-12-26 — DSP32 factory-query binding compiled</summary>
+
 ## Latest result · 26 December 2026 · DSP32 factory-query binding compiled and linked
 
 - ✅ **Concrete DSP source:** compiled the CAPI factory-query binding for **Hexagon v66**, with DSP32 structure/offset checks and rejection of HOST/Windows targets. The component obtains the framework library, queries original MiSound properties and releases its handle through the qualified function table. No hard-coded firmware calls or retained callback.
@@ -27,11 +44,8 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound runtime:** all six module/resource/reply/PCM/playback/four-speaker counters remain **0 confirmed**. No new hardware audio test, driver installation or public release. Dolby, calibration and amplifier configuration were not changed by this work.
 
 [Build, scope and remaining work](docs/results/misound-dsp32-binding-2026-12-26.md) · [Structured status](docs/results/misound-dsp32-binding-2026-12-26.json)
-<!-- audio-latest:end -->
 
-<!-- audio-history:start -->
-<details>
-<summary><strong>Project history · 10 previous results</strong></summary>
+</details>
 
 <details>
 <summary>2026-12-26 — Original CAPI factory and module admission</summary>
@@ -157,21 +171,6 @@ Experimental audio project for Xiaomi Pad 5 (nabu): four CS35L41 speakers, Dolby
 - ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / genuine successful MiSound DSP ACK / DSP-processed PCM / MiSound playback. Original module instances and four-speaker MiSound remain0. No new437 tablet audio or acoustic test; native backend disabled. Source/builds remain private; public releases0.
 
 [Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-misound-topology-status-2026-12-08.json)
-
-</details>
-
-<details>
-<summary>2026-12-08 — OEM Offload graph and original MiSound control dependency</summary>
-
-## Latest result · 8 December 2026 · OEM Offload graph identified; original MiSound control still missing
-
-- ✅ **Real transport progress retained:** three ARM64 UWP probes previously submitted one silent 960-frame 48kHz stereo PCM16 packet each. Windows accepted 2880 frames, and the OEM traces contained token-matched ASM map, WRITE_DONE and ADM OPEN reply headers. These remain header observations; complete successful DSP replies and DSP-processed frames are unconfirmed.
-- ✅ **New code and ARM64 build:** added a source-qualified OEM graph decoder to the private offline trace reader. The EWDK ARM64 build passed; it decoded the retained hardware trace and preserved the complete raw export byte for byte. No unchanged audio test or new PCM launch was run.
-- ✅ **Concrete graph finding:** all three retained captures show the same owner-selected topology, different from the original factory MiSound route. The decoded zero is an OEM HOST helper result, not a DSP status. The trace does not enumerate the topology's modules, so this difference alone does not prove MiSound module absence.
-- ⏳ **Current dependency:** a supported owner-side way to select the original MiSound topology and load its modules/resources in the existing graph. The documented PCM client does not grant that control. Prior device-module manager and WPP startup-gate evidence was reused; repeating those queries or increasing ordinary trace verbosity would not resolve the dependency.
-- ❌ **Original MiSound: 0 / 0 / 0 / 0** — resource loads / successful genuine MiSound DSP ACK / DSP-processed MiSound PCM / MiSound playback. Original module instances and four-speaker MiSound remain0. Main kernel406/observer412 unchanged; custom native backend disabled; no new tablet audio or acoustic test. Sources, builds and raw traces remain private; releases0.
-
-[Details](https://github.com/deskcj/xiaomi-pad5-windows11-audio/issues/1) · [Report](docs/results/audio-offload-graph-status-2026-12-08.json)
 
 </details>
 

@@ -1,0 +1,64 @@
+{
+  "Date": "2026-12-26",
+  "GoalAchieved": false,
+  "MainKernelBaseline": 448,
+  "NativeCheckpoint": 449,
+  "NativeBackendEnabled": false,
+  "EvidenceScope": "Static original Windows/OEM and firmware qualification; no live MiSound execution",
+  "Oem": {
+    "ProxyMappedSectionsIdentical": 9,
+    "ProxyExecutableSectionsIdentical": true,
+    "NewUpstreamExecutableCodeFound": false,
+    "EffectListFullGetPureRead": false,
+    "EffectListFullGetReplacesNotificationReference": true,
+    "EffectIdentifiersReadFromConfiguration": true,
+    "RegistryObjectCreationAndFactoryProvenanceQualified": true,
+    "SelectedGhidraFunctions": 13
+  },
+  "OriginalResources": {
+    "InitSuccessProvesResources": false,
+    "FailedInitWrapperEndQualified": false,
+    "PartialConstructorExceptionRetirementQualified": false,
+    "CustomInitDataSupported": false,
+    "FailureCacheRollbackQualified": false
+  },
+  "Qdi": {
+    "SecondClientIsolatedIdentityQualified": false,
+    "RegisterDeregisterNoOp": true,
+    "RoutingSelectsFirstMatchingDomain": true,
+    "SetUpdStateInvoked": false
+  },
+  "CapturedDsoAudit": {
+    "Files": 60,
+    "SectionTables": 38,
+    "DynamicTags": 22,
+    "SymbolRecords": 20158,
+    "MatchingNamedDefinitionCandidates": 0,
+    "MatchingNamedImportCandidates": 0,
+    "UniversalAbsenceClaim": false
+  },
+  "CompilerAndDspQueryBuildAvailable": true,
+  "ActualFrameworkCallbackObtained": false,
+  "NewMainDriverBuilds": 0,
+  "NewDspBuilds": 0,
+  "NewDspModuleLoads": 0,
+  "NewHardwareTests": 0,
+  "DspCommands": 0,
+  "MiSound": {
+    "ModuleInstances": 0,
+    "ResourceLoads": 0,
+    "GenuineDspReplies": 0,
+    "DspProcessedPcmFrames": 0,
+    "Playback": 0,
+    "FourSpeakerPlayback": 0
+  },
+  "NewAcousticEvidence": false,
+  "PublicReleases": 0,
+  "SourceOrBinariesPublished": false,
+  "Upstream": {
+    "HanaCommit": "36241c1ee47973ec7b4582b95f7a5156bede92be",
+    "CommunityTag": "2612.17",
+    "CommunityArchiveChanged": false
+  },
+  "RequiredInput": "Supported matching Windows SM8150 existing-AudioPD CAPI/AMDB admission/context and complete resource/power/callback ownership, or newly qualified independently owned equivalent with mapping/DMA and close/SSR retirement."
+}
